@@ -4,11 +4,26 @@ using UnityEngine;
 
 public class display : MonoBehaviour
 {
-    GameObject[] gb;
+    
+    public GameObject originstar;
+    public float explosion_power = 3;
+    public int sphere_num = 10;
+    public List<GameObject> gb = new List<GameObject>();
     // Start is called before the first frame update
     void Start()
     {
-        
+        Transform transform = this.GetComponent<Transform>();
+        for (int i=0;i<sphere_num;i++)
+        {
+            gb.Add(Instantiate(originstar, Random.insideUnitSphere+transform.position, Quaternion.identity));
+        }
+        for(int i=0;i<gb.Count;i++)
+        {
+            Vector3 force = gb[i].GetComponent<Transform>().position - transform.position;
+            force = explosion_power * force;
+            Rigidbody rb=gb[i].GetComponent<Rigidbody>();
+            rb.AddForce(force, ForceMode.Impulse);
+        }
     }
 
     // Update is called once per frame
