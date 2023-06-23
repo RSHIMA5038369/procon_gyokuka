@@ -3,7 +3,7 @@
   "Assemblies": [
     {
       "FullName": "Unity.Burst, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
-      "LastWriteTime": "2023-06-20T07:18:35.1379685Z"
+      "LastWriteTime": "2023-06-22T07:00:25.127581Z"
     },
     {
       "FullName": "netstandard, Version=2.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
@@ -19,15 +19,11 @@
     },
     {
       "FullName": "Unity.RenderPipelines.Universal.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
-      "LastWriteTime": "2023-06-20T07:18:35.0232754Z"
+      "LastWriteTime": "2023-06-22T07:00:24.9540459Z"
     },
     {
       "FullName": "Unity.Mathematics, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
-      "LastWriteTime": "2023-06-20T07:18:35.0621712Z"
-    },
-    {
-      "FullName": "mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
-      "LastWriteTime": "2022-06-30T02:10:04Z"
+      "LastWriteTime": "2023-06-22T07:00:24.643875Z"
     },
     {
       "FullName": "mscorlib, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
@@ -54,10 +50,9 @@
       "AssemblyDependencyIndices": [
         3,
         4,
-        2,
         5,
-        1,
-        6
+        2,
+        1
       ]
     },
     {
@@ -70,8 +65,7 @@
         4,
         2,
         1,
-        5,
-        6
+        5
       ]
     },
     {
@@ -82,11 +76,9 @@
       "AssemblyDependencyIndices": [
         3,
         4,
-        7,
         2,
         5,
-        1,
-        6
+        1
       ]
     },
     {
@@ -98,8 +90,7 @@
         3,
         4,
         2,
-        1,
-        6
+        1
       ]
     },
     {
@@ -112,8 +103,7 @@
         4,
         2,
         5,
-        1,
-        6
+        1
       ]
     },
     {
@@ -124,9 +114,7 @@
       "AssemblyDependencyIndices": [
         3,
         4,
-        2,
-        6,
-        1
+        2
       ]
     },
     {
@@ -139,8 +127,7 @@
         4,
         2,
         1,
-        5,
-        6
+        5
       ]
     },
     {
@@ -151,10 +138,9 @@
       "AssemblyDependencyIndices": [
         3,
         4,
-        5,
         2,
-        1,
-        6
+        5,
+        1
       ]
     },
     {
@@ -176,10 +162,10 @@
       "AssemblyDependencyIndices": [
         3,
         4,
+        6,
         2,
         1,
-        5,
-        6
+        5
       ]
     },
     {
@@ -191,8 +177,7 @@
         3,
         4,
         2,
-        1,
-        6
+        1
       ]
     }
   ]
