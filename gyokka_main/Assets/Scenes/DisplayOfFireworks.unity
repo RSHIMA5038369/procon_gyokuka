@@ -157,7 +157,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   originstar: {fileID: 5153875701284541176, guid: 62697d4fe509cbb48b1c13110054573f, type: 3}
   explosion_power: 6
-  sphere_num: 30
+  star_num: 100
+  explosion_time: 0
   gb: []
 --- !u!135 &512730742
 SphereCollider:

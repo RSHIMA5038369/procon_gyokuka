@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5519793260597185426}
   - component: {fileID: 1266345861984262451}
   - component: {fileID: -4635252593133605942}
+  - component: {fileID: -7105358038514969522}
   m_Layer: 0
   m_Name: origin_star
   m_TagString: Untagged
@@ -29,7 +30,7 @@ Transform:
   m_GameObject: {fileID: 5153875701284541176}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -7.219988, y: -13.823016, z: 12.939411}
-  m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
+  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -114,3 +115,24 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &-7105358038514969522
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5153875701284541176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c6eff433b9eb574fbfd8ffe97df2507, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  change_time:
+  - 0.5
+  - 0.5
+  - 0.5
+  color_changes:
+  - {r: 1, g: 0.5255387, b: 0, a: 0}
+  - {r: 1, g: 0, b: 0, a: 0}
+  - {r: 0.011764687, g: 0.2195411, b: 0.99215686, a: 0}
+  phase: 0
