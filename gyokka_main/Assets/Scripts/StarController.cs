@@ -23,8 +23,12 @@ public class StarController : MonoBehaviour
             {
                 Destroy(this.gameObject);
             }
-            GetComponent<Renderer>().material.color = color_changes[phase];
-            time = 0;
+            else
+            {
+                GetComponent<Renderer>().material.color = color_changes[phase];
+                time = 0;
+            }
+            
         }
     }
 

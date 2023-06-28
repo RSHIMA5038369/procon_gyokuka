@@ -5,16 +5,16 @@ m_ProjectFiles:
     m_ContentTrackingEnabled: 1
     m_ModificationDate:
       serializedVersion: 2
-      ticks: 638230986357158680
-    m_Hash: 3979996139
+      ticks: 638235319117803413
+    m_Hash: 3693497500
   m_LockFileStatus:
     m_FilePath: C:/Users/SHIMA/procon_gyokuka/gyokka_main/Packages/packages-lock.json
     m_PathExists: 1
     m_ContentTrackingEnabled: 1
     m_ModificationDate:
       serializedVersion: 2
-      ticks: 638230986367314075
-    m_Hash: 3809199474
+      ticks: 638235319117803413
+    m_Hash: 1350996409
 m_EmbeddedPackageManifests:
   m_ManifestsStatus: {}
 m_LocalPackages:
@@ -2874,10 +2874,12 @@ m_ResolvedPackages:
     - 1.0.6
     - 2.0.2
     - 2.0.3
+    - 2.0.4
     compatible:
     - 1.0.6
     - 2.0.2
     - 2.0.3
+    - 2.0.4
     verified: 1.0.6
   dependencies: []
   resolvedDependencies: []
