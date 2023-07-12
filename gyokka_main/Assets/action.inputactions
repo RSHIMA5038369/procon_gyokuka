@@ -39,7 +39,7 @@
                 {
                     "name": "",
                     "id": "fdd7e579-d41a-4f02-a5f5-a385210a1edf",
-                    "path": "",
+                    "path": "<XRViveTracker>{Camera}/devicePose/isTracked",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

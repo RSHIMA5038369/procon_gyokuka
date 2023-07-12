@@ -1,6 +1,6 @@
 {
     "m_AutoConnect": true,
-    "m_LocalOnly": true,
+    "m_LocalOnly": false,
     "m_ConnectGRPC": false,
-    "m_LastConnectedHost": "DESKTOP-3RJH423"
+    "m_LastConnectedHost": "DESKTOP-3RJH423.cc.oshima-k.ac.jp"
 }
