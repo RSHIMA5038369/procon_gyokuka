@@ -1,0 +1,386 @@
+Using pre-set license
+Built from '2021.3/staging' branch; Version is '2021.3.6f1 (7da38d85baf6) revision 8233869'; Using compiler version '192829333'; Build Type 'Release'
+OS: 'Windows 10  (10.0.19045) 64bit Professional' Language: 'ja' Physical Memory: 16017 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1, IsPro: 1
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\2021.3.6f1\Editor\Unity.exe
+-adb2
+-batchMode
+-noUpm
+-name
+AssetImportWorker0
+-projectPath
+C:/Users/SHIMA/procon_gyokuka/gyokka_main
+-logFile
+Logs/AssetImportWorker0.log
+-srvPort
+51098
+Successfully changed project path to: C:/Users/SHIMA/procon_gyokuka/gyokka_main
+C:/Users/SHIMA/procon_gyokuka/gyokka_main
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gfx=262144"
+Refreshing native plugins compatible for Editor in 155.41 ms, found 17 plugins.
+Preloading 1 native plugins for Editor in 0.44 ms.
+Initialize engine version: 2021.3.6f1 (7da38d85baf6)
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/2021.3.6f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/SHIMA/procon_gyokuka/gyokka_main/Assets
+GfxDevice: creating device client; threaded=0; jobified=0
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA Quadro RTX 4000 with Max-Q Design (ID=0x1eb6)
+    Vendor:   NVIDIA
+    VRAM:     8008 MB
+    Driver:   31.0.15.3625
+Shader 'Oculus/OVRMRCameraFrameLit': fallback shader 'Alpha-Diffuse' not found
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/2021.3.6f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/2021.3.6f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/2021.3.6f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56696
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/2021.3.6f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.005583 seconds.
+Native extension for WindowsStandalone target not found
+Refreshing native plugins compatible for Editor in 136.15 ms, found 17 plugins.
+Preloading 1 native plugins for Editor in 0.05 ms.
+Mono: successfully reloaded assembly
+- Completed reload, in  0.652 seconds
+Domain Reload Profiling:
+	ReloadAssembly (652ms)
+		BeginReloadAssembly (63ms)
+			ExecutionOrderSort (0ms)
+			DisableScriptedObjects (0ms)
+			BackupInstance (0ms)
+			ReleaseScriptingObjects (0ms)
+			CreateAndSetChildDomain (1ms)
+		EndReloadAssembly (485ms)
+			LoadAssemblies (61ms)
+			RebuildTransferFunctionScriptingTraits (0ms)
+			SetupTypeCache (105ms)
+			ReleaseScriptCaches (0ms)
+			RebuildScriptCaches (26ms)
+			SetupLoadedEditorAssemblies (304ms)
+				LogAssemblyErrors (0ms)
+				InitializePlatformSupportModulesInManaged (7ms)
+				SetLoadedEditorAssemblies (0ms)
+				RefreshPlugins (136ms)
+				BeforeProcessingInitializeOnLoad (1ms)
+				ProcessInitializeOnLoadAttributes (118ms)
+				ProcessInitializeOnLoadMethodAttributes (42ms)
+				AfterProcessingInitializeOnLoad (0ms)
+				EditorAssembliesLoaded (0ms)
+			ExecutionOrderSort2 (0ms)
+			AwakeInstancesAfterBackupRestoration (0ms)
+Platform modules already initialized, skipping
+Registering precompiled user dll's ...
+Registered in 0.010242 seconds.
+Begin MonoManager ReloadAssembly
+Symbol file LoadedFromMemory doesn't match image C:\Users\SHIMA\procon_gyokuka\gyokka_main\Library\PackageCache\com.unity.visualscripting@1.7.8\Editor\VisualScripting.Core\Dependencies\DotNetZip\Unity.VisualScripting.IonicZip.dll
+Symbol file LoadedFromMemory doesn't match image C:\Users\SHIMA\procon_gyokuka\gyokka_main\Library\PackageCache\com.unity.visualscripting@1.7.8\Editor\VisualScripting.Core\Dependencies\YamlDotNet\Unity.VisualScripting.YamlDotNet.dll
+Native extension for WindowsStandalone target not found
+Refreshing native plugins compatible for Editor in 140.19 ms, found 17 plugins.
+Preloading 1 native plugins for Editor in 0.05 ms.
+Package Manager log level set to [2]
+[XR] OculusXRPlugin: registering subsystems
+[XR] Unable to register display lifecyle provider: [1]
+[XR] Oculus Input lifecycle provider registered.
+[XR] Unable to register input lifecyle provider: [1]
+[XR] OVRP version 1.86.1
+Mono: successfully reloaded assembly
+- Completed reload, in  1.396 seconds
+Domain Reload Profiling:
+	ReloadAssembly (1397ms)
+		BeginReloadAssembly (97ms)
+			ExecutionOrderSort (0ms)
+			DisableScriptedObjects (5ms)
+			BackupInstance (0ms)
+			ReleaseScriptingObjects (0ms)
+			CreateAndSetChildDomain (17ms)
+		EndReloadAssembly (1191ms)
+			LoadAssemblies (83ms)
+			RebuildTransferFunctionScriptingTraits (0ms)
+			SetupTypeCache (309ms)
+			ReleaseScriptCaches (1ms)
+			RebuildScriptCaches (83ms)
+			SetupLoadedEditorAssemblies (663ms)
+				LogAssemblyErrors (0ms)
+				InitializePlatformSupportModulesInManaged (4ms)
+				SetLoadedEditorAssemblies (0ms)
+				RefreshPlugins (140ms)
+				BeforeProcessingInitializeOnLoad (127ms)
+				ProcessInitializeOnLoadAttributes (351ms)
+				ProcessInitializeOnLoadMethodAttributes (33ms)
+				AfterProcessingInitializeOnLoad (7ms)
+				EditorAssembliesLoaded (0ms)
+			ExecutionOrderSort2 (0ms)
+			AwakeInstancesAfterBackupRestoration (5ms)
+Platform modules already initialized, skipping
+========================================================================
+Worker process is ready to serve import requests
+Shader 'Oculus/OVRMRCameraFrameLit': fallback shader 'Alpha-Diffuse' not found
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.03 seconds
+Refreshing native plugins compatible for Editor in 3.10 ms, found 17 plugins.
+Preloading 1 native plugins for Editor in 0.11 ms.
+Unloading 6081 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 83 unused Assets / (192.7 KB). Loaded Objects now: 6496.
+Memory consumption went from 223.0 MB to 222.8 MB.
+Total: 5.869100 ms (FindLiveObjects: 0.620700 ms CreateObjectMapping: 0.549000 ms MarkObjects: 4.438400 ms  DeleteObjects: 0.259900 ms)
+
+AssetImportParameters requested are different than current active one (requested -> active):
+  custom:video-decoder-ogg-theora: a1e56fd34408186e4bbccfd4996cb3dc -> 
+  custom:container-muxer-webm: aa71ff27fc2769a1b78a27578f13a17b -> 
+  custom:container-demuxer-webm: 4f35f7cbe854078d1ac9338744f61a02 -> 
+  custom:video-encoder-webm-vp8: eb34c28f22e8b96e1ab97ce403110664 -> 
+  custom:video-codec-MediaFoundation-h265: 746d11721c4dcdbdad8f713fa42b33f4 -> 
+  custom:audio-encoder-webm-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
+  custom:framework-win-MediaFoundation: 216162199b28c13a410421893ffa2e32 -> 
+  custom:container-demuxer-ogg: 62fdf1f143b41e24485cea50d1cbac27 -> 
+  custom:video-decoder-webm-vp8: 9c59270c3fd7afecdb556c50c9e8de78 -> 
+  custom:audio-decoder-ogg-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
+========================================================================
+Received Prepare
+Registering precompiled user dll's ...
+Registered in 0.010966 seconds.
+Begin MonoManager ReloadAssembly
+Symbol file LoadedFromMemory doesn't match image C:\Users\SHIMA\procon_gyokuka\gyokka_main\Library\PackageCache\com.unity.visualscripting@1.7.8\Editor\VisualScripting.Core\Dependencies\DotNetZip\Unity.VisualScripting.IonicZip.dll
+Symbol file LoadedFromMemory doesn't match image C:\Users\SHIMA\procon_gyokuka\gyokka_main\Library\PackageCache\com.unity.visualscripting@1.7.8\Editor\VisualScripting.Core\Dependencies\YamlDotNet\Unity.VisualScripting.YamlDotNet.dll
+Native extension for WindowsStandalone target not found
+Refreshing native plugins compatible for Editor in 1.35 ms, found 17 plugins.
+Preloading 1 native plugins for Editor in 0.11 ms.
+[Package Manager] Server::EnsureServerProcessIsRunning -- launch failed, reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Cannot connect to Unity Package Manager local server
+[Package Manager] Server::EnsureServerProcessIsRunning -- launch failed, reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Cannot connect to Unity Package Manager local server
+[Package Manager] Server::EnsureServerProcessIsRunning -- launch failed, reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Cannot connect to Unity Package Manager local server
+[Package Manager] Server::EnsureServerProcessIsRunning -- launch failed, reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Cannot connect to Unity Package Manager local server
+Mono: successfully reloaded assembly
+- Completed reload, in  1.299 seconds
+Domain Reload Profiling:
+	ReloadAssembly (1300ms)
+		BeginReloadAssembly (133ms)
+			ExecutionOrderSort (0ms)
+			DisableScriptedObjects (4ms)
+			BackupInstance (0ms)
+			ReleaseScriptingObjects (0ms)
+			CreateAndSetChildDomain (40ms)
+		EndReloadAssembly (1055ms)
+			LoadAssemblies (94ms)
+			RebuildTransferFunctionScriptingTraits (0ms)
+			SetupTypeCache (397ms)
+			ReleaseScriptCaches (2ms)
+			RebuildScriptCaches (57ms)
+			SetupLoadedEditorAssemblies (450ms)
+				LogAssemblyErrors (0ms)
+				InitializePlatformSupportModulesInManaged (11ms)
+				SetLoadedEditorAssemblies (0ms)
+				RefreshPlugins (2ms)
+				BeforeProcessingInitializeOnLoad (89ms)
+				ProcessInitializeOnLoadAttributes (305ms)
+				ProcessInitializeOnLoadMethodAttributes (36ms)
+				AfterProcessingInitializeOnLoad (6ms)
+				EditorAssembliesLoaded (0ms)
+			ExecutionOrderSort2 (0ms)
+			AwakeInstancesAfterBackupRestoration (5ms)
+Platform modules already initialized, skipping
+Shader 'Oculus/OVRMRCameraFrameLit': fallback shader 'Alpha-Diffuse' not found
+Refreshing native plugins compatible for Editor in 13.29 ms, found 17 plugins.
+Preloading 1 native plugins for Editor in 0.08 ms.
+Unloading 5962 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 72 unused Assets / (159.9 KB). Loaded Objects now: 6500.
+Memory consumption went from 213.3 MB to 213.1 MB.
+Total: 6.425400 ms (FindLiveObjects: 0.585000 ms CreateObjectMapping: 0.663000 ms MarkObjects: 4.962300 ms  DeleteObjects: 0.214000 ms)
+
+AssetImportParameters requested are different than current active one (requested -> active):
+  custom:video-decoder-ogg-theora: a1e56fd34408186e4bbccfd4996cb3dc -> 
+  custom:container-muxer-webm: aa71ff27fc2769a1b78a27578f13a17b -> 
+  custom:container-demuxer-webm: 4f35f7cbe854078d1ac9338744f61a02 -> 
+  custom:video-encoder-webm-vp8: eb34c28f22e8b96e1ab97ce403110664 -> 
+  custom:video-codec-MediaFoundation-h265: 746d11721c4dcdbdad8f713fa42b33f4 -> 
+  custom:audio-encoder-webm-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
+  custom:framework-win-MediaFoundation: 216162199b28c13a410421893ffa2e32 -> 
+  custom:container-demuxer-ogg: 62fdf1f143b41e24485cea50d1cbac27 -> 
+  custom:video-decoder-webm-vp8: 9c59270c3fd7afecdb556c50c9e8de78 -> 
+  custom:audio-decoder-ogg-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
+========================================================================
+Received Prepare
+Registering precompiled user dll's ...
+Registered in 0.011085 seconds.
+Begin MonoManager ReloadAssembly
+Symbol file LoadedFromMemory doesn't match image C:\Users\SHIMA\procon_gyokuka\gyokka_main\Library\PackageCache\com.unity.visualscripting@1.7.8\Editor\VisualScripting.Core\Dependencies\DotNetZip\Unity.VisualScripting.IonicZip.dll
+Symbol file LoadedFromMemory doesn't match image C:\Users\SHIMA\procon_gyokuka\gyokka_main\Library\PackageCache\com.unity.visualscripting@1.7.8\Editor\VisualScripting.Core\Dependencies\YamlDotNet\Unity.VisualScripting.YamlDotNet.dll
+Native extension for WindowsStandalone target not found
+Refreshing native plugins compatible for Editor in 1.61 ms, found 17 plugins.
+Preloading 1 native plugins for Editor in 0.06 ms.
+[Package Manager] Server::EnsureServerProcessIsRunning -- launch failed, reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Cannot connect to Unity Package Manager local server
+[Package Manager] Server::EnsureServerProcessIsRunning -- launch failed, reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Cannot connect to Unity Package Manager local server
+[Package Manager] Server::EnsureServerProcessIsRunning -- launch failed, reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Cannot connect to Unity Package Manager local server
+Mono: successfully reloaded assembly
+- Completed reload, in  1.265 seconds
+Domain Reload Profiling:
+	ReloadAssembly (1266ms)
+		BeginReloadAssembly (135ms)
+			ExecutionOrderSort (0ms)
+			DisableScriptedObjects (4ms)
+			BackupInstance (0ms)
+			ReleaseScriptingObjects (0ms)
+			CreateAndSetChildDomain (41ms)
+		EndReloadAssembly (1027ms)
+			LoadAssemblies (104ms)
+			RebuildTransferFunctionScriptingTraits (0ms)
+			SetupTypeCache (343ms)
+			ReleaseScriptCaches (2ms)
+			RebuildScriptCaches (47ms)
+			SetupLoadedEditorAssemblies (480ms)
+				LogAssemblyErrors (0ms)
+				InitializePlatformSupportModulesInManaged (12ms)
+				SetLoadedEditorAssemblies (0ms)
+				RefreshPlugins (2ms)
+				BeforeProcessingInitializeOnLoad (99ms)
+				ProcessInitializeOnLoadAttributes (323ms)
+				ProcessInitializeOnLoadMethodAttributes (36ms)
+				AfterProcessingInitializeOnLoad (7ms)
+				EditorAssembliesLoaded (0ms)
+			ExecutionOrderSort2 (0ms)
+			AwakeInstancesAfterBackupRestoration (5ms)
+Platform modules already initialized, skipping
+Shader 'Oculus/OVRMRCameraFrameLit': fallback shader 'Alpha-Diffuse' not found
+Refreshing native plugins compatible for Editor in 14.14 ms, found 17 plugins.
+Preloading 1 native plugins for Editor in 0.08 ms.
+Unloading 5962 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 72 unused Assets / (160.0 KB). Loaded Objects now: 6504.
+Memory consumption went from 213.3 MB to 213.2 MB.
+Total: 5.875500 ms (FindLiveObjects: 0.573900 ms CreateObjectMapping: 0.533700 ms MarkObjects: 4.524800 ms  DeleteObjects: 0.241600 ms)
+
+AssetImportParameters requested are different than current active one (requested -> active):
+  custom:video-decoder-ogg-theora: a1e56fd34408186e4bbccfd4996cb3dc -> 
+  custom:container-muxer-webm: aa71ff27fc2769a1b78a27578f13a17b -> 
+  custom:container-demuxer-webm: 4f35f7cbe854078d1ac9338744f61a02 -> 
+  custom:video-encoder-webm-vp8: eb34c28f22e8b96e1ab97ce403110664 -> 
+  custom:video-codec-MediaFoundation-h265: 746d11721c4dcdbdad8f713fa42b33f4 -> 
+  custom:audio-encoder-webm-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
+  custom:framework-win-MediaFoundation: 216162199b28c13a410421893ffa2e32 -> 
+  custom:container-demuxer-ogg: 62fdf1f143b41e24485cea50d1cbac27 -> 
+  custom:video-decoder-webm-vp8: 9c59270c3fd7afecdb556c50c9e8de78 -> 
+  custom:audio-decoder-ogg-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
+========================================================================
+Received Import Request.
+  Time since last request: 5398.202398 seconds.
+  path: Assets/Manus/unity-plugin/DLL
+  artifactKey: Guid(b4ab1467db3c42b46993d72f0dd8610b) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Manus/unity-plugin/DLL using Guid(b4ab1467db3c42b46993d72f0dd8610b) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '80075f473ca3503400eb35955f20c378') in 0.018320 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 12.435783 seconds.
+  path: Assets/Manus/unity-plugin/DLL/ManusSDK.dll
+  artifactKey: Guid(3bde6c06e1a66e14ea6ae85c79408d82) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Manus/unity-plugin/DLL/ManusSDK.dll using Guid(3bde6c06e1a66e14ea6ae85c79408d82) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '36c76b74f2cf713a70157333decb3ca9') in 0.022767 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 4.619475 seconds.
+  path: Assets/Manus/unity-plugin/Materials/Black.mat
+  artifactKey: Guid(0415fa5a5b78c3f40bafc955abff6e8b) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Manus/unity-plugin/Materials/Black.mat using Guid(0415fa5a5b78c3f40bafc955abff6e8b) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '2020447ef6ef4bf0fa8dd6d5f26ce515') in 0.120801 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 0.000035 seconds.
+  path: Assets/Manus/unity-plugin/Materials/ManusGreen.mat
+  artifactKey: Guid(205e669f7bbc2f94795bb197823ba533) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Manus/unity-plugin/Materials/ManusGreen.mat using Guid(205e669f7bbc2f94795bb197823ba533) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '3f5a59ada5ee2939a18496aa60c1644a') in 0.027650 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 0.000045 seconds.
+  path: Assets/Manus/unity-plugin/Materials
+  artifactKey: Guid(369e6143aa84def4aa706c95c5420842) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Manus/unity-plugin/Materials using Guid(369e6143aa84def4aa706c95c5420842) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '6fd8f51e7bb361d7687f4dbfa419ea15') in 0.011215 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 0.000063 seconds.
+  path: Assets/Manus/unity-plugin/Materials/Grey.mat
+  artifactKey: Guid(77ee89b9a4d957e458c2506c6eb0bc4e) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Manus/unity-plugin/Materials/Grey.mat using Guid(77ee89b9a4d957e458c2506c6eb0bc4e) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '819750ca389bea70a97b421536dcf18b') in 0.031938 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 3.749337 seconds.
+  path: Assets/Manus/unity-plugin/Models/FullBodySkeleton.fbx
+  artifactKey: Guid(384fa88c485068945bbe91e3efafb576) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Manus/unity-plugin/Models/FullBodySkeleton.fbx using Guid(384fa88c485068945bbe91e3efafb576) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '0c69b0c2f1fba87a88ff3953d10868d9') in 0.138447 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 5.297745 seconds.
+  path: Assets/Manus/unity-plugin/Models/WorkGloves/Textures/ManusVR_Workgloves_Logo-Right.tga
+  artifactKey: Guid(ee0ad7867fd245845976c566a2a12e7f) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Manus/unity-plugin/Models/WorkGloves/Textures/ManusVR_Workgloves_Logo-Right.tga using Guid(ee0ad7867fd245845976c566a2a12e7f) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '793ffc196ea318bbf1b6d827f5556cab') in 0.039617 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 0.000022 seconds.
+  path: Assets/Manus/unity-plugin/Models/WorkGloves/Textures/vr_glove_texturing_001_C.tga
+  artifactKey: Guid(b4347c8a1ce62694d8b6abf3494ef1b4) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Manus/unity-plugin/Models/WorkGloves/Textures/vr_glove_texturing_001_C.tga using Guid(b4347c8a1ce62694d8b6abf3494ef1b4) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '3a72ef44674d2daf5b30b86156fb49dc') in 0.030071 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 0.000065 seconds.
+  path: Assets/Manus/unity-plugin/Models/WorkGloves/Textures/vr_glove_texturing_001_Mask.tga
+  artifactKey: Guid(dc143242ddf07b54ab6e09cdf0ee3bbc) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Manus/unity-plugin/Models/WorkGloves/Textures/vr_glove_texturing_001_Mask.tga using Guid(dc143242ddf07b54ab6e09cdf0ee3bbc) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '95a5ac92af0481e711bf0345d7a569de') in 0.040451 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 12.706227 seconds.
+  path: Assets/Manus/unity-plugin/Models/WorkGloves/Models
+  artifactKey: Guid(a69167eaeb45cb54ab91366c74162701) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Manus/unity-plugin/Models/WorkGloves/Models using Guid(a69167eaeb45cb54ab91366c74162701) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'd7a637527fd03559f784f53bbf3bb2d5') in 0.007700 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 10.409253 seconds.
+  path: Assets/Manus/unity-plugin/Models/WorkGloves/Materials/ManusVR_Workglove_Right.mat
+  artifactKey: Guid(fd619e40177a5a340bfdd6f66c8a059d) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Manus/unity-plugin/Models/WorkGloves/Materials/ManusVR_Workglove_Right.mat using Guid(fd619e40177a5a340bfdd6f66c8a059d) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'f38f4733a9f923a9262186a0d1630ed0') in 0.237628 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 19.615525 seconds.
+  path: Assets/Manus/unity-plugin/Prefabs/Resources/MPCube.prefab
+  artifactKey: Guid(595f2ae773259b244b789c6ff696fa65) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Manus/unity-plugin/Prefabs/Resources/MPCube.prefab using Guid(595f2ae773259b244b789c6ff696fa65) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '20ea98fb307cd872274d24cc04d7056b') in 0.025434 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 0.000020 seconds.
+  path: Assets/Manus/unity-plugin/Prefabs/Resources
+  artifactKey: Guid(86448f06dc003ba4e9ee5f57bc00c102) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Manus/unity-plugin/Prefabs/Resources using Guid(86448f06dc003ba4e9ee5f57bc00c102) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'deebecd8889eea27c58c58f784abdbf8') in 0.008512 seconds 
+Editor requested this worker to shutdown with reason: Scaling down because of idle timeout
+AssetImportWorker is now disconnected from the server
+Process exiting
+Exiting without the bug reporter. Application will terminate with return code 0
