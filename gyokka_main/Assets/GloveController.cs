@@ -10,17 +10,17 @@ public class GloveController : MonoBehaviour
     public LineRenderer lineRenderer;
     Vector3 prehitpos=Vector3.zero;
     float difx;
-    float threshold=0.1f;
+    public float threshold=0.5f;
     public float length = 5f;
     public ChooseMove[] targets;
     public Skeleton skeleton;
     public SkeletonData sdata;
-    public uint nodeid=0;
     public string savename = "practicedata";
     public GameObject[] detectfingers;
-    public float fingerthreshold = 10;
+    public float fingerthreshold = 30;
     string motiontype="null";
     string premotion="null";
+
     [System.Serializable]
     public class Motion
     {
@@ -80,7 +80,7 @@ public class GloveController : MonoBehaviour
             }
             if(motiontype=="touch")
             {
-                Vector3 difobj = -ORObject.transform.right;
+                //Vector3 difobj = -ORObject.transform.right;
             }
             prehitpos = hit.point;
         }

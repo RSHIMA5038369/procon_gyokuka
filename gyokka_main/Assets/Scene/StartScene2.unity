@@ -2613,6 +2613,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ORObject: {fileID: 1998460071}
   lineRenderer: {fileID: 0}
+  threshold: 0.2
   length: 5
   targets:
   - {fileID: 435144914}
@@ -2643,7 +2644,6 @@ MonoBehaviour:
         id: 
       skeletonTargetGloveData:
         id: 0
-  nodeid: 0
   savename: touchdata
   detectfingers:
   - {fileID: 1543197802}
