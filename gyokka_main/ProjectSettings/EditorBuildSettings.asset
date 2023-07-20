@@ -4,9 +4,32 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 0
+    path: Assets/Scene/MakeScene.unity
+    guid: 4c80737b03ca54840b3104831d0696f4
+  - enabled: 0
+    path: Assets/Scene/ShowScene.unity
+    guid: 141d653f9a64a614e9278fac653fbfd0
+  - enabled: 0
+    path: Assets/Scene/StartScene.unity
+    guid: 505f25c742fe7244aaf3bd7551c729b6
+  - enabled: 1
+    path: Assets/Scene/Scene_Making.unity
+    guid: b802641bae26f584db2955c25a7ff508
+  - enabled: 1
+    path: Assets/Scene/Scene_Mixing.unity
+    guid: 98103c7dfc6e8e741a9605ebf1e7e435
+  - enabled: 1
+    path: Assets/Scene/Scene_Pasting.unity
+    guid: a42d3949f3ca4e846959edcc82c1c1e1
+  - enabled: 1
+    path: Assets/Scene/Scene_Putting.unity
+    guid: a4d9d39f179c5604997f249d66918508
+  - enabled: 1
+    path: Assets/Scene/StartScene2.unity
+    guid: 5d1b206a3fd0bbd4daa75a70a2500aa5
   m_configObjects:
-    Unity.XR.Oculus.Settings: {fileID: 11400000, guid: 8cd58bba89cb0e2449a86ce99f34ec25, type: 2}
-    Unity.XR.OpenVR.Settings: {fileID: 11400000, guid: 22672747a73f39b46bb840d8f36695d6, type: 2}
-    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 26020070d925a684fb93ef542825dc5b, type: 2}
-    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: a7305dd365fcac64493bd1d057809cd4, type: 2}
+    Unity.XR.Oculus.Settings: {fileID: 11400000, guid: 0689efa150b7b2348a70c47045a5629b, type: 2}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: c18bebe0a020f4f4ba860c064da4530a, type: 2}
+    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: 537cbea5e0fa915469c0694064720244, type: 2}
