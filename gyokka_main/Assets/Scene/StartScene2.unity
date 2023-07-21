@@ -2662,6 +2662,12 @@ MonoBehaviour:
   - {fileID: 1444601752}
   - {fileID: 1004945732}
   fingerthreshold: 30
+  strength:
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
 --- !u!4 &1995977652
 Transform:
   m_ObjectHideFlags: 0

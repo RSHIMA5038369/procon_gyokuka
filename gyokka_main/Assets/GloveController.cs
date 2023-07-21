@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Manus.Skeletons;
 using UnityEngine;
 using System.IO;
+using Manus;
 
 public class GloveController : MonoBehaviour
 {
@@ -19,7 +20,8 @@ public class GloveController : MonoBehaviour
     public GameObject[] detectfingers;
     public float fingerthreshold = 30;
     string motiontype="null";
-    string premotion="null";
+    string premotion= "null";
+    public float[] strength;    //0Å`4êeéwÇ©ÇÁèáî‘Å@îÕàÕÇÕ0Å`1
 
     [System.Serializable]
     public class Motion
@@ -76,7 +78,8 @@ public class GloveController : MonoBehaviour
                     {
                         targets[j].panelrotation(2);    //ç∂âÒì]
                     }
-                }   
+                }
+                vibration();
             }
             if(motiontype=="touch")
             {
@@ -88,6 +91,10 @@ public class GloveController : MonoBehaviour
         {
             prehitpos = Vector3.zero;
         }
+    }
+    public void vibration()
+    {
+        ManusManager.communicationHub?.SendHapticDataForSkeleton(sdata.id, sdata.chains[0].dataSide, strength);
     }
     public string MotionDetector()
     {
