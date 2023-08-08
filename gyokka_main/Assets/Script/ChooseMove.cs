@@ -12,7 +12,7 @@ public class ChooseMove : MonoBehaviour
 
     bool rot = true;
 
-    float speed = 1f;
+    public float speed = 1f;
 
     // Start is called before the first frame update
     void Start()
@@ -41,7 +41,7 @@ public class ChooseMove : MonoBehaviour
     IEnumerator rt1()
     {
         int i = 0;
-        while (i < 90)
+        while (i < 90/speed)
         {
             i++;
             transform.RotateAround(_center, _axis, speed);
@@ -54,7 +54,7 @@ public class ChooseMove : MonoBehaviour
     IEnumerator rt2()
     {
         int i = 0;
-        while (i < 90)
+        while (i < 90/speed)
         {
             i++;
             transform.RotateAround(_center, _axis, -1 * speed);
