@@ -17,7 +17,7 @@ public class ChooseMove : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        _center = GameObject.Find("CenterPos").transform.position;
+        _center = GameObject.Find("room").transform.position;
     }
 
     // Update is called once per frame
