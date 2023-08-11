@@ -11,10 +11,11 @@ GameObject:
   - component: {fileID: 5437297678523127927}
   - component: {fileID: 2850479189336987168}
   - component: {fileID: 166489241771127755}
+  - component: {fileID: -3951134867700456810}
   - component: {fileID: 185462367847989614}
   m_Layer: 0
   m_Name: gun_powder
-  m_TagString: Untagged
+  m_TagString: gun_powder
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -84,6 +85,25 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &-3951134867700456810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8650480629561182174}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4de9ede094a32c64289bb8e601d8964d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pressure: 0
+  density: 0
+  prev_pos: {x: 0, y: 0, z: 0}
+  normal: {x: 0, y: 0, z: 0}
+  ks: 1
+  kd: 1
+  g: {x: 0, y: -9.8, z: 0}
 --- !u!135 &185462367847989614
 SphereCollider:
   m_ObjectHideFlags: 0
