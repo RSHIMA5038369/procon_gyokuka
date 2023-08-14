@@ -6,20 +6,21 @@ public class CalcSPH : MonoBehaviour
 {
     float h = 0.5f; //âeãøîºåa
     float particleMass = 0.0002f; //ó±éqÇÃéøó 
-    float densityCoef; //ñßìxåvéZÇ≈égÇ§ÉÑÉc
-    List<GameObject> particles = new List<GameObject>();
+    public float densityCoef; //ñßìxåvéZÇ≈égÇ§ÉÑÉc
+    public List<GameObject> particles = new List<GameObject>();
     float pressureStiffness = 200f; //à≥óÕåWêî
     float restDensity = 1000f; //ê√é~ñßìx
-    float p_Coef;
+    public float p_Coef;
     public float pressure = 0;
     public float density = 0;
-    float viscosityCoef = 1;
+    public float viscosityCoef = 1;
     public Vector3 prev_pos;
-    private Vector3 prev_a=Vector3.zero;
+    public Vector3 prev_a=Vector3.zero;
     public Vector3 normal;
     public float ks=1; //ÇŒÇÀåWêî
     public float kd = 1;//É_ÉìÉpåWêî
-    public Vector3 g = new Vector3(0,-9.8f,0);
+    public Vector3 g = new Vector3(0,0,0);
+    //public Vector3 g = new Vector3(0,-9.8f,0);
 
     // Start is called before the first frame update
     void Start()
@@ -38,7 +39,12 @@ public class CalcSPH : MonoBehaviour
 
     private void LateUpdate()
     {
-        var a = PressureExpr() + viscosityExpr()+CalcDisturbance()+g;
+        //Debug.Log("pressure"+PressureExpr());
+        //Debug.Log("viscosity"+viscosityExpr());
+        //Debug.Log("disturbance"+CalcDisturbance());
+        var a = PressureExpr() + viscosityExpr() + CalcDisturbance() + g;
+
+        
         Vector3 v = (this.gameObject.transform.position-prev_pos) + 0.5f * (prev_a + a) * Time.deltaTime;
         Vector3 pos = this.gameObject.transform.position + v * Time.deltaTime + 0.5f * a * Time.deltaTime * Time.deltaTime;
         prev_pos = this.gameObject.transform.position;
@@ -90,8 +96,10 @@ public class CalcSPH : MonoBehaviour
             float c = h - Mathf.Sqrt(r2);
             sum += difp/(2* nearParticle.gameObject.GetComponent<CalcSPH>().density)*Mathf.Pow(c, 2)*diff/Mathf.Sqrt(r2); //(h2-r2)ÇÃÇRèÊ
         }
-
-        var d = -1f/density*sum * p_Coef;
+        //Debug.Log(sum);
+        var d = (-1f/density)*sum * p_Coef;
+        if(float.IsNaN(d.x))
+            d=Vector3.zero;
         return d;
     }
 
@@ -124,11 +132,13 @@ public class CalcSPH : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
+        Debug.Log("a");
         if (other.gameObject.tag == "gun_powder")
             particles.Add(other.gameObject);
     }
     private void OnCollisionStay(Collision collision)
     {
+        Debug.Log("b");
         if (collision.gameObject.tag != "gun_powder")
             normal=collision.contacts[0].normal;
     }
