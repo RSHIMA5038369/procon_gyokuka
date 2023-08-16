@@ -5,6 +5,9 @@ TagManager:
   serializedVersion: 2
   tags:
   - gun_powder
+  - RoomLight
+  - SamplesInfoPanel
+  - grabbable
   layers:
   - Default
   - TransparentFX
