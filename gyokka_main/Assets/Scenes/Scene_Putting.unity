@@ -2798,11 +2798,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 590359230097952881, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.5120001
+      value: 0.73
       objectReference: {fileID: 0}
     - target: {fileID: 590359230097952881, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.02
+      value: 0.43
       objectReference: {fileID: 0}
     - target: {fileID: 590359230097952881, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2839,6 +2839,14 @@ PrefabInstance:
     - target: {fileID: 590359230097952895, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
       propertyPath: m_Name
       value: ManusHand_L
+      objectReference: {fileID: 0}
+    - target: {fileID: 5171532155844541218, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+      propertyPath: m_UseGravity
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5171532155844541218, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+      propertyPath: m_Constraints
+      value: 126
       objectReference: {fileID: 0}
     - target: {fileID: 5171532155844541218, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
       propertyPath: m_CollisionDetection
