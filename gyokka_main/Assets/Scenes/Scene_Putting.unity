@@ -123,10 +123,1582 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1001 &112619016
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+      propertyPath: m_RootOrder
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.43
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.43
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.43
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 5.68
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 5.12
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+      propertyPath: m_Name
+      value: right_hand
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1951907516055401809, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+      propertyPath: m_StaticShadowCaster
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1951907516055401809, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 2d682a3a2961f1344a73937a507b1dbc, type: 2}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+--- !u!1 &112619017 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619018 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9027791284113203450, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619019 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -4375209975328110171, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619020 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -1671090468195118416, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619021 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8317902173643983730, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619022 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -3295300652564244910, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619023 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2358232849251904135, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619024 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5190726650451509076, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619025 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -7403778961185541127, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619026 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -996263508225122588, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619027 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 871069084002346233, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619028 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8467546481164337072, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619029 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -1814134299777856240, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619030 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3743403367419390665, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619031 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -3759576855221783693, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619032 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1726455850050276783, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619033 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -5629471462624760906, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619034 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6476461762853615344, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619035 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5163125335270477172, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619036 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2427623012282625391, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619037 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -2008292362789620353, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619038 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -4771866510785708676, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619039 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -7553818867454011134, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619040 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2359571230948271160, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619041 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -641676327549989406, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619042 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -2518346432509303301, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619043 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5644755309509424036, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619044 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2527803319394829153, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619045 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3642735671322587576, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619046 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3173144652706602829, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619047 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -2597552504987443188, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619048 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5431057525923079565, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619049 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -5214930536568326697, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &112619050 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1e114c1f06b2f654184c027e4ad0b8a7, type: 3}
+  m_PrefabInstance: {fileID: 112619016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &112619051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 112619017}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6714c57ef888444dbcd902e23fc32c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skeletonData:
+    id: 0
+    name: right_hand
+    lastTimestamp:
+      time: 0
+    type: 0
+    nodes:
+    - name: '0: right_hand'
+      nodeName: right_hand
+      id: 0
+      type: 1
+      transform:
+        position: {x: 5.68, y: 0, z: 5.12}
+        rotation: {x: 0, y: 0, z: 0, w: 1}
+        scale: {x: 0.43, y: 0.43, z: 0.43}
+      parentID: 0
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619050}
+    - name: "1: \u0410\u0440\u043C\u0430\u0442\u0443\u0440\u0430"
+      nodeName: "\u0410\u0440\u043C\u0430\u0442\u0443\u0440\u0430"
+      id: 1
+      type: 1
+      transform:
+        position: {x: -5.2445817, y: 5.9438834, z: 0.84379905}
+        rotation: {x: 9.553427e-16, y: 0.000000021855694, z: 1, w: 0.00000004371139}
+        scale: {x: -100, y: -100, z: -100}
+      parentID: 0
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619049}
+    - name: '2: Bone'
+      nodeName: Bone
+      id: 2
+      type: 1
+      transform:
+        position: {x: 0.0029566532, y: -0.059270322, z: -0.0047938856}
+        rotation: {x: 0.07265371, y: 0.7655593, z: 0.028443247, w: 0.63861674}
+        scale: {x: 1, y: 1, z: 1}
+      parentID: 1
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619048}
+    - name: '3: Bone.001'
+      nodeName: Bone.001
+      id: 3
+      type: 1
+      transform:
+        position: {x: 2.9802322e-10, y: 0.014229797, z: -5.9604643e-10}
+        rotation: {x: 0.011369603, y: 0.00090331386, z: -0.006454605, w: 0.99991417}
+        scale: {x: 1.0000001, y: 1, z: 1.0000001}
+      parentID: 2
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619047}
+    - name: '4: Bone.011'
+      nodeName: Bone.011
+      id: 4
+      type: 1
+      transform:
+        position: {x: 4.842877e-10, y: 0.04291614, z: -4.0978193e-10}
+        rotation: {x: 0.021247827, y: 0.0019133183, z: -0.014542324, w: 0.9996667}
+        scale: {x: 0.9999999, y: 0.99999994, z: 0.9999999}
+      parentID: 3
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619046}
+    - name: '5: Bone.012'
+      nodeName: Bone.012
+      id: 5
+      type: 1
+      transform:
+        position: {x: 4.4703483e-10, y: 0.01645829, z: 1.4901161e-10}
+        rotation: {x: -0.0192383, y: -0.002065939, z: -0.1739165, w: 0.9845703}
+        scale: {x: 0.9999999, y: 0.99999994, z: 0.9999999}
+      parentID: 4
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619045}
+    - name: '6: Bone.013'
+      nodeName: Bone.013
+      id: 6
+      type: 1
+      transform:
+        position: {x: -7.45058e-10, y: 0.0118958205, z: 5.401671e-10}
+        rotation: {x: 0.015629338, y: -0.006215687, z: -0.07615043, w: 0.9969545}
+        scale: {x: 1, y: 0.99999994, z: 0.99999994}
+      parentID: 5
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619044}
+    - name: '7: Bone.013_end'
+      nodeName: Bone.013_end
+      id: 7
+      type: 1
+      transform:
+        position: {x: -0, y: 0.007045531, z: 0}
+        rotation: {x: 0, y: -0, z: -0, w: 1}
+        scale: {x: 1, y: 1, z: 1}
+      parentID: 6
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619043}
+    - name: '8: Bone.002'
+      nodeName: Bone.002
+      id: 8
+      type: 1
+      transform:
+        position: {x: 2.9802322e-10, y: 0.014229797, z: -5.9604643e-10}
+        rotation: {x: -0.08242431, y: -0.00016497553, z: -0.0020290657, w: 0.99659526}
+        scale: {x: 1, y: 1, z: 0.99999994}
+      parentID: 2
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619042}
+    - name: '9: Bone.008'
+      nodeName: Bone.008
+      id: 9
+      type: 1
+      transform:
+        position: {x: 3.0966474e-10, y: 0.04319907, z: -5.401671e-10}
+        rotation: {x: 0.030541861, y: 0.0068366705, z: -0.1040567, w: 0.9940788}
+        scale: {x: 0.9999998, y: 1.0000001, z: 1}
+      parentID: 8
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619041}
+    - name: '10: Bone.009'
+      nodeName: Bone.009
+      id: 10
+      type: 1
+      transform:
+        position: {x: 1.862645e-10, y: 0.018057885, z: -3.7252902e-11}
+        rotation: {x: 0.005816565, y: -0.014659622, z: -0.021884466, w: 0.9996361}
+        scale: {x: 1, y: 1, z: 0.99999994}
+      parentID: 9
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619040}
+    - name: '11: Bone.010'
+      nodeName: Bone.010
+      id: 11
+      type: 1
+      transform:
+        position: {x: 5.5879353e-11, y: 0.01338216, z: 7.4505804e-11}
+        rotation: {x: 0.006278926, y: 0.0067215324, z: -0.009297501, w: 0.9999145}
+        scale: {x: 1, y: 0.99999994, z: 0.99999994}
+      parentID: 10
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619039}
+    - name: '12: Bone.010_end'
+      nodeName: Bone.010_end
+      id: 12
+      type: 1
+      transform:
+        position: {x: -0, y: 0.0076213884, z: 0}
+        rotation: {x: 0, y: -0, z: -0, w: 1}
+        scale: {x: 1, y: 1, z: 1}
+      parentID: 11
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619038}
+    - name: '13: Bone.003'
+      nodeName: Bone.003
+      id: 13
+      type: 1
+      transform:
+        position: {x: 2.9802322e-10, y: 0.014229797, z: -5.9604643e-10}
+        rotation: {x: -0.20751119, y: 0.00019013138, z: 0.0009029254, w: 0.9782322}
+        scale: {x: 1.0000001, y: 1, z: 1}
+      parentID: 2
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619037}
+    - name: '14: Bone.005'
+      nodeName: Bone.005
+      id: 14
+      type: 1
+      transform:
+        position: {x: -0, y: 0.0430701, z: -3.72529e-10}
+        rotation: {x: 0.07857957, y: 0.0036522865, z: -0.12056921, w: 0.98958325}
+        scale: {x: 1.0000001, y: 1.0000001, z: 1}
+      parentID: 13
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619036}
+    - name: '15: Bone.006'
+      nodeName: Bone.006
+      id: 15
+      type: 1
+      transform:
+        position: {x: -2.2351741e-10, y: 0.017505113, z: -0.000000001490116}
+        rotation: {x: 0.03362913, y: 0.015849914, z: -0.043296542, w: 0.9983703}
+        scale: {x: 1, y: 0.99999994, z: 1}
+      parentID: 14
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619035}
+    - name: '16: Bone.007'
+      nodeName: Bone.007
+      id: 16
+      type: 1
+      transform:
+        position: {x: 1.4901161e-10, y: 0.010862201, z: -0.0000000015646219}
+        rotation: {x: 0.08359237, y: 0.015076009, z: -0.0929519, w: 0.9920408}
+        scale: {x: 0.99999994, y: 1.0000001, z: 1}
+      parentID: 15
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619034}
+    - name: '17: Bone.007_end'
+      nodeName: Bone.007_end
+      id: 17
+      type: 1
+      transform:
+        position: {x: -0, y: 0.006445353, z: 0}
+        rotation: {x: 0, y: -0, z: -0, w: 1}
+        scale: {x: 1, y: 1, z: 1}
+      parentID: 16
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619033}
+    - name: '18: Bone.004'
+      nodeName: Bone.004
+      id: 18
+      type: 1
+      transform:
+        position: {x: 2.9802322e-10, y: 0.014229797, z: -5.9604643e-10}
+        rotation: {x: 0.12418374, y: 0.0032318947, z: -0.020453546, w: 0.9920432}
+        scale: {x: 1, y: 1, z: 0.99999994}
+      parentID: 2
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619032}
+    - name: '19: Bone.014'
+      nodeName: Bone.014
+      id: 19
+      type: 1
+      transform:
+        position: {x: -2.2351741e-10, y: 0.04233323, z: -0.0000000020489097}
+        rotation: {x: -0.04417573, y: -0.0048924293, z: -0.008040302, w: 0.99897945}
+        scale: {x: 1.0000001, y: 0.99999994, z: 0.99999994}
+      parentID: 18
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619031}
+    - name: '20: Bone.015'
+      nodeName: Bone.015
+      id: 20
+      type: 1
+      transform:
+        position: {x: 8.381903e-11, y: 0.015032562, z: 0.0000000010733493}
+        rotation: {x: -0.060105797, y: 0.0025011878, z: -0.07697177, w: 0.9952168}
+        scale: {x: 0.99999994, y: 1.0000001, z: 1}
+      parentID: 19
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619030}
+    - name: '21: Bone.016'
+      nodeName: Bone.016
+      id: 21
+      type: 1
+      transform:
+        position: {x: -0, y: 0.008848489, z: -6.705522e-10}
+        rotation: {x: 0.013428937, y: -0.030088848, z: -0.09689402, w: 0.9947491}
+        scale: {x: 1, y: 1, z: 1}
+      parentID: 20
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619029}
+    - name: '22: Bone.016_end'
+      nodeName: Bone.016_end
+      id: 22
+      type: 1
+      transform:
+        position: {x: -0, y: 0.0055511068, z: 0}
+        rotation: {x: 0, y: -0, z: -0, w: 1}
+        scale: {x: 1, y: 1, z: 1}
+      parentID: 21
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619028}
+    - name: '23: Bone.017'
+      nodeName: Bone.017
+      id: 23
+      type: 1
+      transform:
+        position: {x: 2.9802322e-10, y: 0.014229797, z: -5.9604643e-10}
+        rotation: {x: -0.3987395, y: -0.060296077, z: -0.12436979, w: 0.90658885}
+        scale: {x: 1.0000001, y: 1.0000001, z: 1.0000001}
+      parentID: 2
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619027}
+    - name: '24: Bone.018'
+      nodeName: Bone.018
+      id: 24
+      type: 1
+      transform:
+        position: {x: -1.11758706e-10, y: 0.037817165, z: -9.778887e-10}
+        rotation: {x: 0.13283892, y: -0.011088563, z: -0.022883443, w: 0.9908114}
+        scale: {x: 1, y: 1, z: 0.99999994}
+      parentID: 23
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619026}
+    - name: '25: Bone.019'
+      nodeName: Bone.019
+      id: 25
+      type: 1
+      transform:
+        position: {x: 3.352761e-10, y: 0.013377101, z: 0.0000000022910536}
+        rotation: {x: 0.21069546, y: 0.24685681, z: -0.057970323, w: 0.9440914}
+        scale: {x: 1.0000001, y: 1, z: 0.99999994}
+      parentID: 24
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619025}
+    - name: '26: Bone.019_end'
+      nodeName: Bone.019_end
+      id: 26
+      type: 1
+      transform:
+        position: {x: -0, y: 0.010442254, z: 0}
+        rotation: {x: 0, y: -0, z: -0, w: 1}
+        scale: {x: 1, y: 1, z: 1}
+      parentID: 25
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619024}
+    - name: "27: \u0426\u0438\u043B\u0438\u043D\u0434\u0440.001"
+      nodeName: "\u0426\u0438\u043B\u0438\u043D\u0434\u0440.001"
+      id: 27
+      type: 2
+      transform:
+        position: {x: -5.2902393, y: 6.295158, z: 0.9506397}
+        rotation: {x: 9.553427e-16, y: 0.000000021855694, z: 1, w: 0.00000004371139}
+        scale: {x: -100, y: -100, z: -100}
+      parentID: 0
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619023}
+    - name: "28: \u0426\u0438\u043B\u0438\u043D\u0434\u0440.002"
+      nodeName: "\u0426\u0438\u043B\u0438\u043D\u0434\u0440.002"
+      id: 28
+      type: 2
+      transform:
+        position: {x: -5.2902403, y: 6.2951593, z: 0.95064163}
+        rotation: {x: 9.553427e-16, y: 0.000000021855694, z: 1, w: 0.00000004371139}
+        scale: {x: -100, y: -100, z: -100}
+      parentID: 0
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619022}
+    - name: "29: \u0426\u0438\u043B\u0438\u043D\u0434\u0440.003"
+      nodeName: "\u0426\u0438\u043B\u0438\u043D\u0434\u0440.003"
+      id: 29
+      type: 2
+      transform:
+        position: {x: -5.2902393, y: 6.295158, z: 0.9506397}
+        rotation: {x: 0.52122, y: 0.4001962, z: -0.50294423, w: 0.5614445}
+        scale: {x: -100.21902, y: -100.219025, z: -100.21903}
+      parentID: 0
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619021}
+    - name: "30: \u0426\u0438\u043B\u0438\u043D\u0434\u0440.004"
+      nodeName: "\u0426\u0438\u043B\u0438\u043D\u0434\u0440.004"
+      id: 30
+      type: 2
+      transform:
+        position: {x: -4.2049637, y: 9.0969715, z: 0.84053695}
+        rotation: {x: 0.52134794, y: 0.39975402, z: -0.50273466, w: 0.56182826}
+        scale: {x: -102.33302, y: -102.33305, z: -102.333}
+      parentID: 0
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619020}
+    - name: "31: \u0426\u0438\u043B\u0438\u043D\u0434\u0440.005"
+      nodeName: "\u0426\u0438\u043B\u0438\u043D\u0434\u0440.005"
+      id: 31
+      type: 2
+      transform:
+        position: {x: -3.1057596, y: 8.305561, z: 0.9339665}
+        rotation: {x: 0.5195351, y: 0.40069288, z: -0.5012946, w: 0.5641208}
+        scale: {x: -102.81807, y: -102.81804, z: -102.81804}
+      parentID: 0
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619019}
+    - name: "32: \u0426\u0438\u043B\u0438\u043D\u0434\u0440.006"
+      nodeName: "\u0426\u0438\u043B\u0438\u043D\u0434\u0440.006"
+      id: 32
+      type: 2
+      transform:
+        position: {x: -8.357561, y: 6.2508783, z: 1.5098495}
+        rotation: {x: 9.553427e-16, y: 0.000000021855694, z: 1, w: 0.00000004371139}
+        scale: {x: -100, y: -100, z: -100}
+      parentID: 0
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 112619018}
+    chains:
+    - name: '1:Right-Hand '
+      id: 1
+      type: 13
+      appliedDataType: 13
+      dataIndex: 0
+      dataSide: 2
+      nodeIds: 02000000
+      settings:
+        pelvis:
+          hipHeight: 0
+          hipBendOffset: 0
+          thicknessMultiplier: 1
+        leg:
+          reverseKneeDirection: 0
+          kneeRotationOffset: 0
+          footForwardOffset: 0
+          footSideOffset: 0
+        spine:
+          spineBendOffset: 0
+        neck:
+          neckBendOffset: 0
+        head:
+          headPitchOffset: 0
+          headYawOffset: 0
+          headTiltOffset: 0
+          useLeafAtEnd: 0
+        arm:
+          armLengthMultiplier: 0
+          elbowRotationOffset: 0
+          armRotationOffset:
+            x: 0
+            y: 0
+            z: 0
+          positionMultiplier:
+            x: 0
+            y: 0
+            z: 0
+          positionOffset:
+            x: 0
+            y: 0
+            z: 0
+        shoulder:
+          forwardOffset: 0
+          shrugOffset: 0
+          forwardMultiplier: 0
+          shrugMultiplier: 0
+        finger:
+          useLeafAtEnd: 0
+          metacarpalBoneId: 0
+          handChainId: 0
+          fingerWidth: 0
+        hand:
+          fingerChainIds: 0200000003000000040000000500000006000000
+          handMotion: 4
+        foot:
+          toeChainIds: 00000000000000000000000000000000000000000000000000000000000000000000000000000000
+        toe:
+          footChainId: 0
+          useLeafAtEnd: 0
+    - name: '2:Right-FingerThumb '
+      id: 2
+      type: 5
+      appliedDataType: 5
+      dataIndex: 0
+      dataSide: 2
+      nodeIds: 1700000018000000190000001a000000
+      settings:
+        pelvis:
+          hipHeight: 0
+          hipBendOffset: 0
+          thicknessMultiplier: 1
+        leg:
+          reverseKneeDirection: 0
+          kneeRotationOffset: 0
+          footForwardOffset: 0
+          footSideOffset: 0
+        spine:
+          spineBendOffset: 0
+        neck:
+          neckBendOffset: 0
+        head:
+          headPitchOffset: 0
+          headYawOffset: 0
+          headTiltOffset: 0
+          useLeafAtEnd: 0
+        arm:
+          armLengthMultiplier: 0
+          elbowRotationOffset: 0
+          armRotationOffset:
+            x: 0
+            y: 0
+            z: 0
+          positionMultiplier:
+            x: 0
+            y: 0
+            z: 0
+          positionOffset:
+            x: 0
+            y: 0
+            z: 0
+        shoulder:
+          forwardOffset: 0
+          shrugOffset: 0
+          forwardMultiplier: 0
+          shrugMultiplier: 0
+        finger:
+          useLeafAtEnd: 0
+          metacarpalBoneId: -1
+          handChainId: 1
+          fingerWidth: 0
+        hand:
+          fingerChainIds: 00000000000000000000000000000000000000000000000000000000000000000000000000000000
+          handMotion: 0
+        foot:
+          toeChainIds: 00000000000000000000000000000000000000000000000000000000000000000000000000000000
+        toe:
+          footChainId: 0
+          useLeafAtEnd: 0
+    - name: '3:Right-FingerIndex '
+      id: 3
+      type: 6
+      appliedDataType: 6
+      dataIndex: 0
+      dataSide: 2
+      nodeIds: 0d0000000e0000000f0000001000000011000000
+      settings:
+        pelvis:
+          hipHeight: 0
+          hipBendOffset: 0
+          thicknessMultiplier: 1
+        leg:
+          reverseKneeDirection: 0
+          kneeRotationOffset: 0
+          footForwardOffset: 0
+          footSideOffset: 0
+        spine:
+          spineBendOffset: 0
+        neck:
+          neckBendOffset: 0
+        head:
+          headPitchOffset: 0
+          headYawOffset: 0
+          headTiltOffset: 0
+          useLeafAtEnd: 0
+        arm:
+          armLengthMultiplier: 0
+          elbowRotationOffset: 0
+          armRotationOffset:
+            x: 0
+            y: 0
+            z: 0
+          positionMultiplier:
+            x: 0
+            y: 0
+            z: 0
+          positionOffset:
+            x: 0
+            y: 0
+            z: 0
+        shoulder:
+          forwardOffset: 0
+          shrugOffset: 0
+          forwardMultiplier: 0
+          shrugMultiplier: 0
+        finger:
+          useLeafAtEnd: 0
+          metacarpalBoneId: 13
+          handChainId: 1
+          fingerWidth: 0
+        hand:
+          fingerChainIds: 00000000000000000000000000000000000000000000000000000000000000000000000000000000
+          handMotion: 0
+        foot:
+          toeChainIds: 00000000000000000000000000000000000000000000000000000000000000000000000000000000
+        toe:
+          footChainId: 0
+          useLeafAtEnd: 0
+    - name: '4:Right-FingerPinky '
+      id: 4
+      type: 9
+      appliedDataType: 9
+      dataIndex: 0
+      dataSide: 2
+      nodeIds: 1200000013000000140000001500000016000000
+      settings:
+        pelvis:
+          hipHeight: 0
+          hipBendOffset: 0
+          thicknessMultiplier: 1
+        leg:
+          reverseKneeDirection: 0
+          kneeRotationOffset: 0
+          footForwardOffset: 0
+          footSideOffset: 0
+        spine:
+          spineBendOffset: 0
+        neck:
+          neckBendOffset: 0
+        head:
+          headPitchOffset: 0
+          headYawOffset: 0
+          headTiltOffset: 0
+          useLeafAtEnd: 0
+        arm:
+          armLengthMultiplier: 0
+          elbowRotationOffset: 0
+          armRotationOffset:
+            x: 0
+            y: 0
+            z: 0
+          positionMultiplier:
+            x: 0
+            y: 0
+            z: 0
+          positionOffset:
+            x: 0
+            y: 0
+            z: 0
+        shoulder:
+          forwardOffset: 0
+          shrugOffset: 0
+          forwardMultiplier: 0
+          shrugMultiplier: 0
+        finger:
+          useLeafAtEnd: 0
+          metacarpalBoneId: 18
+          handChainId: 1
+          fingerWidth: 0
+        hand:
+          fingerChainIds: 00000000000000000000000000000000000000000000000000000000000000000000000000000000
+          handMotion: 0
+        foot:
+          toeChainIds: 00000000000000000000000000000000000000000000000000000000000000000000000000000000
+        toe:
+          footChainId: 0
+          useLeafAtEnd: 0
+    - name: '5:Right-FingerMiddle '
+      id: 5
+      type: 7
+      appliedDataType: 7
+      dataIndex: 0
+      dataSide: 2
+      nodeIds: 08000000090000000a0000000b0000000c000000
+      settings:
+        pelvis:
+          hipHeight: 0
+          hipBendOffset: 0
+          thicknessMultiplier: 1
+        leg:
+          reverseKneeDirection: 0
+          kneeRotationOffset: 0
+          footForwardOffset: 0
+          footSideOffset: 0
+        spine:
+          spineBendOffset: 0
+        neck:
+          neckBendOffset: 0
+        head:
+          headPitchOffset: 0
+          headYawOffset: 0
+          headTiltOffset: 0
+          useLeafAtEnd: 0
+        arm:
+          armLengthMultiplier: 0
+          elbowRotationOffset: 0
+          armRotationOffset:
+            x: 0
+            y: 0
+            z: 0
+          positionMultiplier:
+            x: 0
+            y: 0
+            z: 0
+          positionOffset:
+            x: 0
+            y: 0
+            z: 0
+        shoulder:
+          forwardOffset: 0
+          shrugOffset: 0
+          forwardMultiplier: 0
+          shrugMultiplier: 0
+        finger:
+          useLeafAtEnd: 0
+          metacarpalBoneId: 8
+          handChainId: 1
+          fingerWidth: 0
+        hand:
+          fingerChainIds: 00000000000000000000000000000000000000000000000000000000000000000000000000000000
+          handMotion: 0
+        foot:
+          toeChainIds: 00000000000000000000000000000000000000000000000000000000000000000000000000000000
+        toe:
+          footChainId: 0
+          useLeafAtEnd: 0
+    - name: '6:Right-FingerRing '
+      id: 6
+      type: 8
+      appliedDataType: 8
+      dataIndex: 0
+      dataSide: 2
+      nodeIds: 0300000004000000050000000600000007000000
+      settings:
+        pelvis:
+          hipHeight: 0
+          hipBendOffset: 0
+          thicknessMultiplier: 1
+        leg:
+          reverseKneeDirection: 0
+          kneeRotationOffset: 0
+          footForwardOffset: 0
+          footSideOffset: 0
+        spine:
+          spineBendOffset: 0
+        neck:
+          neckBendOffset: 0
+        head:
+          headPitchOffset: 0
+          headYawOffset: 0
+          headTiltOffset: 0
+          useLeafAtEnd: 0
+        arm:
+          armLengthMultiplier: 0
+          elbowRotationOffset: 0
+          armRotationOffset:
+            x: 0
+            y: 0
+            z: 0
+          positionMultiplier:
+            x: 0
+            y: 0
+            z: 0
+          positionOffset:
+            x: 0
+            y: 0
+            z: 0
+        shoulder:
+          forwardOffset: 0
+          shrugOffset: 0
+          forwardMultiplier: 0
+          shrugMultiplier: 0
+        finger:
+          useLeafAtEnd: 0
+          metacarpalBoneId: 3
+          handChainId: 1
+          fingerWidth: 0
+        hand:
+          fingerChainIds: 00000000000000000000000000000000000000000000000000000000000000000000000000000000
+          handMotion: 0
+        foot:
+          toeChainIds: 00000000000000000000000000000000000000000000000000000000000000000000000000000000
+        toe:
+          footChainId: 0
+          useLeafAtEnd: 0
+    colliders: []
+    meshes: []
+    settings:
+      scaleToTarget: 0
+      useEndPointApproximations: 0
+      collisionType: 0
+      targetType: 2
+      skeletonTargetUserData:
+        id: 0
+      skeletonTargetUserIndexData:
+        index: 0
+      skeletonTargetAnimationData:
+        id: 
+      skeletonTargetGloveData:
+        id: 0
+  isLocalPlayer: 1
+  enableHaptics: 0
+  debugAnimatedSkeleton: 0
+  debugColliders: 0
 --- !u!136 &159231883 stripped
 CapsuleCollider:
-  m_CorrespondingSourceObject: {fileID: 7144032247314137271, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
-  m_PrefabInstance: {fileID: 7144032247168233276}
+  m_CorrespondingSourceObject: {fileID: 4428137925293432991, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+  m_PrefabInstance: {fileID: 4428137925417455380}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &180975310
 GameObject:
@@ -270,8 +1842,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
 --- !u!136 &259377750 stripped
 CapsuleCollider:
-  m_CorrespondingSourceObject: {fileID: 7144032247280051562, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
-  m_PrefabInstance: {fileID: 7144032247168233276}
+  m_CorrespondingSourceObject: {fileID: 4428137925259330882, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+  m_PrefabInstance: {fileID: 4428137925417455380}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &296773844
 PrefabInstance:
@@ -500,8 +2072,8 @@ Mesh:
     path: 
 --- !u!136 &452233369 stripped
 CapsuleCollider:
-  m_CorrespondingSourceObject: {fileID: 7144032247607289765, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
-  m_PrefabInstance: {fileID: 7144032247168233276}
+  m_CorrespondingSourceObject: {fileID: 4428137925032920973, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+  m_PrefabInstance: {fileID: 4428137925417455380}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &468847625
 GameObject:
@@ -689,8 +2261,8 @@ PrefabInstance:
   m_SourcePrefab: {fileID: 100100000, guid: 39b4b626a3037c64aa7dcbe1aad3ba9b, type: 3}
 --- !u!136 &511500912 stripped
 CapsuleCollider:
-  m_CorrespondingSourceObject: {fileID: 7144032247532293452, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
-  m_PrefabInstance: {fileID: 7144032247168233276}
+  m_CorrespondingSourceObject: {fileID: 4428137924974718308, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+  m_PrefabInstance: {fileID: 4428137925417455380}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &550240519
 GameObject:
@@ -906,8 +2478,8 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &564986288 stripped
 CapsuleCollider:
-  m_CorrespondingSourceObject: {fileID: 7144032246654627468, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
-  m_PrefabInstance: {fileID: 7144032247168233276}
+  m_CorrespondingSourceObject: {fileID: 4428137925961338532, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+  m_PrefabInstance: {fileID: 4428137925417455380}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &723040493
 GameObject:
@@ -1093,8 +2665,8 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &808940701 stripped
 CapsuleCollider:
-  m_CorrespondingSourceObject: {fileID: 7144032246898531233, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
-  m_PrefabInstance: {fileID: 7144032247168233276}
+  m_CorrespondingSourceObject: {fileID: 4428137925683067785, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+  m_PrefabInstance: {fileID: 4428137925417455380}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &840504620
 GameObject:
@@ -1352,13 +2924,13 @@ MonoBehaviour:
   modifiedChildren: 0
 --- !u!136 &979499067 stripped
 CapsuleCollider:
-  m_CorrespondingSourceObject: {fileID: 7144032247061157639, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
-  m_PrefabInstance: {fileID: 7144032247168233276}
+  m_CorrespondingSourceObject: {fileID: 4428137925578897199, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+  m_PrefabInstance: {fileID: 4428137925417455380}
   m_PrefabAsset: {fileID: 0}
 --- !u!136 &1013533685 stripped
 CapsuleCollider:
-  m_CorrespondingSourceObject: {fileID: 7144032246961054921, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
-  m_PrefabInstance: {fileID: 7144032247168233276}
+  m_CorrespondingSourceObject: {fileID: 4428137925478712545, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+  m_PrefabInstance: {fileID: 4428137925417455380}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1066248672 stripped
 GameObject:
@@ -1487,13 +3059,13 @@ PrefabInstance:
   m_SourcePrefab: {fileID: 100100000, guid: d9809c5e8418bb047bf2c8ba1d1a2cec, type: 3}
 --- !u!136 &1174384306 stripped
 CapsuleCollider:
-  m_CorrespondingSourceObject: {fileID: 7144032246047588750, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
-  m_PrefabInstance: {fileID: 7144032247168233276}
+  m_CorrespondingSourceObject: {fileID: 4428137924278542758, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+  m_PrefabInstance: {fileID: 4428137925417455380}
   m_PrefabAsset: {fileID: 0}
 --- !u!136 &1174926337 stripped
 CapsuleCollider:
-  m_CorrespondingSourceObject: {fileID: 7144032246060686141, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
-  m_PrefabInstance: {fileID: 7144032247168233276}
+  m_CorrespondingSourceObject: {fileID: 4428137924310514453, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+  m_PrefabInstance: {fileID: 4428137925417455380}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1219655185
 PrefabInstance:
@@ -1550,13 +3122,33 @@ PrefabInstance:
       propertyPath: m_Name
       value: ManusHand_L (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 3921086937001618812, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+      propertyPath: m_RootOrder
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 4428137923995253449, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4428137923995253450, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+      propertyPath: m_RootOrder
+      value: 14
+      objectReference: {fileID: 0}
     - target: {fileID: 5171532155844541218, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
       propertyPath: m_CollisionDetection
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7117850169847853278, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+      propertyPath: m_RootOrder
+      value: 14
+      objectReference: {fileID: 0}
     - target: {fileID: 8184667118797405869, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
       propertyPath: enableHaptics
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9189986009978421077, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+      propertyPath: m_RootOrder
+      value: 14
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 7144032245622997168, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
@@ -1566,8 +3158,8 @@ PrefabInstance:
   m_SourcePrefab: {fileID: 100100000, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
 --- !u!136 &1230434667 stripped
 CapsuleCollider:
-  m_CorrespondingSourceObject: {fileID: 7144032246242156119, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
-  m_PrefabInstance: {fileID: 7144032247168233276}
+  m_CorrespondingSourceObject: {fileID: 4428137924221451903, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+  m_PrefabInstance: {fileID: 4428137925417455380}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1310224043
 GameObject:
@@ -1786,13 +3378,13 @@ PrefabInstance:
   m_SourcePrefab: {fileID: 100100000, guid: c1bb7bf8a4f8acc45887968a4f1118be, type: 3}
 --- !u!136 &1409732161 stripped
 CapsuleCollider:
-  m_CorrespondingSourceObject: {fileID: 7144032246295634301, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
-  m_PrefabInstance: {fileID: 7144032247168233276}
+  m_CorrespondingSourceObject: {fileID: 4428137924008575317, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+  m_PrefabInstance: {fileID: 4428137925417455380}
   m_PrefabAsset: {fileID: 0}
 --- !u!136 &1414695041 stripped
 CapsuleCollider:
-  m_CorrespondingSourceObject: {fileID: 7144032246292768701, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
-  m_PrefabInstance: {fileID: 7144032247168233276}
+  m_CorrespondingSourceObject: {fileID: 4428137924003088277, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+  m_PrefabInstance: {fileID: 4428137925417455380}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1467985667
 GameObject:
@@ -2200,6 +3792,1574 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1498150565
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+      propertyPath: m_RootOrder
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.43
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.43
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.43
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.35
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 6.44
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.11519727
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.99334264
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -166.77
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+      propertyPath: m_Name
+      value: uploads_files_3670422_handbynadevaynoskix (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1951907516055401809, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 2d682a3a2961f1344a73937a507b1dbc, type: 2}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+--- !u!1 &1498150566 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150567 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9027791284113203450, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150568 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -4375209975328110171, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150569 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -1671090468195118416, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150570 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8317902173643983730, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150571 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -3295300652564244910, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150572 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2358232849251904135, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150573 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5190726650451509076, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150574 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -7403778961185541127, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150575 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -996263508225122588, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150576 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 871069084002346233, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150577 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8467546481164337072, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150578 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -1814134299777856240, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150579 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3743403367419390665, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150580 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -3759576855221783693, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150581 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1726455850050276783, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150582 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -5629471462624760906, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150583 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6476461762853615344, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150584 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5163125335270477172, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150585 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2427623012282625391, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150586 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -2008292362789620353, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150587 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -4771866510785708676, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150588 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -7553818867454011134, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150589 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2359571230948271160, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150590 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -641676327549989406, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150591 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -2518346432509303301, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150592 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5644755309509424036, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150593 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2527803319394829153, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150594 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3642735671322587576, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150595 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3173144652706602829, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150596 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -2597552504987443188, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150597 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5431057525923079565, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150598 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -5214930536568326697, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1498150599 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6b3b3ad22740c3c4485ee3bfe4f9531e, type: 3}
+  m_PrefabInstance: {fileID: 1498150565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1498150600
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1498150566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6714c57ef888444dbcd902e23fc32c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skeletonData:
+    id: 0
+    name: uploads_files_3670422_handbynadevaynoskix (1)
+    lastTimestamp:
+      time: 0
+    type: 1
+    nodes:
+    - name: '0: uploads_files_3670422_handbynadevaynoskix (1)'
+      nodeName: uploads_files_3670422_handbynadevaynoskix (1)
+      id: 0
+      type: 1
+      transform:
+        position: {x: -1.35, y: -0.2, z: 6.44}
+        rotation: {x: 0, y: -0.99334264, z: 0, w: 0.11519727}
+        scale: {x: 0.43, y: 0.43, z: 0.43}
+      parentID: 0
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150599}
+    - name: "1: \u0410\u0440\u043C\u0430\u0442\u0443\u0440\u0430"
+      nodeName: "\u0410\u0440\u043C\u0430\u0442\u0443\u0440\u0430"
+      id: 1
+      type: 1
+      transform:
+        position: {x: -0.31738073, y: 5.9438834, z: 0.84379905}
+        rotation: {x: 0.000000021855694, y: 0, z: -0, w: 1}
+        scale: {x: 100, y: 100, z: 100}
+      parentID: 0
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150598}
+    - name: '2: Bone'
+      nodeName: Bone
+      id: 2
+      type: 1
+      transform:
+        position: {x: 0.0029566532, y: -0.059270322, z: -0.0047938856}
+        rotation: {x: 0.07265371, y: 0.7655593, z: 0.028443247, w: 0.63861674}
+        scale: {x: 1, y: 1, z: 1}
+      parentID: 1
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150597}
+    - name: '3: Bone.001'
+      nodeName: Bone.001
+      id: 3
+      type: 1
+      transform:
+        position: {x: 2.9802322e-10, y: 0.014229797, z: -5.9604643e-10}
+        rotation: {x: 0.011369603, y: 0.00090331386, z: -0.006454605, w: 0.99991417}
+        scale: {x: 1.0000001, y: 1, z: 1.0000001}
+      parentID: 2
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150596}
+    - name: '4: Bone.011'
+      nodeName: Bone.011
+      id: 4
+      type: 1
+      transform:
+        position: {x: 4.842877e-10, y: 0.04291614, z: -4.0978193e-10}
+        rotation: {x: 0.021247827, y: 0.0019133183, z: -0.014542324, w: 0.9996667}
+        scale: {x: 0.9999999, y: 0.99999994, z: 0.9999999}
+      parentID: 3
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150595}
+    - name: '5: Bone.012'
+      nodeName: Bone.012
+      id: 5
+      type: 1
+      transform:
+        position: {x: 4.4703483e-10, y: 0.01645829, z: 1.4901161e-10}
+        rotation: {x: -0.0192383, y: -0.002065939, z: -0.1739165, w: 0.9845703}
+        scale: {x: 0.9999999, y: 0.99999994, z: 0.9999999}
+      parentID: 4
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150594}
+    - name: '6: Bone.013'
+      nodeName: Bone.013
+      id: 6
+      type: 1
+      transform:
+        position: {x: -7.45058e-10, y: 0.0118958205, z: 5.401671e-10}
+        rotation: {x: 0.015629338, y: -0.006215687, z: -0.07615043, w: 0.9969545}
+        scale: {x: 1, y: 0.99999994, z: 0.99999994}
+      parentID: 5
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150593}
+    - name: '7: Bone.013_end'
+      nodeName: Bone.013_end
+      id: 7
+      type: 1
+      transform:
+        position: {x: -0, y: 0.007045531, z: 0}
+        rotation: {x: 0, y: -0, z: -0, w: 1}
+        scale: {x: 1, y: 1, z: 1}
+      parentID: 6
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150592}
+    - name: '8: Bone.002'
+      nodeName: Bone.002
+      id: 8
+      type: 1
+      transform:
+        position: {x: 2.9802322e-10, y: 0.014229797, z: -5.9604643e-10}
+        rotation: {x: -0.08242431, y: -0.00016497553, z: -0.0020290657, w: 0.99659526}
+        scale: {x: 1, y: 1, z: 0.99999994}
+      parentID: 2
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150591}
+    - name: '9: Bone.008'
+      nodeName: Bone.008
+      id: 9
+      type: 1
+      transform:
+        position: {x: 3.0966474e-10, y: 0.04319907, z: -5.401671e-10}
+        rotation: {x: 0.030541861, y: 0.0068366705, z: -0.1040567, w: 0.9940788}
+        scale: {x: 0.9999998, y: 1.0000001, z: 1}
+      parentID: 8
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150590}
+    - name: '10: Bone.009'
+      nodeName: Bone.009
+      id: 10
+      type: 1
+      transform:
+        position: {x: 1.862645e-10, y: 0.018057885, z: -3.7252902e-11}
+        rotation: {x: 0.005816565, y: -0.014659622, z: -0.021884466, w: 0.9996361}
+        scale: {x: 1, y: 1, z: 0.99999994}
+      parentID: 9
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150589}
+    - name: '11: Bone.010'
+      nodeName: Bone.010
+      id: 11
+      type: 1
+      transform:
+        position: {x: 5.5879353e-11, y: 0.01338216, z: 7.4505804e-11}
+        rotation: {x: 0.006278926, y: 0.0067215324, z: -0.009297501, w: 0.9999145}
+        scale: {x: 1, y: 0.99999994, z: 0.99999994}
+      parentID: 10
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150588}
+    - name: '12: Bone.010_end'
+      nodeName: Bone.010_end
+      id: 12
+      type: 1
+      transform:
+        position: {x: -0, y: 0.0076213884, z: 0}
+        rotation: {x: 0, y: -0, z: -0, w: 1}
+        scale: {x: 1, y: 1, z: 1}
+      parentID: 11
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150587}
+    - name: '13: Bone.003'
+      nodeName: Bone.003
+      id: 13
+      type: 1
+      transform:
+        position: {x: 2.9802322e-10, y: 0.014229797, z: -5.9604643e-10}
+        rotation: {x: -0.20751119, y: 0.00019013138, z: 0.0009029254, w: 0.9782322}
+        scale: {x: 1.0000001, y: 1, z: 1}
+      parentID: 2
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150586}
+    - name: '14: Bone.005'
+      nodeName: Bone.005
+      id: 14
+      type: 1
+      transform:
+        position: {x: -0, y: 0.0430701, z: -3.72529e-10}
+        rotation: {x: 0.07857957, y: 0.0036522865, z: -0.12056921, w: 0.98958325}
+        scale: {x: 1.0000001, y: 1.0000001, z: 1}
+      parentID: 13
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150585}
+    - name: '15: Bone.006'
+      nodeName: Bone.006
+      id: 15
+      type: 1
+      transform:
+        position: {x: -2.2351741e-10, y: 0.017505113, z: -0.000000001490116}
+        rotation: {x: 0.03362913, y: 0.015849914, z: -0.043296542, w: 0.9983703}
+        scale: {x: 1, y: 0.99999994, z: 1}
+      parentID: 14
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150584}
+    - name: '16: Bone.007'
+      nodeName: Bone.007
+      id: 16
+      type: 1
+      transform:
+        position: {x: 1.4901161e-10, y: 0.010862201, z: -0.0000000015646219}
+        rotation: {x: 0.08359237, y: 0.015076009, z: -0.0929519, w: 0.9920408}
+        scale: {x: 0.99999994, y: 1.0000001, z: 1}
+      parentID: 15
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150583}
+    - name: '17: Bone.007_end'
+      nodeName: Bone.007_end
+      id: 17
+      type: 1
+      transform:
+        position: {x: -0, y: 0.006445353, z: 0}
+        rotation: {x: 0, y: -0, z: -0, w: 1}
+        scale: {x: 1, y: 1, z: 1}
+      parentID: 16
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150582}
+    - name: '18: Bone.004'
+      nodeName: Bone.004
+      id: 18
+      type: 1
+      transform:
+        position: {x: 2.9802322e-10, y: 0.014229797, z: -5.9604643e-10}
+        rotation: {x: 0.12418374, y: 0.0032318947, z: -0.020453546, w: 0.9920432}
+        scale: {x: 1, y: 1, z: 0.99999994}
+      parentID: 2
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150581}
+    - name: '19: Bone.014'
+      nodeName: Bone.014
+      id: 19
+      type: 1
+      transform:
+        position: {x: -2.2351741e-10, y: 0.04233323, z: -0.0000000020489097}
+        rotation: {x: -0.04417573, y: -0.0048924293, z: -0.008040302, w: 0.99897945}
+        scale: {x: 1.0000001, y: 0.99999994, z: 0.99999994}
+      parentID: 18
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150580}
+    - name: '20: Bone.015'
+      nodeName: Bone.015
+      id: 20
+      type: 1
+      transform:
+        position: {x: 8.381903e-11, y: 0.015032562, z: 0.0000000010733493}
+        rotation: {x: -0.060105797, y: 0.0025011878, z: -0.07697177, w: 0.9952168}
+        scale: {x: 0.99999994, y: 1.0000001, z: 1}
+      parentID: 19
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150579}
+    - name: '21: Bone.016'
+      nodeName: Bone.016
+      id: 21
+      type: 1
+      transform:
+        position: {x: -0, y: 0.008848489, z: -6.705522e-10}
+        rotation: {x: 0.013428937, y: -0.030088848, z: -0.09689402, w: 0.9947491}
+        scale: {x: 1, y: 1, z: 1}
+      parentID: 20
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150578}
+    - name: '22: Bone.016_end'
+      nodeName: Bone.016_end
+      id: 22
+      type: 1
+      transform:
+        position: {x: -0, y: 0.0055511068, z: 0}
+        rotation: {x: 0, y: -0, z: -0, w: 1}
+        scale: {x: 1, y: 1, z: 1}
+      parentID: 21
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150577}
+    - name: '23: Bone.017'
+      nodeName: Bone.017
+      id: 23
+      type: 1
+      transform:
+        position: {x: 2.9802322e-10, y: 0.014229797, z: -5.9604643e-10}
+        rotation: {x: -0.3987395, y: -0.060296077, z: -0.12436979, w: 0.90658885}
+        scale: {x: 1.0000001, y: 1.0000001, z: 1.0000001}
+      parentID: 2
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150576}
+    - name: '24: Bone.018'
+      nodeName: Bone.018
+      id: 24
+      type: 1
+      transform:
+        position: {x: -1.11758706e-10, y: 0.037817165, z: -9.778887e-10}
+        rotation: {x: 0.13283892, y: -0.011088563, z: -0.022883443, w: 0.9908114}
+        scale: {x: 1, y: 1, z: 0.99999994}
+      parentID: 23
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150575}
+    - name: '25: Bone.019'
+      nodeName: Bone.019
+      id: 25
+      type: 1
+      transform:
+        position: {x: 3.352761e-10, y: 0.013377101, z: 0.0000000022910536}
+        rotation: {x: 0.21069546, y: 0.24685681, z: -0.057970323, w: 0.9440914}
+        scale: {x: 1.0000001, y: 1, z: 0.99999994}
+      parentID: 24
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150574}
+    - name: '26: Bone.019_end'
+      nodeName: Bone.019_end
+      id: 26
+      type: 1
+      transform:
+        position: {x: -0, y: 0.010442254, z: 0}
+        rotation: {x: 0, y: -0, z: -0, w: 1}
+        scale: {x: 1, y: 1, z: 1}
+      parentID: 25
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150573}
+    - name: "27: \u0426\u0438\u043B\u0438\u043D\u0434\u0440.001"
+      nodeName: "\u0426\u0438\u043B\u0438\u043D\u0434\u0440.001"
+      id: 27
+      type: 2
+      transform:
+        position: {x: -0.36303902, y: 6.295158, z: 0.73695755}
+        rotation: {x: 0.000000021855694, y: 0, z: -0, w: 1}
+        scale: {x: 100, y: 100, z: 100}
+      parentID: 0
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150572}
+    - name: "28: \u0426\u0438\u043B\u0438\u043D\u0434\u0440.002"
+      nodeName: "\u0426\u0438\u043B\u0438\u043D\u0434\u0440.002"
+      id: 28
+      type: 2
+      transform:
+        position: {x: -0.36303997, y: 6.2951593, z: 0.73695564}
+        rotation: {x: 0.000000021855694, y: 0, z: -0, w: 1}
+        scale: {x: 100, y: 100, z: 100}
+      parentID: 0
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150571}
+    - name: "29: \u0426\u0438\u043B\u0438\u043D\u0434\u0440.003"
+      nodeName: "\u0426\u0438\u043B\u0438\u043D\u0434\u0440.003"
+      id: 29
+      type: 2
+      transform:
+        position: {x: -0.36303902, y: 6.295158, z: 0.73695755}
+        rotation: {x: -0.40019628, y: 0.5212199, z: 0.5614446, w: 0.50294405}
+        scale: {x: 100.21902, y: 100.219025, z: 100.21903}
+      parentID: 0
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150570}
+    - name: "30: \u0426\u0438\u043B\u0438\u043D\u0434\u0440.004"
+      nodeName: "\u0426\u0438\u043B\u0438\u043D\u0434\u0440.004"
+      id: 30
+      type: 2
+      transform:
+        position: {x: 0.7222365, y: 9.0969715, z: 0.8470603}
+        rotation: {x: -0.399754, y: 0.521348, z: 0.5618282, w: 0.5027347}
+        scale: {x: 102.33302, y: 102.33305, z: 102.333}
+      parentID: 0
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150569}
+    - name: "31: \u0426\u0438\u043B\u0438\u043D\u0434\u0440.005"
+      nodeName: "\u0426\u0438\u043B\u0438\u043D\u0434\u0440.005"
+      id: 31
+      type: 2
+      transform:
+        position: {x: 1.8214407, y: 8.305561, z: 0.75363076}
+        rotation: {x: -0.40069288, y: 0.51953506, z: 0.5641209, w: 0.50129455}
+        scale: {x: 102.81807, y: 102.81804, z: 102.81804}
+      parentID: 0
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150568}
+    - name: "32: \u0426\u0438\u043B\u0438\u043D\u0434\u0440.006"
+      nodeName: "\u0426\u0438\u043B\u0438\u043D\u0434\u0440.006"
+      id: 32
+      type: 2
+      transform:
+        position: {x: -3.4303606, y: 6.2508783, z: 0.17774774}
+        rotation: {x: 0.000000021855694, y: 0, z: -0, w: 1}
+        scale: {x: 100, y: 100, z: 100}
+      parentID: 0
+      settings:
+        usedSettings: 0
+        ik:
+          ikAim: 0
+        foot:
+          heightFromGround: 0
+        rotationOffset:
+          value:
+            w: 1
+            x: 0
+            y: 0
+            z: 0
+        leaf:
+          direction:
+            x: 0
+            y: 0
+            z: 0
+          length: 0
+      unityTransform: {fileID: 1498150567}
+    chains:
+    - name: '1:Left-Hand '
+      id: 1
+      type: 13
+      appliedDataType: 13
+      dataIndex: 0
+      dataSide: 1
+      nodeIds: 02000000
+      settings:
+        pelvis:
+          hipHeight: 0
+          hipBendOffset: 0
+          thicknessMultiplier: 1
+        leg:
+          reverseKneeDirection: 0
+          kneeRotationOffset: 0
+          footForwardOffset: 0
+          footSideOffset: 0
+        spine:
+          spineBendOffset: 0
+        neck:
+          neckBendOffset: 0
+        head:
+          headPitchOffset: 0
+          headYawOffset: 0
+          headTiltOffset: 0
+          useLeafAtEnd: 0
+        arm:
+          armLengthMultiplier: 0
+          elbowRotationOffset: 0
+          armRotationOffset:
+            x: 0
+            y: 0
+            z: 0
+          positionMultiplier:
+            x: 0
+            y: 0
+            z: 0
+          positionOffset:
+            x: 0
+            y: 0
+            z: 0
+        shoulder:
+          forwardOffset: 0
+          shrugOffset: 0
+          forwardMultiplier: 0
+          shrugMultiplier: 0
+        finger:
+          useLeafAtEnd: 0
+          metacarpalBoneId: 0
+          handChainId: 0
+          fingerWidth: 0
+        hand:
+          fingerChainIds: 0200000003000000040000000500000006000000
+          handMotion: 4
+        foot:
+          toeChainIds: 00000000000000000000000000000000000000000000000000000000000000000000000000000000
+        toe:
+          footChainId: 0
+          useLeafAtEnd: 0
+    - name: '2:Left-FingerRing '
+      id: 2
+      type: 8
+      appliedDataType: 8
+      dataIndex: 0
+      dataSide: 1
+      nodeIds: 0300000004000000050000000600000007000000
+      settings:
+        pelvis:
+          hipHeight: 0
+          hipBendOffset: 0
+          thicknessMultiplier: 1
+        leg:
+          reverseKneeDirection: 0
+          kneeRotationOffset: 0
+          footForwardOffset: 0
+          footSideOffset: 0
+        spine:
+          spineBendOffset: 0
+        neck:
+          neckBendOffset: 0
+        head:
+          headPitchOffset: 0
+          headYawOffset: 0
+          headTiltOffset: 0
+          useLeafAtEnd: 0
+        arm:
+          armLengthMultiplier: 0
+          elbowRotationOffset: 0
+          armRotationOffset:
+            x: 0
+            y: 0
+            z: 0
+          positionMultiplier:
+            x: 0
+            y: 0
+            z: 0
+          positionOffset:
+            x: 0
+            y: 0
+            z: 0
+        shoulder:
+          forwardOffset: 0
+          shrugOffset: 0
+          forwardMultiplier: 0
+          shrugMultiplier: 0
+        finger:
+          useLeafAtEnd: 0
+          metacarpalBoneId: 3
+          handChainId: 1
+          fingerWidth: 0
+        hand:
+          fingerChainIds: 00000000000000000000000000000000000000000000000000000000000000000000000000000000
+          handMotion: 0
+        foot:
+          toeChainIds: 00000000000000000000000000000000000000000000000000000000000000000000000000000000
+        toe:
+          footChainId: 0
+          useLeafAtEnd: 0
+    - name: '3:Left-FingerMiddle '
+      id: 3
+      type: 7
+      appliedDataType: 7
+      dataIndex: 0
+      dataSide: 1
+      nodeIds: 08000000090000000a0000000b0000000c000000
+      settings:
+        pelvis:
+          hipHeight: 0
+          hipBendOffset: 0
+          thicknessMultiplier: 1
+        leg:
+          reverseKneeDirection: 0
+          kneeRotationOffset: 0
+          footForwardOffset: 0
+          footSideOffset: 0
+        spine:
+          spineBendOffset: 0
+        neck:
+          neckBendOffset: 0
+        head:
+          headPitchOffset: 0
+          headYawOffset: 0
+          headTiltOffset: 0
+          useLeafAtEnd: 0
+        arm:
+          armLengthMultiplier: 0
+          elbowRotationOffset: 0
+          armRotationOffset:
+            x: 0
+            y: 0
+            z: 0
+          positionMultiplier:
+            x: 0
+            y: 0
+            z: 0
+          positionOffset:
+            x: 0
+            y: 0
+            z: 0
+        shoulder:
+          forwardOffset: 0
+          shrugOffset: 0
+          forwardMultiplier: 0
+          shrugMultiplier: 0
+        finger:
+          useLeafAtEnd: 0
+          metacarpalBoneId: 8
+          handChainId: 1
+          fingerWidth: 0
+        hand:
+          fingerChainIds: 00000000000000000000000000000000000000000000000000000000000000000000000000000000
+          handMotion: 0
+        foot:
+          toeChainIds: 00000000000000000000000000000000000000000000000000000000000000000000000000000000
+        toe:
+          footChainId: 0
+          useLeafAtEnd: 0
+    - name: '4:Left-FingerIndex '
+      id: 4
+      type: 6
+      appliedDataType: 6
+      dataIndex: 0
+      dataSide: 1
+      nodeIds: 0d0000000e0000000f0000001000000011000000
+      settings:
+        pelvis:
+          hipHeight: 0
+          hipBendOffset: 0
+          thicknessMultiplier: 1
+        leg:
+          reverseKneeDirection: 0
+          kneeRotationOffset: 0
+          footForwardOffset: 0
+          footSideOffset: 0
+        spine:
+          spineBendOffset: 0
+        neck:
+          neckBendOffset: 0
+        head:
+          headPitchOffset: 0
+          headYawOffset: 0
+          headTiltOffset: 0
+          useLeafAtEnd: 0
+        arm:
+          armLengthMultiplier: 0
+          elbowRotationOffset: 0
+          armRotationOffset:
+            x: 0
+            y: 0
+            z: 0
+          positionMultiplier:
+            x: 0
+            y: 0
+            z: 0
+          positionOffset:
+            x: 0
+            y: 0
+            z: 0
+        shoulder:
+          forwardOffset: 0
+          shrugOffset: 0
+          forwardMultiplier: 0
+          shrugMultiplier: 0
+        finger:
+          useLeafAtEnd: 0
+          metacarpalBoneId: 13
+          handChainId: 1
+          fingerWidth: 0
+        hand:
+          fingerChainIds: 00000000000000000000000000000000000000000000000000000000000000000000000000000000
+          handMotion: 0
+        foot:
+          toeChainIds: 00000000000000000000000000000000000000000000000000000000000000000000000000000000
+        toe:
+          footChainId: 0
+          useLeafAtEnd: 0
+    - name: '5:Left-FingerPinky '
+      id: 5
+      type: 9
+      appliedDataType: 9
+      dataIndex: 0
+      dataSide: 1
+      nodeIds: 1200000013000000140000001500000016000000
+      settings:
+        pelvis:
+          hipHeight: 0
+          hipBendOffset: 0
+          thicknessMultiplier: 1
+        leg:
+          reverseKneeDirection: 0
+          kneeRotationOffset: 0
+          footForwardOffset: 0
+          footSideOffset: 0
+        spine:
+          spineBendOffset: 0
+        neck:
+          neckBendOffset: 0
+        head:
+          headPitchOffset: 0
+          headYawOffset: 0
+          headTiltOffset: 0
+          useLeafAtEnd: 0
+        arm:
+          armLengthMultiplier: 0
+          elbowRotationOffset: 0
+          armRotationOffset:
+            x: 0
+            y: 0
+            z: 0
+          positionMultiplier:
+            x: 0
+            y: 0
+            z: 0
+          positionOffset:
+            x: 0
+            y: 0
+            z: 0
+        shoulder:
+          forwardOffset: 0
+          shrugOffset: 0
+          forwardMultiplier: 0
+          shrugMultiplier: 0
+        finger:
+          useLeafAtEnd: 0
+          metacarpalBoneId: 18
+          handChainId: 1
+          fingerWidth: 0
+        hand:
+          fingerChainIds: 00000000000000000000000000000000000000000000000000000000000000000000000000000000
+          handMotion: 0
+        foot:
+          toeChainIds: 00000000000000000000000000000000000000000000000000000000000000000000000000000000
+        toe:
+          footChainId: 0
+          useLeafAtEnd: 0
+    - name: '6:Left-FingerThumb '
+      id: 6
+      type: 5
+      appliedDataType: 5
+      dataIndex: 0
+      dataSide: 1
+      nodeIds: 1700000018000000190000001a000000
+      settings:
+        pelvis:
+          hipHeight: 0
+          hipBendOffset: 0
+          thicknessMultiplier: 1
+        leg:
+          reverseKneeDirection: 0
+          kneeRotationOffset: 0
+          footForwardOffset: 0
+          footSideOffset: 0
+        spine:
+          spineBendOffset: 0
+        neck:
+          neckBendOffset: 0
+        head:
+          headPitchOffset: 0
+          headYawOffset: 0
+          headTiltOffset: 0
+          useLeafAtEnd: 0
+        arm:
+          armLengthMultiplier: 0
+          elbowRotationOffset: 0
+          armRotationOffset:
+            x: 0
+            y: 0
+            z: 0
+          positionMultiplier:
+            x: 0
+            y: 0
+            z: 0
+          positionOffset:
+            x: 0
+            y: 0
+            z: 0
+        shoulder:
+          forwardOffset: 0
+          shrugOffset: 0
+          forwardMultiplier: 0
+          shrugMultiplier: 0
+        finger:
+          useLeafAtEnd: 0
+          metacarpalBoneId: -1
+          handChainId: 1
+          fingerWidth: 0
+        hand:
+          fingerChainIds: 00000000000000000000000000000000000000000000000000000000000000000000000000000000
+          handMotion: 0
+        foot:
+          toeChainIds: 00000000000000000000000000000000000000000000000000000000000000000000000000000000
+        toe:
+          footChainId: 0
+          useLeafAtEnd: 0
+    colliders: []
+    meshes: []
+    settings:
+      scaleToTarget: 0
+      useEndPointApproximations: 0
+      collisionType: 0
+      targetType: 2
+      skeletonTargetUserData:
+        id: 0
+      skeletonTargetUserIndexData:
+        index: 0
+      skeletonTargetAnimationData:
+        id: 
+      skeletonTargetGloveData:
+        id: 0
+  isLocalPlayer: 1
+  enableHaptics: 0
+  debugAnimatedSkeleton: 0
+  debugColliders: 0
 --- !u!1 &1514099103
 GameObject:
   m_ObjectHideFlags: 0
@@ -2483,13 +5643,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
 --- !u!136 &1810424831 stripped
 CapsuleCollider:
-  m_CorrespondingSourceObject: {fileID: 7144032245744733379, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
-  m_PrefabInstance: {fileID: 7144032247168233276}
+  m_CorrespondingSourceObject: {fileID: 4428137924782566635, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+  m_PrefabInstance: {fileID: 4428137925417455380}
   m_PrefabAsset: {fileID: 0}
 --- !u!136 &1823764515 stripped
 CapsuleCollider:
-  m_CorrespondingSourceObject: {fileID: 7144032245631786783, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
-  m_PrefabInstance: {fileID: 7144032247168233276}
+  m_CorrespondingSourceObject: {fileID: 4428137924667981623, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+  m_PrefabInstance: {fileID: 4428137925417455380}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1883551938
 GameObject:
@@ -2656,8 +5816,8 @@ LightingSettings:
   m_PVRTiledBaking: 0
 --- !u!136 &1962974627 stripped
 CapsuleCollider:
-  m_CorrespondingSourceObject: {fileID: 7144032245775692447, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
-  m_PrefabInstance: {fileID: 7144032247168233276}
+  m_CorrespondingSourceObject: {fileID: 4428137924561851063, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+  m_PrefabInstance: {fileID: 4428137925417455380}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &2020041971
 GameObject:
@@ -2776,137 +5936,252 @@ MonoBehaviour:
   m_LightCookieOffset: {x: 0, y: 0}
 --- !u!136 &2022271898 stripped
 CapsuleCollider:
-  m_CorrespondingSourceObject: {fileID: 7144032245969093798, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
-  m_PrefabInstance: {fileID: 7144032247168233276}
+  m_CorrespondingSourceObject: {fileID: 4428137924469990542, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+  m_PrefabInstance: {fileID: 4428137925417455380}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2044927040
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2044927045}
+  - component: {fileID: 2044927044}
+  - component: {fileID: 2044927043}
+  - component: {fileID: 2044927042}
+  - component: {fileID: 2044927041}
+  m_Layer: 0
+  m_Name: Cylinder
+  m_TagString: grabbable
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!54 &2044927041
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2044927040}
+  serializedVersion: 2
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!136 &2044927042
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2044927040}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Radius: 0.5000001
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
+--- !u!23 &2044927043
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2044927040}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &2044927044
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2044927040}
+  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &2044927045
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2044927040}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.529, y: 0.993, z: 9.054918}
+  m_LocalScale: {x: 0.11, y: 0.59, z: 0.11}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 17
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &2050000498 stripped
 CapsuleCollider:
-  m_CorrespondingSourceObject: {fileID: 7144032245992745294, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
-  m_PrefabInstance: {fileID: 7144032247168233276}
+  m_CorrespondingSourceObject: {fileID: 4428137924508371302, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+  m_PrefabInstance: {fileID: 4428137925417455380}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &7144032247168233276
+--- !u!1001 &3199252662464536117
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 590359230097952881, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+    - target: {fileID: 3199252663006063882, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
+      propertyPath: anglethreshold
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3199252663006063883, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
+      propertyPath: m_Name
+      value: ManusHand_R
+      objectReference: {fileID: 0}
+    - target: {fileID: 3199252663006063987, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
       propertyPath: m_RootOrder
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
-    - target: {fileID: 590359230097952881, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+    - target: {fileID: 3199252663006063987, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.73
+      value: 2.57
       objectReference: {fileID: 0}
-    - target: {fileID: 590359230097952881, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+    - target: {fileID: 3199252663006063987, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.43
+      value: 0.52
       objectReference: {fileID: 0}
-    - target: {fileID: 590359230097952881, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+    - target: {fileID: 3199252663006063987, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 9.05
+      value: 9.56
       objectReference: {fileID: 0}
-    - target: {fileID: 590359230097952881, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+    - target: {fileID: 3199252663006063987, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 590359230097952881, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+    - target: {fileID: 3199252663006063987, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
       propertyPath: m_LocalRotation.x
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: 590359230097952881, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+    - target: {fileID: 3199252663006063987, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
       propertyPath: m_LocalRotation.y
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: 590359230097952881, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+    - target: {fileID: 3199252663006063987, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -1
+      value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: 590359230097952881, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+    - target: {fileID: 3199252663006063987, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 180
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 590359230097952881, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+    - target: {fileID: 3199252663006063987, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 180
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 590359230097952881, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+    - target: {fileID: 3199252663006063987, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 590359230097952895, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+    - target: {fileID: 3199252663006063988, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
+      propertyPath: m_Parameters.widthCurve.m_Curve.Array.data[0].value
+      value: 0.08695984
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
+--- !u!1001 &4428137925417455380
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4428137923995253449, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
       propertyPath: m_Name
       value: ManusHand_L
       objectReference: {fileID: 0}
-    - target: {fileID: 5171532155844541218, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
-      propertyPath: m_UseGravity
+    - target: {fileID: 4428137923995253449, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5171532155844541218, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
-      propertyPath: m_Constraints
-      value: 126
+    - target: {fileID: 4428137923995253450, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+      propertyPath: m_RootOrder
+      value: 3
       objectReference: {fileID: 0}
-    - target: {fileID: 5171532155844541218, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
-      propertyPath: m_CollisionDetection
+    - target: {fileID: 4428137923995253450, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.73
+      objectReference: {fileID: 0}
+    - target: {fileID: 4428137923995253450, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.43
+      objectReference: {fileID: 0}
+    - target: {fileID: 4428137923995253450, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 9.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 4428137923995253450, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4428137923995253450, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4428137923995253450, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4428137923995253450, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4428137923995253450, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 4428137923995253450, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 4428137923995253450, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
---- !u!1001 &8627663143294622047
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 809292837223962000, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
-      propertyPath: m_RootOrder
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 809292837223962000, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 2.96
-      objectReference: {fileID: 0}
-    - target: {fileID: 809292837223962000, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.69
-      objectReference: {fileID: 0}
-    - target: {fileID: 809292837223962000, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 9.28
-      objectReference: {fileID: 0}
-    - target: {fileID: 809292837223962000, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 809292837223962000, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 809292837223962000, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 809292837223962000, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 809292837223962000, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 809292837223962000, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 809292837223962000, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 809292837223962014, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
-      propertyPath: m_Name
-      value: ManusHand_R
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 399bf5aa10d35754182baea7183efd92, type: 3}

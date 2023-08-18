@@ -7,6 +7,7 @@ using Manus;
 
 public class GloveController : MonoBehaviour
 {
+    public bool display_razer = true;
     public GameObject ORObject;
     public LineRenderer lineRenderer;
     Vector3 prehitpos=Vector3.zero;
@@ -27,6 +28,8 @@ public class GloveController : MonoBehaviour
     float[] strength_zero = { 0, 0, 0, 0, 0 };
     Ray grabray;
     private GameObject grabObj=null;
+    public float anglethreshold;
+    public float grabray_length = 0.1f;
 
 
     [System.Serializable]
@@ -42,6 +45,8 @@ public class GloveController : MonoBehaviour
         lineRenderer=this.gameObject.GetComponent<LineRenderer>();
         sdata=skeleton.skeletonData;
         touchmotion = loadMotionData(savename);
+        Debug.Log(grabfingers[0].transform.root.lossyScale);
+        grabthreshold *= grabfingers[0].transform.root.lossyScale.x;
         //for(int i=0;i<grabfingers.Length;i++)
         //{
         //    grabfingers[i] = GameObject.Find(grabfingers[i].name+"_antiScale");
@@ -53,6 +58,7 @@ public class GloveController : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
+        
         motiontype=MotionDetector();
         
         if(motiontype=="grab"&&premotion!="grab")
@@ -75,51 +81,54 @@ public class GloveController : MonoBehaviour
             grabObj.GetComponent<Rigidbody>().isKinematic = false;
             grabObj.transform.parent = null;
         }
-        
-        Ray ray = new Ray(ORObject.transform.position,-ORObject.transform.right*length); // Rayを生成;
-        //lineRenderer.SetPosition(0,ORObject.transform.position);
-        //lineRenderer.SetPosition(1, ORObject.transform.position-ORObject.transform.right*length);
-
-        RaycastHit hit;
-        if (Physics.Raycast(ray, out hit)) // もしRayを投射して何らかのコライダーに衝突したら
+        if(display_razer)
         {
-            //変位でスライド検出
-            if(prehitpos==Vector3.zero)
+            Ray ray = new Ray(ORObject.transform.position, -ORObject.transform.right * length); // Rayを生成;
+            lineRenderer.SetPosition(0, ORObject.transform.position);
+            lineRenderer.SetPosition(1, ORObject.transform.position - ORObject.transform.right * length);
+
+            RaycastHit hit;
+            if (Physics.Raycast(ray, out hit)) // もしRayを投射して何らかのコライダーに衝突したら
             {
+                //変位でスライド検出
+                if (prehitpos == Vector3.zero)
+                {
+                    prehitpos = hit.point;
+                }
+                difx = hit.point.x - prehitpos.x;
+                //Debug.Log("dif"+Mathf.Abs(difx));
+                //Debug.Log("threshold"+threshold);
+                //Debug.Log(Mathf.Abs(difx)>threshold);
+                if (Mathf.Abs(difx) > threshold)
+                {
+                    if (difx > 0)
+                    {
+                        for (int j = 0; j < targets.Length; j++)
+                        {
+                            targets[j].panelrotation(1);    //右回転
+                        }
+                    }
+                    else
+                    {
+                        for (int j = 0; j < targets.Length; j++)
+                        {
+                            targets[j].panelrotation(2);    //左回転
+                        }
+                    }
+                    vibration();
+                }
+                if (motiontype == "touch")
+                {
+                    //Vector3 difobj = -ORObject.transform.right;
+                }
                 prehitpos = hit.point;
             }
-            difx=hit.point.x - prehitpos.x;
-            //Debug.Log("dif"+Mathf.Abs(difx));
-            //Debug.Log("threshold"+threshold);
-            //Debug.Log(Mathf.Abs(difx)>threshold);
-            if (Mathf.Abs(difx)>threshold)
+            else
             {
-                if(difx>0)
-                {
-                    for (int j = 0; j < targets.Length; j++)
-                    {
-                        targets[j].panelrotation(1);    //右回転
-                    }
-                }
-                else
-                {
-                    for (int j = 0; j < targets.Length; j++)
-                    {
-                        targets[j].panelrotation(2);    //左回転
-                    }
-                }
-                vibration();
+                prehitpos = Vector3.zero;
             }
-            if(motiontype=="touch")
-            {
-                //Vector3 difobj = -ORObject.transform.right;
-            }
-            prehitpos = hit.point;
         }
-        else
-        {
-            prehitpos = Vector3.zero;
-        }
+        
         if (premotion != motiontype)
         {
             premotion = motiontype;
@@ -137,38 +146,84 @@ public class GloveController : MonoBehaviour
     }
     public string MotionDetector()
     {
-        if (isTouchMotion())
+        if (IsTouchMotion())
             return "touch";
-        if (isGrab())
-            return "grab";
+        if (IsGrabByDot())
+            return "grabBydot";
+        //if (IsGrab())
+        //    return "grab";
         return "null";
     }
-    public bool isGrab()
+    public bool IsGrab()    //距離判定
     {
         //Transform transform_thumb= grabfingers[0].transform;
         Transform transform_thumb= grabfingers[0].transform;
         //Debug.Log("thumb" + transform_thumb.position);
         for(int i=1;i<grabfingers.Length;i++)
         {
+
             //float distance=Vector3.Distance(grabfingers[i].transform.position, transform_thumb.position);
-            float distance=Vector3.Distance(grabfingers[i].transform.position, transform_thumb.position);
+            float distance = Vector3.Distance(grabfingers[i].transform.position, transform_thumb.position);
             //Debug.Log(distance);
-            if(distance<grabthreshold)
+            if (distance < grabthreshold)
             {
-                grabray = new Ray(grabfingers[i].transform.position,transform_thumb.position-grabfingers[i].transform.position);
-                lineRenderer.SetPosition(0, transform_thumb.position);
-                lineRenderer.SetPosition(1, grabfingers[i].transform.position);
+                grabray = new Ray(grabfingers[i].transform.position, transform_thumb.position - grabfingers[i].transform.position);
+                //lineRenderer.SetPosition(0, transform_thumb.position);
+                //lineRenderer.SetPosition(1, grabfingers[i].transform.position);
                 return true;
             }
         }
         return false;
     }
-    public bool isTouchMotion()
+    public bool IsGrabByDot()
+    {
+        Dictionary<GameObject, string> dic=new Dictionary<GameObject, string>();
+        for(int i=0;i<grabfingers.Length;i++)
+        {
+            Ray g_ray = new Ray(grabfingers[i].transform.position, -grabfingers[i].transform.up);
+            if (i==0)
+            {
+                Debug.DrawRay(g_ray.origin, g_ray.direction, Color.red, 1f);
+                Debug.Log("transform:" + -grabfingers[i].transform.up * grabray_length);
+            }
+            
+                //Debug.Log(grabfingers[1].transform.forward);
+            //lineRenderer.SetPosition(2*i, grabfingers[i].transform.position);
+            //lineRenderer.SetPosition(2*i+1, -grabfingers[i].transform.up*grabray_length+grabfingers[i].transform.position);
+
+            RaycastHit g_hit;
+            if (Physics.Raycast(g_ray, out g_hit,grabray_length))
+            {
+                dic.Add(grabfingers[i],g_hit.collider.name);
+            }
+        }
+        foreach(var d in dic)
+        {
+            foreach(var check in dic)
+            {
+                if (d.Key == check.Key)
+                    continue;
+                if(d.Value==check.Value)
+                {
+                    Debug.Log("d:"+d.Key + d.Value);
+                    Debug.Log("check:"+check.Key+check.Value);
+                    float dot_d = Vector3.Dot(-d.Key.transform.up, -check.Key.transform.up);
+                    Debug.Log("num:"+dot_d);
+                    if (Mathf.Abs(dot_d) < anglethreshold)
+                        return true;
+                }
+            }
+        }
+        dic.Clear();
+        return false;
+    }
+
+    public bool IsTouchMotion()
     {
         bool adjustflag = false;
         for (int i = 0; i < touchmotion.nodename.Count; i++)
         {
-            if (!isDetect(touchmotion.nodename[i]))
+            if (!IsDetect(touchmotion.nodename[i]))
             {
                 continue;
             }
@@ -181,7 +236,7 @@ public class GloveController : MonoBehaviour
         return true;
     }
 
-    public bool isDetect(string name)
+    public bool IsDetect(string name)
     {
         for (int j = 0; j < detectfingers.Length; j++)
         {
