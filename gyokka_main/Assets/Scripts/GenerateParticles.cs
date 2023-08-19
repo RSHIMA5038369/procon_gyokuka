@@ -11,7 +11,7 @@ public class GenerateParticles : MonoBehaviour
     {
         for(int i=0;i<p_num;i++)
         {
-            var obj=Instantiate(origin_object, this.gameObject.transform.position, Quaternion.identity);
+            var obj=Instantiate(origin_object, this.gameObject.transform.position+new Vector3(0,i*1f,0), Quaternion.identity);
             obj.transform.SetParent(this.gameObject.transform);
         }
     }

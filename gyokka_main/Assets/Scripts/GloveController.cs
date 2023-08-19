@@ -45,7 +45,7 @@ public class GloveController : MonoBehaviour
         lineRenderer=this.gameObject.GetComponent<LineRenderer>();
         sdata=skeleton.skeletonData;
         touchmotion = loadMotionData(savename);
-        Debug.Log(grabfingers[0].transform.root.lossyScale);
+        //Debug.Log(grabfingers[0].transform.root.lossyScale);
         grabthreshold *= grabfingers[0].transform.root.lossyScale.x;
         //for(int i=0;i<grabfingers.Length;i++)
         //{
@@ -184,7 +184,7 @@ public class GloveController : MonoBehaviour
             if (i==0)
             {
                 Debug.DrawRay(g_ray.origin, g_ray.direction, Color.red, 1f);
-                Debug.Log("transform:" + -grabfingers[i].transform.up * grabray_length);
+                //Debug.Log("transform:" + -grabfingers[i].transform.up * grabray_length);
             }
             
                 //Debug.Log(grabfingers[1].transform.forward);
