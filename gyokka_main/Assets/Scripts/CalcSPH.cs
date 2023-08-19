@@ -7,7 +7,7 @@ public class CalcSPH : MonoBehaviour
     float h = 0.5f; //影響半径
     float particleMass = 0.0002f; //粒子の質量
     public float densityCoef; //密度計算で使うヤツ
-    public List<GameObject> particles = new List<GameObject>();
+    public Collider[] particles;
     float pressureStiffness = 200f; //圧力係数
     float restDensity = 1000f; //静止密度
     public float p_Coef;
@@ -20,6 +20,7 @@ public class CalcSPH : MonoBehaviour
     public float ks=1; //ばね係数
     public float kd = 1;//ダンパ係数
     public Vector3 g = new Vector3(0,0,0);
+    public LayerMask layerMask = ~0;
     //public Vector3 g = new Vector3(0,-9.8f,0);
 
     // Start is called before the first frame update
@@ -33,6 +34,7 @@ public class CalcSPH : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        particles=Physics.OverlapSphere(this.gameObject.transform.position, h, layerMask);
         CalcDensity();
         CalcPressure();
     }
@@ -50,7 +52,7 @@ public class CalcSPH : MonoBehaviour
         prev_pos = this.gameObject.transform.position;
         prev_a = a;
         this.gameObject.transform.position = pos;
-        particles.Clear();
+        
     }
 
     public void CalcDensity()
@@ -58,7 +60,7 @@ public class CalcSPH : MonoBehaviour
         float h2 = h * h; //事前にhの二乗を計算しておく
         float sum = 0; //足し合わせる変数
         Transform nowParticle = this.gameObject.transform;
-        for (int i = 0; i < particles.Count; i++) //他の粒子全てについて
+        for (int i = 0; i < particles.Length; i++) //他の粒子全てについて
         {
             Transform nearParticle = particles[i].transform;
             
@@ -85,7 +87,7 @@ public class CalcSPH : MonoBehaviour
     {
         Vector3 sum=Vector3.zero; //足し合わせる変数
         Transform nowParticle = this.gameObject.transform;
-        for (int i = 0; i < particles.Count; i++) //他の粒子全てについて
+        for (int i = 0; i < particles.Length; i++) //他の粒子全てについて
         {
             Transform nearParticle = particles[i].transform;
 
@@ -108,7 +110,7 @@ public class CalcSPH : MonoBehaviour
         Vector3 viscosity = Vector3.zero;
         Vector3 sum = Vector3.zero;
         Transform nowParticle = this.gameObject.transform;
-        for (int i = 0; i < particles.Count; i++) //他の粒子全てについて
+        for (int i = 0; i < particles.Length; i++) //他の粒子全てについて
         {
             Transform nearParticle = particles[i].transform;
             Vector3 velocity = (nowParticle.position - prev_pos) / Time.deltaTime;
@@ -130,20 +132,20 @@ public class CalcSPH : MonoBehaviour
         return disturbance;
     }
 
-    private void OnTriggerStay(Collider other)
-    {
-        Debug.Log("a");
-        if (other.gameObject.tag == "gun_powder")
-            particles.Add(other.gameObject);
-    }
-    private void OnCollisionStay(Collision collision)
-    {
-        Debug.Log("b");
-        if (collision.gameObject.tag != "gun_powder")
-            normal=collision.contacts[0].normal;
-    }
-    private void OnCollisionExit(Collision collision)
-    {
-        normal = Vector3.zero;
-    }
+    //private void OnTriggerStay(Collider other)
+    //{
+    //    Debug.Log("a");
+    //    if (other.gameObject.tag == "gun_powder")
+    //        particles.Add(other.gameObject);
+    //}
+    //private void OnCollisionStay(Collision collision)
+    //{
+    //    Debug.Log("b");
+    //    if (collision.gameObject.tag != "gun_powder")
+    //        normal=collision.contacts[0].normal;
+    //}
+    //private void OnCollisionExit(Collision collision)
+    //{
+    //    normal = Vector3.zero;
+    //}
 }
