@@ -21,6 +21,8 @@ namespace Manus.Haptics
 
 		private Collider[] m_OwnColliders;
 
+		public Collider[] t_Collisions; //add
+
 		[Tooltip("What objects can trigger the haptics?")]
 		public LayerMask layerMask = ~0;
 
@@ -35,7 +37,7 @@ namespace Manus.Haptics
 		{
 			if( m_Collisions == null ) return;
 
-			var t_Collisions = Physics.OverlapSphere(GetCollisionPosition(), collisionRange / 100f, layerMask);
+			t_Collisions = Physics.OverlapSphere(GetCollisionPosition(), collisionRange / 100f, layerMask); //var remove
 
 			t_Collisions = FilterOutOwnColliders( t_Collisions );
 

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using Manus.Skeletons;
+using Manus.Haptics;
 using UnityEngine;
 using System.IO;
 using Manus;
@@ -30,7 +31,11 @@ public class GloveController : MonoBehaviour
     public GameObject grabObj=null;
     public float anglethreshold;
     public float grabray_length = 0.1f;
-
+    public float collisionRange = 7f;
+    FingerHaptics[] FH;
+    public GameObject mesh;
+    public Vector3 GloveResetR = new Vector3(350, 86, 351);
+    public GameObject CenterEye;
 
     [System.Serializable]
     public class Motion
@@ -47,21 +52,49 @@ public class GloveController : MonoBehaviour
         touchmotion = loadMotionData(savename);
         //Debug.Log(grabfingers[0].transform.root.lossyScale);
         grabthreshold *= grabfingers[0].transform.root.lossyScale.x;
-        //for(int i=0;i<grabfingers.Length;i++)
-        //{
-        //    grabfingers[i] = GameObject.Find(grabfingers[i].name+"_antiScale");
-        //}
-        //Debug.Log(sdata.GetNodeWithId(0).transform.rotation);
+        FH = this.gameObject.GetComponentsInChildren<FingerHaptics>();
+        CenterEye=GameObject.Find("CenterEyeAnchor");
         //SaveMotionFunction();
     }
 
     // Update is called once per frame
     void FixedUpdate()
     {
-        
-        motiontype=MotionDetector();
+        if (Input.GetKey(KeyCode.LeftArrow))
+            this.transform.Translate(-0.1f, 0, 0);
+        if (Input.GetKey(KeyCode.RightArrow))
+            this.transform.Translate(0.1f, 0, 0);
+        if (Input.GetKey(KeyCode.UpArrow))
+            this.transform.Translate(0, 0.1f, 0);
+        if (Input.GetKey(KeyCode.DownArrow))
+            this.transform.Translate(0, 0.1f, 0);
+        if (Input.GetKey(KeyCode.R))
+        {
+            var look_rotation = Quaternion.LookRotation(CenterEye.transform.forward);
+            var offsetrotation = Quaternion.FromToRotation(Vector3.forward, Vector3.forward);
+            this.transform.rotation = look_rotation * offsetrotation;
+            //this.gameObject.GetComponent<Skeleton>().enabled = false;
+        }
+        if (Input.GetKey(KeyCode.A))
+            this.gameObject.GetComponent<Skeleton>().enabled = true;
+        if (Input.GetKey(KeyCode.P))
+        {
+            Debug.Log(CenterEye.transform.forward);
+            lineRenderer.SetPosition(0, CenterEye.transform.position);
+            lineRenderer.SetPosition(1, CenterEye.transform.position +CenterEye.transform.forward*length);
+        }
+            
+        if (check_collisions())
+        {
+            //this.gameObject.GetComponent<Skeleton>().ResetToBindPose();
+            this.gameObject.GetComponent<Skeleton>().playanimation = false;
+            //Debug.Log("stop");
+        }
+        if(this.gameObject.GetComponent<Skeleton>().enabled==true)
+            motiontype =MotionDetector();
         if(grabObj != null && motiontype=="grabBydot"&&premotion!="grabBydot")
         {
+            Debug.Log(grabObj.name);
             grabObj.gameObject.transform.SetParent(grabfingers[0].transform);
             grabObj.GetComponent<Rigidbody>().isKinematic = true;
         }
@@ -144,6 +177,17 @@ public class GloveController : MonoBehaviour
             Debug.Log(sdata.chains[0].dataSide + ":" + motiontype);
         }
     }
+    private bool check_collisions()
+    {
+        bool flag = false;
+        for (int i = 0; i < FH.Length; i++)
+        {
+            if (FH[i].t_Collisions.Length == 0)
+                flag = true;
+        }
+        return flag;
+    }
+
     public void vibration()
     {
         ManusManager.communicationHub?.SendHapticDataForSkeleton(sdata.id, sdata.chains[0].dataSide, strength);
@@ -157,8 +201,10 @@ public class GloveController : MonoBehaviour
     {
         if (IsTouchMotion())
             return "touch";
-        if (IsGrabByDot())
-            return "grabBydot";
+        if (IsGrabByCollision())
+            return "grabByCollision";
+        //if (IsGrabByDot())
+        //    return "grabBydot";
         //if (IsGrab())
         //    return "grab";
         return "null";
@@ -238,6 +284,30 @@ public class GloveController : MonoBehaviour
         return false;
     }
 
+    private bool IsGrabByCollision()
+    {
+        LayerMask layerMask = ~0;
+        //Dictionary<GameObject, Collider[]> dic = new Dictionary<GameObject, Collider[]>();
+        //for(int i=0;i<grabfingers.Length;i++)
+        //    dic.Add(grabfingers[i],Physics.OverlapSphere(GetCollisionPosition(), collisionRange / 100f, layerMask));
+        //foreach (var d in dic)
+        //{
+        //    foreach (var collider_array in dic)
+        //    {
+        //        for()
+        //        {
+
+        //        }
+        //    }
+        //}
+        return false;
+    }
+    private Vector3 GetCollisionPosition()
+    {
+        return (transform.position * 3f + transform.parent.position) / 4f;
+    }
+
+
     public bool IsTouchMotion()
     {
         bool adjustflag = false;
@@ -306,5 +376,9 @@ public class GloveController : MonoBehaviour
         reader.Close();
         Debug.Log("Loaded");
         return JsonUtility.FromJson<Motion>(datastr);
+    }
+    private void OnCollisionEnter(Collision collision)
+    {
+        Debug.Log("collision:"+collision.gameObject.name);
     }
 }

@@ -29,6 +29,8 @@ namespace Manus.Skeletons
 
 		private Dictionary<uint, uint> m_ScaledParentNodeID = new Dictionary<uint, uint>();
 		private List<HandHaptics> m_HandsList = new List<HandHaptics>();
+		
+		public bool playanimation=true; //add
 
 		/// <summary>
 		/// Ensure hands are ready for use and send them to Manus Core so it can be animated.
@@ -584,9 +586,9 @@ namespace Manus.Skeletons
 		{
 			m_Paused = false;
 
-			if( m_LastSkeletonData.id != skeletonData.id || m_LastSkeletonData.nodes == null )
+			if( m_LastSkeletonData.id != skeletonData.id || m_LastSkeletonData.nodes == null || playanimation==false) //playanimation add
 				return;
-
+			Debug.Log("Apply");
 			ApplyData( m_LastSkeletonData );
 		}
 
