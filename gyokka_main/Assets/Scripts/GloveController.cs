@@ -27,7 +27,7 @@ public class GloveController : MonoBehaviour
     public float[] strength;    //0Å`4êeéwÇ©ÇÁèáî‘Å@îÕàÕÇÕ0Å`1
     float[] strength_zero = { 0, 0, 0, 0, 0 };
     Ray grabray;
-    private GameObject grabObj=null;
+    public GameObject grabObj=null;
     public float anglethreshold;
     public float grabray_length = 0.1f;
 
@@ -60,8 +60,17 @@ public class GloveController : MonoBehaviour
     {
         
         motiontype=MotionDetector();
-        
-        if(motiontype=="grab"&&premotion!="grab")
+        if(grabObj != null && motiontype=="grabBydot"&&premotion!="grabBydot")
+        {
+            grabObj.gameObject.transform.SetParent(grabfingers[0].transform);
+            grabObj.GetComponent<Rigidbody>().isKinematic = true;
+        }
+        else if(grabObj != null && motiontype != "grabBydot" && premotion == "grabBydot")
+        {
+            grabObj.GetComponent<Rigidbody>().isKinematic = false; //childrenÇ‹Ç≈isKinematicÇfalseÇ…ÇµÇΩÇŸÇ§Ç™Ç¢Ç¢Ç©Ç‡
+            grabObj.transform.parent = null;
+        }
+        if (motiontype=="grab"&&premotion!="grab")
         {
             RaycastHit grabhit;
             if(Physics.Raycast(grabray,out grabhit))
@@ -177,11 +186,15 @@ public class GloveController : MonoBehaviour
     }
     public bool IsGrabByDot()
     {
-        Dictionary<GameObject, string> dic=new Dictionary<GameObject, string>();
+        Dictionary<GameObject, GameObject> dic=new Dictionary<GameObject, GameObject>();
         for(int i=0;i<grabfingers.Length;i++)
         {
-            Ray g_ray = new Ray(grabfingers[i].transform.position, -grabfingers[i].transform.up);
-            if (i==0)
+            Ray g_ray;
+            if(sdata.chains[0].dataSide==CoreSDK.Side.Right)
+                g_ray= new Ray(grabfingers[i].transform.position, -grabfingers[i].transform.up);
+            else
+                g_ray = new Ray(grabfingers[i].transform.position, grabfingers[i].transform.up);
+            if (i==1)
             {
                 Debug.DrawRay(g_ray.origin, g_ray.direction, Color.red, 1f);
                 //Debug.Log("transform:" + -grabfingers[i].transform.up * grabray_length);
@@ -194,7 +207,7 @@ public class GloveController : MonoBehaviour
             RaycastHit g_hit;
             if (Physics.Raycast(g_ray, out g_hit,grabray_length))
             {
-                dic.Add(grabfingers[i],g_hit.collider.name);
+                dic.Add(grabfingers[i],g_hit.collider.gameObject);
             }
         }
         foreach(var d in dic)
@@ -205,12 +218,19 @@ public class GloveController : MonoBehaviour
                     continue;
                 if(d.Value==check.Value)
                 {
-                    Debug.Log("d:"+d.Key + d.Value);
-                    Debug.Log("check:"+check.Key+check.Value);
+                    //Debug.Log("d:"+d.Key + d.Value);
+                    //Debug.Log("check:"+check.Key+check.Value);
                     float dot_d = Vector3.Dot(-d.Key.transform.up, -check.Key.transform.up);
-                    Debug.Log("num:"+dot_d);
-                    if (Mathf.Abs(dot_d) < anglethreshold)
+                    //Debug.Log("dot_d:"+dot_d);
+                    if (dot_d < anglethreshold)
+                    {
+                        if (d.Value.tag == "grabbable")
+                            grabObj = d.Value;
+                        else
+                            grabObj = null;
                         return true;
+                    }
+                        
                 }
             }
         }

@@ -6,12 +6,13 @@ public class GenerateParticles : MonoBehaviour
 {
     public int p_num = 10;
     public GameObject origin_object;
+    public Vector3 displacement=new Vector3(0,0,0);
     // Start is called before the first frame update
     void Start()
     {
         for(int i=0;i<p_num;i++)
         {
-            var obj=Instantiate(origin_object, this.gameObject.transform.position+new Vector3(0,i*1f,0), Quaternion.identity);
+            var obj=Instantiate(origin_object, this.gameObject.transform.position+i*displacement, Quaternion.identity);
             obj.transform.SetParent(this.gameObject.transform);
         }
     }
