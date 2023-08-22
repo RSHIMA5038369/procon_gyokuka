@@ -536,7 +536,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -1, w: 0}
   m_LocalPosition: {x: 0.73, y: 0.43, z: 9.05}
   m_LocalScale: {x: 4, y: 4, z: 4}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 4428137923866724622}
   m_Father: {fileID: 0}
@@ -1763,6 +1763,7 @@ MonoBehaviour:
   enableHaptics: 1
   debugAnimatedSkeleton: 1
   debugColliders: 0
+  playanimation: 1
 --- !u!114 &4428137923995253488
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2031,6 +2032,13 @@ MonoBehaviour:
   - 1
   - 1
   - 1
+  grabObj: {fileID: 0}
+  anglethreshold: 0
+  grabray_length: 0.1
+  collisionRange: 7
+  mesh: {fileID: 0}
+  GloveResetR: {x: 350, y: 86, z: 351}
+  CenterEye: {fileID: 0}
 --- !u!1 &4428137924013366623
 GameObject:
   m_ObjectHideFlags: 0

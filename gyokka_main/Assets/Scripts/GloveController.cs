@@ -37,6 +37,7 @@ public class GloveController : MonoBehaviour
     public Vector3 GloveResetR = new Vector3(350, 86, 351);
     public GameObject CenterEye;
 
+    public Vector3[] offset;
     [System.Serializable]
     public class Motion
     {
@@ -47,15 +48,15 @@ public class GloveController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        lineRenderer=this.gameObject.GetComponent<LineRenderer>();
-        sdata=skeleton.skeletonData;
-        touchmotion = loadMotionData(savename);
-        //Debug.Log(grabfingers[0].transform.root.lossyScale);
-        grabthreshold *= grabfingers[0].transform.root.lossyScale.x;
-        FH = this.gameObject.GetComponentsInChildren<FingerHaptics>();
+        lineRenderer=this.gameObject.GetComponent<LineRenderer>();  //add alinerenderer
+        sdata=skeleton.skeletonData;    //スケルトンデータの取得
+        touchmotion = loadMotionData(savename); //loadMotions
+        grabthreshold *= grabfingers[0].transform.root.lossyScale.x;    //つかみの閾値の調整
+        FH = this.GetComponentsInChildren<FingerHaptics>();
         CenterEye=GameObject.Find("CenterEyeAnchor");
         //SaveMotionFunction();
     }
+
 
     // Update is called once per frame
     void FixedUpdate()
@@ -70,38 +71,70 @@ public class GloveController : MonoBehaviour
             this.transform.Translate(0, 0.1f, 0);
         if (Input.GetKey(KeyCode.R))
         {
-            var look_rotation = Quaternion.LookRotation(CenterEye.transform.forward);
-            var offsetrotation = Quaternion.FromToRotation(Vector3.forward, Vector3.forward);
-            this.transform.rotation = look_rotation * offsetrotation;
+            var look_rotation = Quaternion.LookRotation(CenterEye.transform.up,-CenterEye.transform.forward);//正面,左、頭上,下
+            var diff_rotation = Quaternion.Inverse(look_rotation) * GameObject.Find("hand_l").transform.rotation;
+            Debug.Log("dif:"+diff_rotation.eulerAngles);
+            var offsetrotation = Quaternion.FromToRotation(offset[0], offset[1]);
+            this.transform.rotation = look_rotation*offsetrotation;
+            //GameObject.Find("hand_l").transform.rotation= look_rotation * offsetrotation;
             //this.gameObject.GetComponent<Skeleton>().enabled = false;
         }
         if (Input.GetKey(KeyCode.A))
             this.gameObject.GetComponent<Skeleton>().enabled = true;
         if (Input.GetKey(KeyCode.P))
         {
-            Debug.Log(CenterEye.transform.forward);
-            lineRenderer.SetPosition(0, CenterEye.transform.position);
-            lineRenderer.SetPosition(1, CenterEye.transform.position +CenterEye.transform.forward*length);
+            Debug.Log(GameObject.Find("hand_l").transform.rotation.eulerAngles);
+            //Debug.Log(CenterEye.transform.forward);
+            //lineRenderer.SetPosition(0, CenterEye.transform.position);
+            //lineRenderer.SetPosition(1, CenterEye.transform.position +CenterEye.transform.forward*length);
+        }
+
+        if(mesh!=null)
+        {
+            if (!check_collisions())
+            {
+                //this.gameObject.GetComponent<Skeleton>().ResetToBindPose();
+                mesh.GetComponent<Skeleton>().enabled = false;
+                //Debug.Log("stop");
+            }
+            else
+            {
+                mesh.GetComponent<Skeleton>().enabled = true;
+            }
+            if (mesh.GetComponent<Skeleton>().enabled == true)
+                motiontype = MotionDetector();
+        }
+        else
+        {
+            if (this.GetComponent<Skeleton>().enabled == true)
+                motiontype = MotionDetector();
         }
             
-        if (check_collisions())
-        {
-            //this.gameObject.GetComponent<Skeleton>().ResetToBindPose();
-            this.gameObject.GetComponent<Skeleton>().playanimation = false;
-            //Debug.Log("stop");
-        }
-        if(this.gameObject.GetComponent<Skeleton>().enabled==true)
-            motiontype =MotionDetector();
-        if(grabObj != null && motiontype=="grabBydot"&&premotion!="grabBydot")
+
+        if (grabObj != null && motiontype=="grabBydot"&&premotion!="grabBydot")
         {
             Debug.Log(grabObj.name);
             grabObj.gameObject.transform.SetParent(grabfingers[0].transform);
-            grabObj.GetComponent<Rigidbody>().isKinematic = true;
+            if (grabObj.tag == "fire_sphere")
+            {
+                foreach (var rb in grabObj.GetComponentsInChildren<Rigidbody>())
+                    rb.isKinematic = true;
+            }
+            else
+                grabObj.GetComponent<Rigidbody>().isKinematic = true;
         }
         else if(grabObj != null && motiontype != "grabBydot" && premotion == "grabBydot")
         {
-            grabObj.GetComponent<Rigidbody>().isKinematic = false; //childrenまでisKinematicをfalseにしたほうがいいかも
+            Debug.Log("unpair");
+            if (grabObj.tag == "fire_sphere")
+            {
+                foreach (var rb in grabObj.GetComponentsInChildren<Rigidbody>())
+                    rb.isKinematic = false;
+            }
+            else
+                grabObj.GetComponent<Rigidbody>().isKinematic = false; 
             grabObj.transform.parent = null;
+            grabObj = null;
         }
         if (motiontype=="grab"&&premotion!="grab")
         {
@@ -120,8 +153,18 @@ public class GloveController : MonoBehaviour
         }
         else if(grabObj!=null&&motiontype!="grab"&&premotion=="grab")
         {
-            grabObj.GetComponent<Rigidbody>().isKinematic = false;
-            grabObj.transform.parent = null;
+            if(grabObj.tag=="fire_sphere")
+            {
+                foreach(var rb in grabObj.GetComponentsInChildren<Rigidbody>())
+                    rb.isKinematic = false;
+                grabObj.transform.parent = null;
+            }
+            else
+            {
+                grabObj.GetComponent<Rigidbody>().isKinematic = false;
+                grabObj.transform.parent = null;
+            }
+            
         }
         if(display_razer)
         {
@@ -157,7 +200,7 @@ public class GloveController : MonoBehaviour
                             targets[j].panelrotation(2);    //左回転
                         }
                     }
-                    vibration();
+                    vibration(strength,0.3f);
                 }
                 if (motiontype == "touch")
                 {
@@ -182,16 +225,17 @@ public class GloveController : MonoBehaviour
         bool flag = false;
         for (int i = 0; i < FH.Length; i++)
         {
+            Debug.Log(FH[i].t_Collisions.Length);
             if (FH[i].t_Collisions.Length == 0)
                 flag = true;
         }
         return flag;
     }
 
-    public void vibration()
+    public void vibration(float[] p_strength,float time)
     {
-        ManusManager.communicationHub?.SendHapticDataForSkeleton(sdata.id, sdata.chains[0].dataSide, strength);
-        Invoke("vibration_stop", 0.3f);
+        ManusManager.communicationHub?.SendHapticDataForSkeleton(sdata.id, sdata.chains[0].dataSide, p_strength);
+        Invoke("vibration_stop", time);
     }
     public void vibration_stop()
     {
@@ -201,10 +245,10 @@ public class GloveController : MonoBehaviour
     {
         if (IsTouchMotion())
             return "touch";
-        if (IsGrabByCollision())
-            return "grabByCollision";
-        //if (IsGrabByDot())
-        //    return "grabBydot";
+        //if (IsGrabByCollision())
+        //    return "grabByCollision";
+        if (IsGrabByDot())
+            return "grabBydot";
         //if (IsGrab())
         //    return "grab";
         return "null";
@@ -272,8 +316,8 @@ public class GloveController : MonoBehaviour
                     {
                         if (d.Value.tag == "grabbable")
                             grabObj = d.Value;
-                        else
-                            grabObj = null;
+                        else if (d.Value.transform.root.tag == "shovel"|| d.Value.transform.root.tag=="fire_sphere")
+                            grabObj = d.Value.transform.root.gameObject;
                         return true;
                     }
                         

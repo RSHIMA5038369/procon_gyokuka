@@ -8,6 +8,8 @@ TagManager:
   - RoomLight
   - SamplesInfoPanel
   - grabbable
+  - shovel
+  - fire_sphere
   layers:
   - Default
   - TransparentFX
