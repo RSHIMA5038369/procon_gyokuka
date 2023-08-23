@@ -11,6 +11,7 @@ TagManager:
   - shovel
   - fire_sphere
   - selectable
+  - star_controller
   layers:
   - Default
   - TransparentFX

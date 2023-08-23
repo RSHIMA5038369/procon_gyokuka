@@ -85,8 +85,26 @@ public class GloveController : MonoBehaviour
         }
 
         grabfunction();
-        
-        if(display_razer)
+
+        for (int i = 0; i < FH.Length; i++)
+        {
+            Debug.Log(FH[i].t_Collisions.Length);
+            foreach(var coll in FH[i].t_Collisions)
+            {
+                if (coll.gameObject.tag == "selectable")
+                {
+                    StarController SC = GameObject.FindGameObjectWithTag("star_controller").GetComponent<StarController>();
+                    if(int.Parse(coll.gameObject.name)!=SC.selectindex)
+                    {
+                        SC.selectindex = int.Parse(coll.gameObject.name);
+                        SC.BeTouched();
+                    }
+                        
+                }
+            }
+        }
+
+        if (display_razer)
         {
             slidefunction();
         }
@@ -201,7 +219,7 @@ public class GloveController : MonoBehaviour
             {
                 prehitpos = hit.point;
             }
-            difx = hit.point.x - prehitpos.x;
+            difx = hit.point.x - prehitpos.x;   //‰ü—Ç‚Ì—]’n‚ ‚è
             //Debug.Log("dif"+Mathf.Abs(difx));
             //Debug.Log("threshold"+threshold);
             //Debug.Log(Mathf.Abs(difx)>threshold);
@@ -435,9 +453,5 @@ public class GloveController : MonoBehaviour
         reader.Close();
         Debug.Log("Loaded");
         return JsonUtility.FromJson<Motion>(datastr);
-    }
-    private void OnCollisionEnter(Collision collision)
-    {
-        Debug.Log("collision:"+collision.gameObject.name);
     }
 }

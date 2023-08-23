@@ -7,15 +7,17 @@ public class StarController : MonoBehaviour
 {
     string starfilePath = "/Stars";
     public Transform[] starPos;
+    public Transform SelectStar;
+    public GameObject SelectStar_gb;
     public int index = 0;
-    private int selectindex=1000;
+    public int selectindex=1000;
     public GameObject star;
-    public List<GameObject> stars = new List<GameObject>();
+    public List<GameObject> stars_gb = new List<GameObject>();
 
     [System.Serializable]
     public class StarInfo
     {
-        int star_num;
+        public int star_num;
         List<Dictionary<string, float>> composition=new List<Dictionary<string, float>>();
         public float radious;
         List<Color> color=new List<Color>();
@@ -55,6 +57,7 @@ public class StarController : MonoBehaviour
         }
 
     }
+    FileInfo[] info;
     List<StarInfo> starinfo = new List<StarInfo>();
     // Start is called before the first frame update
     void Start()
@@ -69,7 +72,7 @@ public class StarController : MonoBehaviour
         //s.SetSmoke(0.1f);
         //SaveStarData(s, "practice3");
         DirectoryInfo dir = new DirectoryInfo(Application.dataPath + starfilePath);//ファイル参照
-        FileInfo[] info = dir.GetFiles("*.json");
+        info = dir.GetFiles("*.json");
         foreach (FileInfo f in info)
         {
             Debug.Log(f.Name);
@@ -78,7 +81,7 @@ public class StarController : MonoBehaviour
         }
         for (int i = 0; i < starPos.Length; i++)
         {
-            stars.Add(Instantiate(star, starPos[i].position, Quaternion.identity));
+            stars_gb.Add(Instantiate(star, starPos[i].position, Quaternion.identity));
         }
         DisplayStars();
     }
@@ -101,17 +104,20 @@ public class StarController : MonoBehaviour
         int tmpindex = index;
         for(int i=0;i<starPos.Length;i++)
         {
-            stars[i].GetComponent<MeshRenderer>().enabled = false;
+            stars_gb[i].GetComponent<MeshRenderer>().enabled = false;
         }
         for(int i=0;i<starPos.Length;i++)
         {
-            if (i == selectindex)
-                tmpindex++;
+            if (i == selectindex)   //SELECT中にする
+            {
+
+            }
             if (tmpindex >= starinfo.Count)
                 tmpindex = 0;
 
-            stars[i].GetComponent<MeshRenderer>().enabled = true;
-            stars[i].transform.localScale = starinfo[tmpindex].radious * new Vector3(1,1,1);//表示処理
+            stars_gb[i].GetComponent<MeshRenderer>().enabled = true;
+            stars_gb[i].name = ""+tmpindex;
+            stars_gb[i].transform.localScale = starinfo[tmpindex].radious * new Vector3(1,1,1);//表示処理
             //パラメータ表示
 
             if (tmpindex + 1%starinfo.Count == index)
@@ -129,30 +135,40 @@ public class StarController : MonoBehaviour
             if (gb.transform.parent == null)
             {
                 stars.Add(gb);
+                count++;
             }
         }
-        //ファイルに反映させる
+        starinfo[selectindex].star_num = count;//ファイルに反映させる
+        SaveStarData(starinfo[selectindex], info[selectindex].Name);
         foreach(var star in stars)//星を消す
         {
             Destroy(star);
         }
         
     }
+    public void BeTouched()
+    {
+        for(int i=0;i<starinfo[selectindex].star_num;i++)
+        {
+            Instantiate(star, SelectStar.position, Quaternion.identity);
+        }
+    }
 
-    public void SaveStarData(StarInfo starinfo, string name)
+
+    public void SaveStarData(StarInfo starinfo, string name)    //セーブ
     {
         StreamWriter writer;
 
         string jsonstr = JsonUtility.ToJson(starinfo);
 
-        writer = new StreamWriter(Application.dataPath + starfilePath +"/"+ name + ".json", false);
+        writer = new StreamWriter(Application.dataPath + starfilePath +"/"+ name, false);
         writer.Write(jsonstr);
         writer.Flush();
         writer.Close();
         Debug.Log("Saved");
     }
 
-    public StarInfo LoadStarData(string name)
+    public StarInfo LoadStarData(string name)   //ロード
     {
         string datastr = "";
         StreamReader reader;
