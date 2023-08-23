@@ -10,6 +10,7 @@ TagManager:
   - grabbable
   - shovel
   - fire_sphere
+  - selectable
   layers:
   - Default
   - TransparentFX

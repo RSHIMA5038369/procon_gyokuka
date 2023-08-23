@@ -8,18 +8,18 @@ using Manus;
 
 public class GloveController : MonoBehaviour
 {
-    public bool display_razer = true;
-    public GameObject ORObject;
-    public LineRenderer lineRenderer;
+    public bool display_razer = true; //レーザーの表示非表示(スタート画面専用)
+    public GameObject ORObject; //  レーザー始点
+    public LineRenderer lineRenderer; //レーザー用
     Vector3 prehitpos=Vector3.zero;
     float difx;
     public float threshold=0.5f;
     public float length = 5f;
-    public ChooseMove[] targets;
+    public ChooseMove[] targets;    //スライドオブジェクト
     public Skeleton skeleton;
     public SkeletonData sdata;
     public string savename = "practicedata";
-    public GameObject[] detectfingers;
+    public GameObject[] detectfingers;  //モーションファイルと見比べるオブジェクトの指定
     public GameObject[] grabfingers; //0は親指
     public float grabthreshold = 1;
     public float fingerthreshold = 30;
@@ -61,33 +61,7 @@ public class GloveController : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        if (Input.GetKey(KeyCode.LeftArrow))
-            this.transform.Translate(-0.1f, 0, 0);
-        if (Input.GetKey(KeyCode.RightArrow))
-            this.transform.Translate(0.1f, 0, 0);
-        if (Input.GetKey(KeyCode.UpArrow))
-            this.transform.Translate(0, 0.1f, 0);
-        if (Input.GetKey(KeyCode.DownArrow))
-            this.transform.Translate(0, 0.1f, 0);
-        if (Input.GetKey(KeyCode.R))
-        {
-            var look_rotation = Quaternion.LookRotation(CenterEye.transform.up,-CenterEye.transform.forward);//正面,左、頭上,下
-            var diff_rotation = Quaternion.Inverse(look_rotation) * GameObject.Find("hand_l").transform.rotation;
-            Debug.Log("dif:"+diff_rotation.eulerAngles);
-            var offsetrotation = Quaternion.FromToRotation(offset[0], offset[1]);
-            this.transform.rotation = look_rotation*offsetrotation;
-            //GameObject.Find("hand_l").transform.rotation= look_rotation * offsetrotation;
-            //this.gameObject.GetComponent<Skeleton>().enabled = false;
-        }
-        if (Input.GetKey(KeyCode.A))
-            this.gameObject.GetComponent<Skeleton>().enabled = true;
-        if (Input.GetKey(KeyCode.P))
-        {
-            Debug.Log(GameObject.Find("hand_l").transform.rotation.eulerAngles);
-            //Debug.Log(CenterEye.transform.forward);
-            //lineRenderer.SetPosition(0, CenterEye.transform.position);
-            //lineRenderer.SetPosition(1, CenterEye.transform.position +CenterEye.transform.forward*length);
-        }
+        keybordInput();
 
         if(mesh!=null)
         {
@@ -109,9 +83,54 @@ public class GloveController : MonoBehaviour
             if (this.GetComponent<Skeleton>().enabled == true)
                 motiontype = MotionDetector();
         }
-            
 
-        if (grabObj != null && motiontype=="grabBydot"&&premotion!="grabBydot")
+        grabfunction();
+        
+        if(display_razer)
+        {
+            slidefunction();
+        }
+        
+        if (premotion != motiontype)
+        {
+            premotion = motiontype;
+            Debug.Log(sdata.chains[0].dataSide + ":" + motiontype);
+        }
+    }
+    private void keybordInput()
+    {
+        if (Input.GetKey(KeyCode.LeftArrow))
+            this.transform.Translate(-0.1f, 0, 0);
+        if (Input.GetKey(KeyCode.RightArrow))
+            this.transform.Translate(0.1f, 0, 0);
+        if (Input.GetKey(KeyCode.UpArrow))
+            this.transform.Translate(0, 0.1f, 0);
+        if (Input.GetKey(KeyCode.DownArrow))
+            this.transform.Translate(0, 0.1f, 0);
+        if (Input.GetKey(KeyCode.R))
+        {
+            var look_rotation = Quaternion.LookRotation(CenterEye.transform.up, -CenterEye.transform.forward);//正面,左、頭上,下
+            var diff_rotation = Quaternion.Inverse(look_rotation) * GameObject.Find("hand_l").transform.rotation;
+            Debug.Log("dif:" + diff_rotation.eulerAngles);
+            var offsetrotation = Quaternion.FromToRotation(offset[0], offset[1]);
+            this.transform.rotation = look_rotation * offsetrotation;
+            //GameObject.Find("hand_l").transform.rotation= look_rotation * offsetrotation;
+            //this.gameObject.GetComponent<Skeleton>().enabled = false;
+        }
+        if (Input.GetKey(KeyCode.A))
+            this.gameObject.GetComponent<Skeleton>().enabled = true;
+        if (Input.GetKey(KeyCode.P))
+        {
+            Debug.Log(GameObject.Find("hand_l").transform.rotation.eulerAngles);
+            //Debug.Log(CenterEye.transform.forward);
+            //lineRenderer.SetPosition(0, CenterEye.transform.position);
+            //lineRenderer.SetPosition(1, CenterEye.transform.position +CenterEye.transform.forward*length);
+        }
+    }
+
+    private void grabfunction()
+    {
+        if (grabObj != null && motiontype == "grabBydot" && premotion != "grabBydot")
         {
             Debug.Log(grabObj.name);
             grabObj.gameObject.transform.SetParent(grabfingers[0].transform);
@@ -123,7 +142,7 @@ public class GloveController : MonoBehaviour
             else
                 grabObj.GetComponent<Rigidbody>().isKinematic = true;
         }
-        else if(grabObj != null && motiontype != "grabBydot" && premotion == "grabBydot")
+        else if (grabObj != null && motiontype != "grabBydot" && premotion == "grabBydot")
         {
             Debug.Log("unpair");
             if (grabObj.tag == "fire_sphere")
@@ -132,30 +151,30 @@ public class GloveController : MonoBehaviour
                     rb.isKinematic = false;
             }
             else
-                grabObj.GetComponent<Rigidbody>().isKinematic = false; 
+                grabObj.GetComponent<Rigidbody>().isKinematic = false;
             grabObj.transform.parent = null;
             grabObj = null;
         }
-        if (motiontype=="grab"&&premotion!="grab")
+        if (motiontype == "grab" && premotion != "grab")
         {
             RaycastHit grabhit;
-            if(Physics.Raycast(grabray,out grabhit))
+            if (Physics.Raycast(grabray, out grabhit))
             {
-                if (grabhit.collider.gameObject.tag=="grabbable")
+                if (grabhit.collider.gameObject.tag == "grabbable")
                 {
                     grabObj = grabhit.collider.gameObject;
                     Debug.Log(grabhit.collider.gameObject.name);
                     grabhit.collider.gameObject.transform.SetParent(grabfingers[0].transform);
                     grabhit.collider.gameObject.GetComponent<Rigidbody>().isKinematic = true;
                 }
-                    
+
             }
         }
-        else if(grabObj!=null&&motiontype!="grab"&&premotion=="grab")
+        else if (grabObj != null && motiontype != "grab" && premotion == "grab")
         {
-            if(grabObj.tag=="fire_sphere")
+            if (grabObj.tag == "fire_sphere")
             {
-                foreach(var rb in grabObj.GetComponentsInChildren<Rigidbody>())
+                foreach (var rb in grabObj.GetComponentsInChildren<Rigidbody>())
                     rb.isKinematic = false;
                 grabObj.transform.parent = null;
             }
@@ -164,62 +183,58 @@ public class GloveController : MonoBehaviour
                 grabObj.GetComponent<Rigidbody>().isKinematic = false;
                 grabObj.transform.parent = null;
             }
-            
-        }
-        if(display_razer)
-        {
-            Ray ray = new Ray(ORObject.transform.position, -ORObject.transform.right * length); // Rayを生成;
-            lineRenderer.SetPosition(0, ORObject.transform.position);
-            lineRenderer.SetPosition(1, ORObject.transform.position - ORObject.transform.right * length);
 
-            RaycastHit hit;
-            if (Physics.Raycast(ray, out hit)) // もしRayを投射して何らかのコライダーに衝突したら
-            {
-                //変位でスライド検出
-                if (prehitpos == Vector3.zero)
-                {
-                    prehitpos = hit.point;
-                }
-                difx = hit.point.x - prehitpos.x;
-                //Debug.Log("dif"+Mathf.Abs(difx));
-                //Debug.Log("threshold"+threshold);
-                //Debug.Log(Mathf.Abs(difx)>threshold);
-                if (Mathf.Abs(difx) > threshold)
-                {
-                    if (difx > 0)
-                    {
-                        for (int j = 0; j < targets.Length; j++)
-                        {
-                            targets[j].panelrotation(1);    //右回転
-                        }
-                    }
-                    else
-                    {
-                        for (int j = 0; j < targets.Length; j++)
-                        {
-                            targets[j].panelrotation(2);    //左回転
-                        }
-                    }
-                    vibration(strength,0.3f);
-                }
-                if (motiontype == "touch")
-                {
-                    //Vector3 difobj = -ORObject.transform.right;
-                }
-                prehitpos = hit.point;
-            }
-            else
-            {
-                prehitpos = Vector3.zero;
-            }
-        }
-        
-        if (premotion != motiontype)
-        {
-            premotion = motiontype;
-            Debug.Log(sdata.chains[0].dataSide + ":" + motiontype);
         }
     }
+
+    private void slidefunction()
+    {
+        Ray ray = new Ray(ORObject.transform.position, -ORObject.transform.right * length); // Rayを生成;
+        lineRenderer.SetPosition(0, ORObject.transform.position);
+        lineRenderer.SetPosition(1, ORObject.transform.position - ORObject.transform.right * length);
+
+        RaycastHit hit;
+        if (Physics.Raycast(ray, out hit)) // もしRayを投射して何らかのコライダーに衝突したら
+        {
+            //変位でスライド検出
+            if (prehitpos == Vector3.zero)
+            {
+                prehitpos = hit.point;
+            }
+            difx = hit.point.x - prehitpos.x;
+            //Debug.Log("dif"+Mathf.Abs(difx));
+            //Debug.Log("threshold"+threshold);
+            //Debug.Log(Mathf.Abs(difx)>threshold);
+            if (Mathf.Abs(difx) > threshold)
+            {
+                if (difx > 0)
+                {
+                    for (int j = 0; j < targets.Length; j++)
+                    {
+                        targets[j].panelrotation(1);    //右回転
+                    }
+                }
+                else
+                {
+                    for (int j = 0; j < targets.Length; j++)
+                    {
+                        targets[j].panelrotation(2);    //左回転
+                    }
+                }
+                vibration(strength, 0.3f);
+            }
+            if (motiontype == "touch")
+            {
+                //Vector3 difobj = -ORObject.transform.right;
+            }
+            prehitpos = hit.point;
+        }
+        else
+        {
+            prehitpos = Vector3.zero;
+        }
+    }
+
     private bool check_collisions()
     {
         bool flag = false;
@@ -306,7 +321,7 @@ public class GloveController : MonoBehaviour
             {
                 if (d.Key == check.Key)
                     continue;
-                if(d.Value==check.Value)
+                if(d.Value==check.Value)//grabobjが入ったらangleだけ確かめる？
                 {
                     //Debug.Log("d:"+d.Key + d.Value);
                     //Debug.Log("check:"+check.Key+check.Value);

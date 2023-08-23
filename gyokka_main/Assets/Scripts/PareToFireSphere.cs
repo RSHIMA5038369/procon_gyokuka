@@ -19,12 +19,12 @@ public class PareToFireSphere : MonoBehaviour
     }
     private void OnTriggerStay(Collider other)
     {
-        if (other.gameObject.tag == "grabbable"&&IsNotGrab(other.gameObject))
+        if (other.gameObject.tag == "grabbable"&&IsNotGrab(other.gameObject)&&other.transform.root.tag!="fire_sphere")
             other.gameObject.transform.SetParent(parentObj.transform);
     }
     private void OnTriggerExit(Collider other)
     {
-        if (other.gameObject.tag == "grabbable" && IsNotGrab(other.gameObject))
+        if (other.gameObject.transform.root.gameObject==this.gameObject.transform.root.gameObject)
             other.gameObject.transform.parent = null;
     }
     private bool IsNotGrab(GameObject gb)
