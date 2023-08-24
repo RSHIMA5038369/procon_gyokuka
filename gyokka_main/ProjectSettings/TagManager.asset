@@ -12,6 +12,7 @@ TagManager:
   - fire_sphere
   - selectable
   - star_controller
+  - button
   layers:
   - Default
   - TransparentFX
@@ -19,7 +20,7 @@ TagManager:
   - PostProcessing
   - Water
   - UI
-  - 
+  - Thlidable
   - 
   - 
   - 

@@ -12,7 +12,6 @@ public class GloveController : MonoBehaviour
     public GameObject ORObject; //  レーザー始点
     public LineRenderer lineRenderer; //レーザー用
     Vector3 prehitpos=Vector3.zero;
-    float difx;
     public float threshold=0.5f;
     public float length = 5f;
     public ChooseMove[] targets;    //スライドオブジェクト
@@ -36,8 +35,9 @@ public class GloveController : MonoBehaviour
     public GameObject mesh;
     public Vector3 GloveResetR = new Vector3(350, 86, 351);
     public GameObject CenterEye;
-
+    public SceneChanger scene_changer;
     public Vector3[] offset;
+    private int layermask=1<<6;
     [System.Serializable]
     public class Motion
     {
@@ -91,6 +91,7 @@ public class GloveController : MonoBehaviour
             //Debug.Log(FH[i].t_Collisions.Length);
             foreach(var coll in FH[i].t_Collisions)
             {
+                Debug.Log(coll.gameObject.name);
                 if (coll.gameObject.tag == "selectable")
                 {
                     StarController SC = GameObject.FindGameObjectWithTag("star_controller").GetComponent<StarController>();
@@ -98,16 +99,17 @@ public class GloveController : MonoBehaviour
                     {
                         SC.SelectStars(int.Parse(coll.gameObject.name));
                         
-                    }
-                        
+                    }     
+                }
+                if(coll.gameObject.tag=="button")
+                {
+                    scene_changer.Change_Scene(coll.gameObject.name);
                 }
             }
         }
 
-        if (display_razer)
-        {
-            slidefunction();
-        }
+        slidefunction();
+        
         
         if (premotion != motiontype)
         {
@@ -122,9 +124,9 @@ public class GloveController : MonoBehaviour
         if (Input.GetKey(KeyCode.RightArrow))
             this.transform.Translate(0.1f, 0, 0);
         if (Input.GetKey(KeyCode.UpArrow))
-            this.transform.Translate(0, 0.1f, 0);
+            this.transform.Translate(0, 0, 0.1f);
         if (Input.GetKey(KeyCode.DownArrow))
-            this.transform.Translate(0, 0.1f, 0);
+            this.transform.Translate(0, 0, -0.1f);
         if (Input.GetKey(KeyCode.R))
         {
             var look_rotation = Quaternion.LookRotation(CenterEye.transform.up, -CenterEye.transform.forward);//正面,左、頭上,下
@@ -139,10 +141,7 @@ public class GloveController : MonoBehaviour
             this.gameObject.GetComponent<Skeleton>().enabled = true;
         if (Input.GetKey(KeyCode.P))
         {
-            Debug.Log(GameObject.Find("hand_l").transform.rotation.eulerAngles);
-            //Debug.Log(CenterEye.transform.forward);
-            //lineRenderer.SetPosition(0, CenterEye.transform.position);
-            //lineRenderer.SetPosition(1, CenterEye.transform.position +CenterEye.transform.forward*length);
+            //debug
         }
     }
 
@@ -208,18 +207,24 @@ public class GloveController : MonoBehaviour
     private void slidefunction()
     {
         Ray ray = new Ray(ORObject.transform.position, -ORObject.transform.right * length); // Rayを生成;
-        lineRenderer.SetPosition(0, ORObject.transform.position);
-        lineRenderer.SetPosition(1, ORObject.transform.position - ORObject.transform.right * length);
+        if (display_razer)
+        {
+            lineRenderer.SetPosition(0, ORObject.transform.position);
+            lineRenderer.SetPosition(1, ORObject.transform.position - ORObject.transform.right * length);
+        }
+        
 
         RaycastHit hit;
-        if (Physics.Raycast(ray, out hit)) // もしRayを投射して何らかのコライダーに衝突したら
+        if (Physics.Raycast(ray, out hit,layermask)) // もしRayを投射して何らかのコライダーに衝突したら
         {
+            //Debug.Log(hit.collider.gameObject.name);
             //変位でスライド検出
             if (prehitpos == Vector3.zero)
             {
                 prehitpos = hit.point;
             }
-            difx = hit.point.x - prehitpos.x;   //改良の余地あり
+            var dif = hit.point - prehitpos;   //改良の余地あり
+            float difx = Vector3.Dot(dif, -hit.collider.gameObject.transform.forward);
             //Debug.Log("dif"+Mathf.Abs(difx));
             //Debug.Log("threshold"+threshold);
             //Debug.Log(Mathf.Abs(difx)>threshold);

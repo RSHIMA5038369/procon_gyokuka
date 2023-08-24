@@ -147,7 +147,10 @@ public class StarController : MonoBehaviour
         }
         foreach (var dic in star_dic)
         {
-            starinfo[dic.Key].star_num -= dic.Value;//ファイルに反映させる
+            if(dic.Key==selectindex)
+                starinfo[dic.Key].star_num -= dic.Value;//ファイルに反映させる
+            else
+                starinfo[dic.Key].star_num += dic.Value;
             SaveStarData(starinfo[dic.Key], info[dic.Key].Name);
         }
         

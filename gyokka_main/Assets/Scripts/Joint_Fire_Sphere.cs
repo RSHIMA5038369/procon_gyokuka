@@ -10,11 +10,6 @@ public class Joint_Fire_Sphere : MonoBehaviour
     private Vector3 diff;
     public int step=0;
     public int stepmax = 250;
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
 
     // Update is called once per frame
     private void FixedUpdate()
