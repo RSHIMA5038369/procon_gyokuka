@@ -88,7 +88,7 @@ public class GloveController : MonoBehaviour
 
         for (int i = 0; i < FH.Length; i++)
         {
-            Debug.Log(FH[i].t_Collisions.Length);
+            //Debug.Log(FH[i].t_Collisions.Length);
             foreach(var coll in FH[i].t_Collisions)
             {
                 if (coll.gameObject.tag == "selectable")
@@ -96,8 +96,8 @@ public class GloveController : MonoBehaviour
                     StarController SC = GameObject.FindGameObjectWithTag("star_controller").GetComponent<StarController>();
                     if(int.Parse(coll.gameObject.name)!=SC.selectindex)
                     {
-                        SC.selectindex = int.Parse(coll.gameObject.name);
-                        SC.BeTouched();
+                        SC.SelectStars(int.Parse(coll.gameObject.name));
+                        
                     }
                         
                 }

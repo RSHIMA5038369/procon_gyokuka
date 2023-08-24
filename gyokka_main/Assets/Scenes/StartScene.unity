@@ -620,18 +620,6 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 0.100000024, y: 1, z: 1.0000002}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &435144922
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 435144913}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 252f3ec608658ce4880546ec69662ff9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &620091960
 GameObject:
   m_ObjectHideFlags: 0
@@ -2501,6 +2489,14 @@ MonoBehaviour:
   - 1
   - 1
   - 1
+  grabObj: {fileID: 0}
+  anglethreshold: 0
+  grabray_length: 0.1
+  collisionRange: 7
+  mesh: {fileID: 0}
+  GloveResetR: {x: 350, y: 86, z: 351}
+  CenterEye: {fileID: 0}
+  offset: []
 --- !u!4 &1995977652
 Transform:
   m_ObjectHideFlags: 0

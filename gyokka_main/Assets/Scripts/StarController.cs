@@ -10,67 +10,35 @@ public class StarController : MonoBehaviour
     public Transform SelectStar;
     public GameObject SelectStar_gb;
     public int index = 0;
-    public int selectindex=1000;
+    public int selectindex=-1;
     public GameObject star;
     public List<GameObject> stars_gb = new List<GameObject>();
+    public string savename= "practice2.json";
 
     [System.Serializable]
     public class StarInfo
     {
         public int star_num;
-        List<Dictionary<string, float>> composition=new List<Dictionary<string, float>>();
+        public string[] composition_name;
+        public float[] composition;
         public float radious;
-        List<Color> color=new List<Color>();
-        List<float> smoke=new List<float>();
-        List<float> burnout_time = new List<float>();
-        List<Color> smoke_color = new List<Color>();
-
+        public Color[] color;
+        public float[] smoke;
+        public float[] burnout_time;
+        public Color[] smoke_color;
         public StarInfo()
         {
 
         }
-        public StarInfo(List<Dictionary<string, float>> comp,float r,List<Color> col,List<float> s)
-        {
-            composition = comp;
-            radious = r;
-            color = col;
-            smoke = s;
-        }
-
-        public void SetComposition(string name,float gram)
-        {
-            Dictionary<string, float> comp = new Dictionary<string, float>();
-            comp.Add(name, gram);
-            composition.Add(comp);
-        }
-        public void SetRadious(float r)
-        {
-            radious = r;
-        }
-        public void SetColor(Color col)
-        {
-            color.Add(col);
-        }
-        public void SetSmoke(float s)
-        {
-            smoke.Add(s);
-        }
-
     }
     FileInfo[] info;
     List<StarInfo> starinfo = new List<StarInfo>();
+    public StarInfo s_i = new StarInfo();
     // Start is called before the first frame update
     void Start()
     {
-        //StarInfo s = new StarInfo();
-        //s.SetRadious(0.5f);
-        //s.SetComposition("K",0.5f);
-        //s.SetComposition("Li",0.3f);
-        //s.SetColor(Color.blue);
-        //s.SetColor(Color.red);
-        //s.SetSmoke(0.5f);
-        //s.SetSmoke(0.1f);
-        //SaveStarData(s, "practice3");
+
+        
         DirectoryInfo dir = new DirectoryInfo(Application.dataPath + starfilePath);//ファイル参照
         info = dir.GetFiles("*.json");
         foreach (FileInfo f in info)
@@ -89,14 +57,37 @@ public class StarController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (Input.GetKey(KeyCode.Space))
+            SaveStarData(s_i, savename);
     }
-    private void SelectStars()
+    public void SelectStars(int s_index)
     {
+        if(selectindex>=0)
+        {
+            RemoveRoomStars();
+        }
+        selectindex = s_index;
+
+        StartCoroutine("GenerateStars");
         //選ぶ画面星を置いている後ろ？
         //選ぶ
         //RemoveRoomStars();  //部屋にある玉に入れていない星をなくす
         //生成
+    }
+
+    IEnumerator GenerateStars()
+    {
+        int f_index = selectindex;
+        for (int i = 0; i < starinfo[selectindex].star_num; i++)
+        {
+            if (f_index != selectindex)
+                break;
+            var obj=Instantiate(SelectStar_gb, SelectStar.position, Quaternion.identity);
+            obj.name = ""+selectindex;
+            obj.transform.localScale = starinfo[selectindex].radious * new Vector3(1, 1, 1);
+            yield return new WaitForSeconds(0.5f);
+        }
+        
     }
 
     private void DisplayStars()
@@ -114,11 +105,15 @@ public class StarController : MonoBehaviour
             }
             if (tmpindex >= starinfo.Count)
                 tmpindex = 0;
-
+            //大きさ変更
             stars_gb[i].GetComponent<MeshRenderer>().enabled = true;
             stars_gb[i].name = ""+tmpindex;
-            stars_gb[i].transform.localScale = starinfo[tmpindex].radious * new Vector3(1,1,1);//表示処理
+            stars_gb[i].transform.localScale = starinfo[tmpindex].radious * new Vector3(1,1,1);
             //パラメータ表示
+
+
+
+
 
             if (tmpindex + 1%starinfo.Count == index)
                 break;
@@ -126,32 +121,41 @@ public class StarController : MonoBehaviour
         }
     }
 
-    private void RemoveRoomStars()
+    private void RemoveRoomStars()  //温床
     {
-        int count = 0;
+        Dictionary<int, int> star_dic = new Dictionary<int, int>();
         List<GameObject> stars = new List<GameObject>();
         foreach(var gb in GameObject.FindGameObjectsWithTag("grabbable"))//部屋にある親がない星の数をカウント
         {
-            if (gb.transform.parent == null)
+            if (gb.transform.root.tag == "fire_sphere")
+            {
+                int name_num;
+                if(int.TryParse(gb.name,out name_num))
+                {
+                    stars.Add(gb);
+                    if (star_dic.ContainsKey(name_num))
+                        star_dic[int.Parse(gb.name)]++;
+                    else
+                        star_dic.Add(name_num, 1);
+                }
+                
+            }
+            if (int.TryParse(gb.name,out int result)&&gb.transform.parent==null)
             {
                 stars.Add(gb);
-                count++;
             }
         }
-        starinfo[selectindex].star_num = count;//ファイルに反映させる
-        SaveStarData(starinfo[selectindex], info[selectindex].Name);
+        foreach (var dic in star_dic)
+        {
+            starinfo[dic.Key].star_num -= dic.Value;//ファイルに反映させる
+            SaveStarData(starinfo[dic.Key], info[dic.Key].Name);
+        }
+        
         foreach(var star in stars)//星を消す
         {
             Destroy(star);
         }
         
-    }
-    public void BeTouched()
-    {
-        for(int i=0;i<starinfo[selectindex].star_num;i++)
-        {
-            Instantiate(star, SelectStar.position, Quaternion.identity);
-        }
     }
 
 
