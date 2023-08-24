@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEditor;
+using System.IO;
 
 public class Joint_Fire_Sphere : MonoBehaviour
 {
@@ -24,7 +25,7 @@ public class Joint_Fire_Sphere : MonoBehaviour
                     Destroy(rb);
                 }
             }
-            fire_spheres[0].transform.LookAt(fire_spheres[1].transform);//Ç±ÇÍÇ≈Ç‚ÇÈÇ∆Ç∏ÇÍÇÈÇÃÇ≈êeÇ≈lookatÇ∑ÇÈ
+            fire_spheres[0].transform.LookAt(fire_spheres[1].transform);
             fire_spheres[1].transform.LookAt(fire_spheres[0].transform);
             fire_spheres[0].transform.root.position = Vector3.Lerp(fire_spheres[0].transform.root.position,fire_spheres[1].transform.root.position,(float)step/stepmax);
             if(stepmax<=step)
@@ -32,7 +33,10 @@ public class Joint_Fire_Sphere : MonoBehaviour
 
                 fire_spheres[0].transform.SetParent(fire_spheres[1].transform);
                 this.enabled = false;
-                PrefabUtility.SaveAsPrefabAsset(fire_spheres[0].transform.root.gameObject, "Assets/Prefabs/FireSpheres/"+fire_spheres[0].name+".prefab"); //ñºëOêîéöëùÇ‚Ç≥Ç»Ç¢Ç∆Ç¢ÇØÇ»Ç¢
+                DirectoryInfo dir = new DirectoryInfo(Application.dataPath + "/Prefabs/FireSpheres");
+                FileInfo[] info = dir.GetFiles(fire_spheres[0].name+"*.prefab");
+                string name = fire_spheres[0].name + info.Length;
+                PrefabUtility.SaveAsPrefabAsset(fire_spheres[0].transform.root.gameObject, "Assets/Prefabs/FireSpheres/"+name+".prefab"); 
 
             }
             step++;

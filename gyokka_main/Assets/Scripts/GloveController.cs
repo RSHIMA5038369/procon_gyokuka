@@ -223,11 +223,8 @@ public class GloveController : MonoBehaviour
             {
                 prehitpos = hit.point;
             }
-            var dif = hit.point - prehitpos;   //‰ü—Ç‚Ì—]’n‚ ‚è
+            var dif = hit.point - prehitpos;
             float difx = Vector3.Dot(dif, -hit.collider.gameObject.transform.forward);
-            //Debug.Log("dif"+Mathf.Abs(difx));
-            //Debug.Log("threshold"+threshold);
-            //Debug.Log(Mathf.Abs(difx)>threshold);
             if (Mathf.Abs(difx) > threshold)
             {
                 if (difx > 0)
@@ -248,6 +245,7 @@ public class GloveController : MonoBehaviour
             }
             if (motiontype == "touch")
             {
+                //freeslide
                 //Vector3 difobj = -ORObject.transform.right;
             }
             prehitpos = hit.point;
