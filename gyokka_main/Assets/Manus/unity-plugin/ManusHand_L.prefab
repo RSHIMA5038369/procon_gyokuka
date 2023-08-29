@@ -515,7 +515,6 @@ GameObject:
   - component: {fileID: 4428137923995253489}
   - component: {fileID: 4428137923995253488}
   - component: {fileID: 4428137923995253495}
-  - component: {fileID: 4428137923995253494}
   - component: {fileID: 4428137923995253493}
   - component: {fileID: 4428137923995253492}
   - component: {fileID: 4428137923995253451}
@@ -1788,21 +1787,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b3c8f5d78ae9a7468fb5c8128c3ae77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!138 &4428137923995253494
-FixedJoint:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4428137923995253449}
-  m_ConnectedBody: {fileID: 0}
-  m_ConnectedArticulationBody: {fileID: 0}
-  m_BreakForce: Infinity
-  m_BreakTorque: Infinity
-  m_EnableCollision: 0
-  m_EnablePreprocessing: 1
-  m_MassScale: 1
-  m_ConnectedMassScale: 1
 --- !u!120 &4428137923995253493
 LineRenderer:
   m_ObjectHideFlags: 0
@@ -1975,8 +1959,6 @@ MonoBehaviour:
   lineRenderer: {fileID: 0}
   threshold: 0.5
   length: 5
-  targets:
-  - {fileID: 0}
   skeleton: {fileID: 4428137923995253489}
   sdata:
     id: 0
@@ -2039,6 +2021,8 @@ MonoBehaviour:
   mesh: {fileID: 0}
   GloveResetR: {x: 350, y: 86, z: 351}
   CenterEye: {fileID: 0}
+  scene_changer: {fileID: 0}
+  offset: []
 --- !u!1 &4428137924013366623
 GameObject:
   m_ObjectHideFlags: 0

@@ -49,7 +49,9 @@ public class StarController : MonoBehaviour
         }
         for (int i = 0; i < starPos.Length; i++)
         {
-            stars_gb.Add(Instantiate(star, starPos[i].position, Quaternion.identity));
+            var obj = Instantiate(star, starPos[i].position, Quaternion.identity);
+            stars_gb.Add(obj);
+            obj.transform.SetParent(this.gameObject.transform);
         }
         DisplayStars();
     }
@@ -90,18 +92,19 @@ public class StarController : MonoBehaviour
         
     }
 
-    private void DisplayStars()
+    public void DisplayStars()
     {
+        index =(index+starPos.Length)% starPos.Length;
         int tmpindex = index;
-        for(int i=0;i<starPos.Length;i++)
-        {
-            stars_gb[i].GetComponent<MeshRenderer>().enabled = false;
-        }
+        //for(int i=0;i<starPos.Length;i++)
+        //{
+        //    stars_gb[i].GetComponent<MeshRenderer>().enabled = false;
+        //}
         for(int i=0;i<starPos.Length;i++)
         {
             if (i == selectindex)   //SELECT’†‚É‚·‚é
             {
-
+                
             }
             if (tmpindex >= starinfo.Count)
                 tmpindex = 0;
