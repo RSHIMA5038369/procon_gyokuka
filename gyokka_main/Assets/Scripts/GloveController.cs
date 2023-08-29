@@ -54,8 +54,8 @@ public class GloveController : MonoBehaviour
         layermask = 1 << LayerMask.NameToLayer("Thlidable");
         lineRenderer = this.gameObject.GetComponent<LineRenderer>();  //add alinerenderer
         sdata = skeleton.skeletonData;    //スケルトンデータの取得
-        touchmotion = loadMotionData(savename[0]); //loadMotions
-        releasemotion = loadMotionData(savename[1]);
+        //touchmotion = loadMotionData(savename[0]); //loadMotions
+        //releasemotion = loadMotionData(savename[1]);
         grabthreshold *= grabfingers[0].transform.root.lossyScale.x;    //つかみの閾値の調整
         FH = this.gameObject.GetComponentsInChildren<FingerHaptics>();
         if(skeleton.enableHaptics==true&&FH==null)
@@ -152,9 +152,9 @@ public class GloveController : MonoBehaviour
         {
             var dif = this.gameObject.transform.position - ORObject.transform.position;
             ORObject.transform.parent.transform.position += dif;
-            var look_rotation = Quaternion.LookRotation(Camera.main.transform.forward-ORObject.transform.forward);//正面,左、頭上,下
-            //var diff_rotation = Quaternion.Inverse(look_rotation) * GameObject.Find("hand_l").transform.rotation;
-            //Debug.Log("dif:" + diff_rotation.eulerAngles);
+            var look_rotation = Quaternion.LookRotation(Camera.main.transform.forward,Vector3.up);//正面,左、頭上,下 //lateupdateでlocalを上書きしたい
+            //var diff_rotation = Quaternion.Inverse(look_rotation) * ORObject.transform.rotation;
+            Debug.Log("rotation_" + sdata.chains[0].dataSide +":"+ look_rotation.eulerAngles);
             //var offsetrotation = Quaternion.FromToRotation(offset[0], offset[1]);
             this.transform.rotation *= look_rotation;
             ////GameObject.Find("hand_l").transform.rotation= look_rotation * offsetrotation;
