@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 6155287257890374869}
   m_Layer: 0
   m_Name: guide_ball
-  m_TagString: Untagged
+  m_TagString: guide_ball
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -99,6 +99,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   timemax: 3
   time: 0
+  on_ball: 0
 --- !u!135 &6155287257890374869
 SphereCollider:
   m_ObjectHideFlags: 0

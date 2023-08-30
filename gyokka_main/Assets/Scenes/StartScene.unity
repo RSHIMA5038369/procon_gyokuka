@@ -1079,6 +1079,17 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d9809c5e8418bb047bf2c8ba1d1a2cec, type: 3}
+--- !u!114 &1247558520 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8761861109048497179, guid: 888692e40c8601c47a37ecda0e702185, type: 3}
+  m_PrefabInstance: {fileID: 8761861109844195661}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1649296a23018e14baf97b73011b7354, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1310224043
 GameObject:
   m_ObjectHideFlags: 0
@@ -1163,7 +1174,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1346985423827161491}
+      - m_Target: {fileID: 1247558520}
         m_TargetAssemblyTypeName: GloveController, Assembly-CSharp
         m_MethodName: SaveMotionFunction
         m_Mode: 1
@@ -1768,17 +1779,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6714c57ef888444dbcd902e23fc32c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1346985423827161491 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4214404799257109954, guid: f751077af0a612c4980122870910ad60, type: 3}
-  m_PrefabInstance: {fileID: 4214404801228382319}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1649296a23018e14baf97b73011b7354, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1846929013990586117 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2584238191052478314, guid: f751077af0a612c4980122870910ad60, type: 3}
@@ -2158,6 +2158,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8761861109048497179, guid: 888692e40c8601c47a37ecda0e702185, type: 3}
+      propertyPath: save_num
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8761861109048497179, guid: 888692e40c8601c47a37ecda0e702185, type: 3}
       propertyPath: save_hand
       value: Right
       objectReference: {fileID: 0}
@@ -2170,9 +2174,21 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 467517609}
     - target: {fileID: 8761861109048497179, guid: 888692e40c8601c47a37ecda0e702185, type: 3}
+      propertyPath: savename.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8761861109048497179, guid: 888692e40c8601c47a37ecda0e702185, type: 3}
       propertyPath: targets.Array.data[0]
       value: 
       objectReference: {fileID: 830482469}
+    - target: {fileID: 8761861109048497179, guid: 888692e40c8601c47a37ecda0e702185, type: 3}
+      propertyPath: savename.Array.data[0]
+      value: touchdata
+      objectReference: {fileID: 0}
+    - target: {fileID: 8761861109048497179, guid: 888692e40c8601c47a37ecda0e702185, type: 3}
+      propertyPath: savename.Array.data[1]
+      value: releasedata
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 888692e40c8601c47a37ecda0e702185, type: 3}
 --- !u!1001 &9010230309052212457

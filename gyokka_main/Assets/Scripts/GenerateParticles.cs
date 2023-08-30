@@ -20,6 +20,10 @@ public class GenerateParticles : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if(Input.GetKeyDown(KeyCode.C))
+        {
+            var obj = Instantiate(origin_object, this.gameObject.transform.position, Quaternion.identity);
+            obj.transform.SetParent(this.gameObject.transform);
+        }
     }
 }

@@ -13,6 +13,9 @@ TagManager:
   - selectable
   - star_controller
   - button
+  - guide_ball
+  - guide_sphere
+  - inside_sphere
   layers:
   - Default
   - TransparentFX

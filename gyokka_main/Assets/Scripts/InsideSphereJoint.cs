@@ -1,0 +1,54 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class InsideSphereJoint : MonoBehaviour
+{
+    public float timemax = 3;
+    public float time = 0;
+
+    private void OnTriggerEnter(Collider other)
+    {
+        Debug.Log("enter:"+other.gameObject.name);
+        if(other.gameObject.transform.root.tag=="inside_sphere")
+        {
+            other.transform.root.rotation = this.transform.parent.parent.rotation;
+            
+            var SG = other.GetComponent<SphereGuide>();
+            if(SG!=null)
+            {
+                SG.enabled = true;
+            }
+            StartCoroutine(on_guide(other.gameObject));
+        }
+        else if(other.gameObject.transform.root.tag == "Player")
+        {
+            var GC = other.gameObject.GetComponent<GloveController>();
+            if (GC.grabObj.tag=="inside_sphere")
+            {
+                GC.grabObj = null;
+                other.transform.root.rotation = this.transform.parent.parent.rotation;
+
+                var SG = other.GetComponent<SphereGuide>();
+                if (SG != null)
+                {
+                    SG.enabled = true;
+                }
+                StartCoroutine(on_guide(other.gameObject));
+            }
+            
+        }
+    }
+    IEnumerator on_guide(GameObject sphere)
+    {
+        while (time < timemax)
+        {
+            sphere.transform.root.position = Vector3.Lerp(sphere.transform.root.position, this.transform.root.position, time / timemax);
+            time += Time.deltaTime;
+            yield return null;
+        }
+        sphere.GetComponent<SphereGuide>().enabled = true;
+        sphere.transform.root.SetParent(this.transform);
+
+    }
+}

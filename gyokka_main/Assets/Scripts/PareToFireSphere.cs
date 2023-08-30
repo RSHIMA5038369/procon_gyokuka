@@ -5,12 +5,18 @@ using UnityEngine;
 public class PareToFireSphere : MonoBehaviour
 {
     public GameObject parentObj;
-    public GloveController[] GC;
+    public List<GloveController> GC=new List<GloveController>();
 
     private void OnTriggerStay(Collider other)
     {
         if (other.gameObject.tag == "grabbable"&&IsNotGrab(other.gameObject)&&other.transform.root.tag!="fire_sphere")
             other.gameObject.transform.SetParent(parentObj.transform);
+        var gb = GameObject.FindGameObjectsWithTag("Player");
+        foreach(var gc in gb)
+        {
+            GC.Add(gc.GetComponent<GloveController>());
+        }
+        
     }
     private void OnTriggerExit(Collider other)
     {
@@ -19,7 +25,7 @@ public class PareToFireSphere : MonoBehaviour
     }
     private bool IsNotGrab(GameObject gb)
     {
-        for(int i=0;i<GC.Length;i++)
+        for(int i=0;i<GC.Count;i++)
         {
             if (GC[i].grabObj == gb)
                 return false;

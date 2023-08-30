@@ -54,8 +54,8 @@ public class GloveController : MonoBehaviour
         layermask = 1 << LayerMask.NameToLayer("Thlidable");
         lineRenderer = this.gameObject.GetComponent<LineRenderer>();  //add alinerenderer
         sdata = skeleton.skeletonData;    //スケルトンデータの取得
-        //touchmotion = loadMotionData(savename[0]); //loadMotions
-        //releasemotion = loadMotionData(savename[1]);
+        touchmotion = loadMotionData(savename[0]); //loadMotions
+        releasemotion = loadMotionData(savename[1]);
         grabthreshold *= grabfingers[0].transform.root.lossyScale.x;    //つかみの閾値の調整
         FH = this.gameObject.GetComponentsInChildren<FingerHaptics>();
         if(skeleton.enableHaptics==true&&FH==null)
@@ -111,7 +111,7 @@ public class GloveController : MonoBehaviour
             //Debug.Log(FH[i].t_Collisions.Length);
             foreach (var coll in FH[i].t_Collisions)
             {
-                Debug.Log(coll.gameObject.name);
+                //Debug.Log(coll.gameObject.name);
                 if (coll.gameObject.tag == "selectable")
                 {
                     StarController SC = GameObject.FindGameObjectWithTag("star_controller").GetComponent<StarController>();
@@ -148,15 +148,17 @@ public class GloveController : MonoBehaviour
             this.transform.Translate(0, 0, 0.1f);
         if (Input.GetKey(KeyCode.DownArrow))
             this.transform.Translate(0, 0, -0.1f);
-        if (Input.GetKey(KeyCode.R))
+        if (Input.GetKeyDown(KeyCode.R))
         {
+            //skeleton.onDataApplied();
             var dif = this.gameObject.transform.position - ORObject.transform.position;
             ORObject.transform.parent.transform.position += dif;
-            var look_rotation = Quaternion.LookRotation(Camera.main.transform.forward,Vector3.up);//正面,左、頭上,下 //lateupdateでlocalを上書きしたい
-            //var diff_rotation = Quaternion.Inverse(look_rotation) * ORObject.transform.rotation;
-            Debug.Log("rotation_" + sdata.chains[0].dataSide +":"+ look_rotation.eulerAngles);
-            //var offsetrotation = Quaternion.FromToRotation(offset[0], offset[1]);
-            this.transform.rotation *= look_rotation;
+            //var look_rotation = Quaternion.LookRotation(Camera.main.transform.forward, Vector3.up);//正面,左、頭上,下 //lateupdateでlocalを上書きしたい
+            //var lr = Quaternion.LookRotation(this.transform.forward - ORObject.transform.forward, Vector3.up);
+            ////var diff_rotation = Quaternion.Inverse(look_rotation) * ORObject.transform.rotation;
+            //Debug.Log("rotation_" + sdata.chains[0].dataSide + ":" + look_rotation.eulerAngles);
+            ////var offsetrotation = Quaternion.FromToRotation(offset[0], offset[1]);
+            //ORObject.transform.rotation = ORObject.transform.rotation * look_rotation * lr;
             ////GameObject.Find("hand_l").transform.rotation= look_rotation * offsetrotation;
             ////this.gameObject.GetComponent<Skeleton>().enabled = false;
         }
@@ -170,6 +172,22 @@ public class GloveController : MonoBehaviour
 
     private void grabfunction()
     {
+        if(motiontype=="release"&&grabObj!=null)
+        {
+            Debug.Log("unpair");
+            if (grabObj.tag == "fire_sphere"|| grabObj.tag == "inside_sphere")
+            {
+                foreach (var rb in grabObj?.GetComponentsInChildren<Rigidbody>())
+                    rb.isKinematic = false;
+            }
+            else if(grabObj.GetComponent<Rigidbody>()!=null)
+            {
+                grabObj.GetComponent<Rigidbody>().isKinematic = false;
+            }
+                
+            grabObj.transform.parent = null;
+            grabObj = null;
+        }
         if (grabObj != null && motiontype == "grabBydot" && premotion != "grabBydot")
         {
             Debug.Log(grabObj.name);
@@ -179,52 +197,13 @@ public class GloveController : MonoBehaviour
                 foreach (var rb in grabObj.GetComponentsInChildren<Rigidbody>())
                     rb.isKinematic = true;
             }
-            else
+            else if(grabObj.GetComponent<Rigidbody>()!=null)
+            {
                 grabObj.GetComponent<Rigidbody>().isKinematic = true;
-        }
-        else if (grabObj != null && motiontype != "grabBydot" && premotion == "grabBydot")
-        {
-            Debug.Log("unpair");
-            if (grabObj.tag == "fire_sphere")
-            {
-                foreach (var rb in grabObj.GetComponentsInChildren<Rigidbody>())
-                    rb.isKinematic = false;
             }
-            else
-                grabObj.GetComponent<Rigidbody>().isKinematic = false;
-            grabObj.transform.parent = null;
-            grabObj = null;
+                
         }
-        if (motiontype == "grab" && premotion != "grab")
-        {
-            RaycastHit grabhit;
-            if (Physics.Raycast(grabray, out grabhit))
-            {
-                if (grabhit.collider.gameObject.tag == "grabbable")
-                {
-                    grabObj = grabhit.collider.gameObject;
-                    Debug.Log(grabhit.collider.gameObject.name);
-                    grabhit.collider.gameObject.transform.SetParent(grabfingers[0].transform);
-                    grabhit.collider.gameObject.GetComponent<Rigidbody>().isKinematic = true;
-                }
 
-            }
-        }
-        else if (grabObj != null && motiontype != "grab" && premotion == "grab")
-        {
-            if (grabObj.tag == "fire_sphere")
-            {
-                foreach (var rb in grabObj.GetComponentsInChildren<Rigidbody>())
-                    rb.isKinematic = false;
-                grabObj.transform.parent = null;
-            }
-            else
-            {
-                grabObj.GetComponent<Rigidbody>().isKinematic = false;
-                grabObj.transform.parent = null;
-            }
-
-        }
     }
 
     private void slidefunction()
@@ -364,9 +343,11 @@ public class GloveController : MonoBehaviour
                     //Debug.Log("dot_d:"+dot_d);
                     if (dot_d < anglethreshold)
                     {
+                        if (grabObj != null)
+                            return true;
                         if (d.Value.tag == "grabbable")
                             grabObj = d.Value;
-                        else if (d.Value.transform.root.tag == "shovel"|| d.Value.transform.root.tag=="fire_sphere")
+                        else if (d.Value.transform.root.tag == "shovel"|| d.Value.transform.root.tag=="fire_sphere"|| d.Value.transform.root.tag=="inside_sphere")
                             grabObj = d.Value.transform.root.gameObject;
                         return true;
                     }

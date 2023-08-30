@@ -6,11 +6,17 @@ public class Guide_Script : MonoBehaviour
 {
     public float timemax = 3;
     public float time = 0;
+    public bool on_ball = false;
     private void OnTriggerEnter(Collider other)
     {
-        Destroy(other.GetComponent<Rigidbody>());
-        time = 0;
-        StartCoroutine(on_guide(other.gameObject));
+        if (!on_ball&& other.transform.parent.transform.tag != "guide_ball")
+        {
+            other.transform.SetParent(this.transform);
+            on_ball = true;
+            Destroy(other.GetComponent<Rigidbody>());
+            time = 0;
+            StartCoroutine(on_guide(other.gameObject));
+        }
     }
     IEnumerator on_guide(GameObject star)
     {
