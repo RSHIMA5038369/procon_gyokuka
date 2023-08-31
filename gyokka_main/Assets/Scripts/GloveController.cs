@@ -177,6 +177,7 @@ public class GloveController : MonoBehaviour
             Debug.Log("unpair");
             if (grabObj.tag == "fire_sphere"|| grabObj.tag == "inside_sphere")
             {
+                grabObj.GetComponent<fakerigidbody>().ToGround();
                 foreach (var rb in grabObj?.GetComponentsInChildren<Rigidbody>())
                     rb.isKinematic = false;
             }
@@ -345,7 +346,7 @@ public class GloveController : MonoBehaviour
                     {
                         if (grabObj != null)
                             return true;
-                        if (d.Value.tag == "grabbable")
+                        if (d.Value.tag == "grabbable"||d.Value.tag=="gun_powder")
                             grabObj = d.Value;
                         else if (d.Value.transform.root.tag == "shovel"|| d.Value.transform.root.tag=="fire_sphere"|| d.Value.transform.root.tag=="inside_sphere")
                             grabObj = d.Value.transform.root.gameObject;

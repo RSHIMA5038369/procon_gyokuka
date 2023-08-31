@@ -9,7 +9,7 @@ public class Guide_Script : MonoBehaviour
     public bool on_ball = false;
     private void OnTriggerEnter(Collider other)
     {
-        if (!on_ball&& other.transform.parent.transform.tag != "guide_ball")
+        if (!on_ball&& other.transform.parent.transform.tag != "guide_ball"&&other.transform.tag=="gun_powder")
         {
             other.transform.SetParent(this.transform);
             on_ball = true;
