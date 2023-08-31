@@ -36,7 +36,7 @@ public class Joint_Fire_Sphere : MonoBehaviour
                 DirectoryInfo dir = new DirectoryInfo(Application.dataPath + "/Prefabs/FireSpheres");
                 FileInfo[] info = dir.GetFiles(fire_spheres[0].name+"*.prefab");
                 string name = fire_spheres[0].name + info.Length;
-                PrefabUtility.SaveAsPrefabAsset(fire_spheres[0].transform.root.gameObject, "Assets/Prefabs/FireSpheres/"+name+".prefab"); 
+                //PrefabUtility.SaveAsPrefabAsset(fire_spheres[0].transform.root.gameObject, "Assets/Prefabs/FireSpheres/"+name+".prefab"); 
 
             }
             step++;
