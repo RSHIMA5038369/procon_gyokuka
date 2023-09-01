@@ -11,6 +11,28 @@ public class Joint_Fire_Sphere : MonoBehaviour
     private Vector3 diff;
     public int step=0;
     public int stepmax = 250;
+    [System.Serializable]
+    public class StarInfo
+    {
+        public int star_num;
+        public string[] composition_name;
+        public float[] composition;
+        public float radious;
+        public Color[] color;
+        public float[] smoke;
+        public float[] burnout_time;
+        public Color[] smoke_color;
+        public StarInfo()
+        {
+
+        }
+    }
+    [System.Serializable]
+    public class FireSphere
+    {
+        public List<Vector3> localPos=new List<Vector3>();
+        public List<StarInfo> starinfo=new List<StarInfo>();
+    }
 
     // Update is called once per frame
     private void FixedUpdate()
@@ -44,4 +66,20 @@ public class Joint_Fire_Sphere : MonoBehaviour
         }
     }
 
+    private void SaveFireSphere()
+    {
+        StreamWriter writer;
+
+        string jsonstr = JsonUtility.ToJson(motion);
+
+        writer = new StreamWriter(Application.dataPath + "/FireSpheres/" + name + ".json", false);
+        writer.Write(jsonstr);
+        writer.Flush();
+        writer.Close();
+        Debug.Log("Saved");
+    }
+    private void LoadFireSphere()
+    {
+
+    }
 }
