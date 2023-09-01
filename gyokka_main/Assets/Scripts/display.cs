@@ -10,10 +10,12 @@ public class display : MonoBehaviour
     public int star_num = 10;
     public float explosion_time=1;
     public List<GameObject> gb = new List<GameObject>();
+    public float time = 0;
     // Start is called before the first frame update
     void Start()
     {
         Invoke("calc_explosion", explosion_time);
+
     }
 
     void calc_explosion()
@@ -30,10 +32,17 @@ public class display : MonoBehaviour
             Rigidbody rb = gb[i].GetComponent<Rigidbody>();
             rb.AddForce(force, ForceMode.Impulse);
         }
+        gb.Clear();
     }
     // Update is called once per frame
     void Update()
     {
+        time += Time.deltaTime;
+        if(time>3)
+        {
+            
+            time = 0;
+        }
         
     }
 }

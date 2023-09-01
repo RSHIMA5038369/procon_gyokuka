@@ -19,7 +19,7 @@ public class StarController : MonoBehaviour
         if(change_time[phase]<=time)
         {
             phase++;
-            if(phase==change_time.Count)
+            if(phase>=change_time.Count)
             {
                 Destroy(this.gameObject);
             }
