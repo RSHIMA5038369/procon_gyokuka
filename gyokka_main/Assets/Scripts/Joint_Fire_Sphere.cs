@@ -66,20 +66,20 @@ public class Joint_Fire_Sphere : MonoBehaviour
         }
     }
 
-    private void SaveFireSphere()
-    {
-        StreamWriter writer;
+    //private void SaveFireSphere()
+    //{
+    //    StreamWriter writer;
 
-        string jsonstr = JsonUtility.ToJson(motion);
+    //    string jsonstr = JsonUtility.ToJson(motion);
 
-        writer = new StreamWriter(Application.dataPath + "/FireSpheres/" + name + ".json", false);
-        writer.Write(jsonstr);
-        writer.Flush();
-        writer.Close();
-        Debug.Log("Saved");
-    }
-    private void LoadFireSphere()
-    {
+    //    writer = new StreamWriter(Application.dataPath + "/FireSpheres/" + name + ".json", false);
+    //    writer.Write(jsonstr);
+    //    writer.Flush();
+    //    writer.Close();
+    //    Debug.Log("Saved");
+    //}
+    //private void LoadFireSphere()
+    //{
 
-    }
+    //}
 }
