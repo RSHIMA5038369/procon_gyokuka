@@ -11,6 +11,7 @@ public class Guide_Script : MonoBehaviour
     {
         if (!on_ball&& other.transform.parent.transform.tag != "guide_ball"&&other.transform.tag=="gun_powder")
         {
+            Debug.Log(other.name);
             other.transform.SetParent(this.transform);
             on_ball = true;
             Destroy(other.GetComponent<Rigidbody>());
@@ -25,6 +26,14 @@ public class Guide_Script : MonoBehaviour
             star.transform.position = Vector3.Lerp(star.transform.position, this.transform.position, time / timemax);
             time += Time.deltaTime;
             yield return null;
+        }
+        
+    }
+    private void OnTriggerExit(Collider other)
+    {
+        if (on_ball && other.transform.parent.transform.tag == "guide_ball" && other.transform.tag == "gun_powder")
+        {
+            on_ball = false;
         }
         
     }

@@ -16,6 +16,7 @@ TagManager:
   - guide_ball
   - guide_sphere
   - inside_sphere
+  - SpawnObj
   layers:
   - Default
   - TransparentFX

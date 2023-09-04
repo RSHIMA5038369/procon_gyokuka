@@ -16,10 +16,10 @@ public class fakerigidbody : MonoBehaviour
 
 
         RaycastHit hit;
-        if (Physics.Raycast(ray, out hit, layermask)) // もしRayを投射して何らかのコライダーに衝突したら
+        if (Physics.Raycast(ray, out hit, Mathf.Infinity,layermask)) // もしRayを投射して何らかのコライダーに衝突したら
         {
             StartCoroutine(gravity(hit.point));
-            Debug.Log(hit.point);
+            Debug.Log(hit.collider.gameObject.name);
         }
     }
     IEnumerator gravity(Vector3 groundpos)

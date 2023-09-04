@@ -17,7 +17,7 @@ public class GloveController : MonoBehaviour
     //public ChooseMove[] targets;    //スライドオブジェクト
     public Skeleton skeleton;
     public SkeletonData sdata;
-    public string[] savename = { "touchdata" ,"releasedata"};
+    public string[] savename = { "touch" ,"release"};
     public int save_num = 1;
     public string save_hand = "Left";
     public GameObject[] detectfingers;  //モーションファイルと見比べるオブジェクトの指定
@@ -46,16 +46,18 @@ public class GloveController : MonoBehaviour
         public List<string> nodename = new List<string>();
         public List<Vector3> node_transform_r = new List<Vector3>();
     }
-    Motion touchmotion = new Motion();
-    Motion releasemotion = new Motion();
+    Motion[] detectmotions;
     // Start is called before the first frame update
     void Start()
     {
+        detectmotions = new Motion[savename.Length];
         layermask = 1 << LayerMask.NameToLayer("Thlidable");
         lineRenderer = this.gameObject.GetComponent<LineRenderer>();  //add alinerenderer
         sdata = skeleton.skeletonData;    //スケルトンデータの取得
-        touchmotion = loadMotionData(savename[0]); //loadMotions
-        releasemotion = loadMotionData(savename[1]);
+        for(int i=0;i<savename.Length;i++)  //motion load
+        {
+            detectmotions[i] = loadMotionData(savename[i]);
+        }
         grabthreshold *= grabfingers[0].transform.root.lossyScale.x;    //つかみの閾値の調整
         FH = this.gameObject.GetComponentsInChildren<FingerHaptics>();
         if(skeleton.enableHaptics==true&&FH==null)
@@ -64,6 +66,8 @@ public class GloveController : MonoBehaviour
             
         }
         CenterEye = GameObject.Find("CenterEyeAnchor");
+        var dif = this.gameObject.transform.position - ORObject.transform.position;
+        ORObject.transform.parent.transform.position += dif;
         //SaveMotionFunction();
     }
 
@@ -177,13 +181,17 @@ public class GloveController : MonoBehaviour
             Debug.Log("unpair");
             if (grabObj.tag == "fire_sphere"|| grabObj.tag == "inside_sphere")
             {
-                grabObj.GetComponent<fakerigidbody>().ToGround();
+                
                 foreach (var rb in grabObj?.GetComponentsInChildren<Rigidbody>())
                     rb.isKinematic = false;
             }
             else if(grabObj.GetComponent<Rigidbody>()!=null)
             {
                 grabObj.GetComponent<Rigidbody>().isKinematic = false;
+            }
+            if (grabObj.GetComponent<fakerigidbody>()!=null)
+            {
+                grabObj.GetComponent<fakerigidbody>().ToGround();
             }
                 
             grabObj.transform.parent = null;
@@ -218,7 +226,7 @@ public class GloveController : MonoBehaviour
         
 
         RaycastHit hit;
-        if (Physics.Raycast(ray, out hit,layermask)) // もしRayを投射して何らかのコライダーに衝突したら
+        if (Physics.Raycast(ray, out hit,Mathf.Infinity,layermask)) // もしRayを投射して何らかのコライダーに衝突したら
         {
             //Debug.Log(hit.collider.gameObject.name);
             //変位でスライド検出
@@ -271,10 +279,17 @@ public class GloveController : MonoBehaviour
     }
     public string MotionDetector()
     {
-        if (IsTouchMotion())
-            return "touch";
-        if (IsReleaseMotion())
-            return "release";
+        for(int i=0;i<savename.Length;i++)
+        {
+            if(IsDetectMotion(detectmotions[i]))
+            {
+                return savename[i];
+            }
+        }
+        //if (IsTouchMotion())
+        //    return "touch";
+        //if (IsReleaseMotion())
+        //    return "release";
         //if (IsGrabByCollision())
         //    return "grabByCollision";
         if (IsGrabByDot())
@@ -319,10 +334,6 @@ public class GloveController : MonoBehaviour
                 Debug.DrawRay(g_ray.origin, g_ray.direction, Color.red, 1f);
                 //Debug.Log("transform:" + -grabfingers[i].transform.up * grabray_length);
             }
-            
-                //Debug.Log(grabfingers[1].transform.forward);
-            //lineRenderer.SetPosition(2*i, grabfingers[i].transform.position);
-            //lineRenderer.SetPosition(2*i+1, -grabfingers[i].transform.up*grabray_length+grabfingers[i].transform.position);
 
             RaycastHit g_hit;
             if (Physics.Raycast(g_ray, out g_hit,grabray_length))
@@ -338,8 +349,6 @@ public class GloveController : MonoBehaviour
                     continue;
                 if(d.Value==check.Value)//grabobjが入ったらangleだけ確かめる？
                 {
-                    //Debug.Log("d:"+d.Key + d.Value);
-                    //Debug.Log("check:"+check.Key+check.Value);
                     float dot_d = Vector3.Dot(-d.Key.transform.up, -check.Key.transform.up);
                     //Debug.Log("dot_d:"+dot_d);
                     if (dot_d < anglethreshold)
@@ -350,6 +359,11 @@ public class GloveController : MonoBehaviour
                             grabObj = d.Value;
                         else if (d.Value.transform.root.tag == "shovel"|| d.Value.transform.root.tag=="fire_sphere"|| d.Value.transform.root.tag=="inside_sphere")
                             grabObj = d.Value.transform.root.gameObject;
+                        if(d.Value.tag=="SpawnObj")
+                        {
+                            grabObj=d.Value.GetComponent<SpawnController>().GenerateObject(d.Key.transform.position-check.Key.transform.position);
+                        }
+                        Debug.Log(d.Value.transform.root.name);
                         return true;
                     }
                         
@@ -360,59 +374,17 @@ public class GloveController : MonoBehaviour
         return false;
     }
 
-    private bool IsGrabByCollision()
-    {
-        LayerMask layerMask = ~0;
-        //Dictionary<GameObject, Collider[]> dic = new Dictionary<GameObject, Collider[]>();
-        //for(int i=0;i<grabfingers.Length;i++)
-        //    dic.Add(grabfingers[i],Physics.OverlapSphere(GetCollisionPosition(), collisionRange / 100f, layerMask));
-        //foreach (var d in dic)
-        //{
-        //    foreach (var collider_array in dic)
-        //    {
-        //        for()
-        //        {
-
-        //        }
-        //    }
-        //}
-        return false;
-    }
-    private Vector3 GetCollisionPosition()
-    {
-        return (transform.position * 3f + transform.parent.position) / 4f;
-    }
-
-
-    public bool IsTouchMotion()
+    public bool IsDetectMotion(Motion d_motion)
     {
         bool adjustflag = false;
-        for (int i = 0; i < touchmotion.nodename.Count; i++)
+        for (int i = 0; i < d_motion.nodename.Count; i++)
         {
-            if (!IsDetect(touchmotion.nodename[i]))
+            if (!IsDetect(d_motion.nodename[i]))
             {
                 continue;
             }
             adjustflag = true;
-            if (Mathf.Abs(r_e(sdata.GetNodeWithName(touchmotion.nodename[i]).unityTransform.localEulerAngles.z) - r_e(touchmotion.node_transform_r[i].z)) > fingerthreshold)
-                return false;
-        }
-        if (adjustflag == false)
-            return false;
-        return true;
-    }
-
-    public bool IsReleaseMotion()
-    {
-        bool adjustflag = false;
-        for (int i = 0; i < releasemotion.nodename.Count; i++)
-        {
-            if (!IsDetect(releasemotion.nodename[i]))
-            {
-                continue;
-            }
-            adjustflag = true;
-            if (Mathf.Abs(r_e(sdata.GetNodeWithName(releasemotion.nodename[i]).unityTransform.localEulerAngles.z) - r_e(releasemotion.node_transform_r[i].z)) > fingerthreshold)
+            if (Mathf.Abs(r_e(sdata.GetNodeWithName(d_motion.nodename[i]).unityTransform.localEulerAngles.z) - r_e(d_motion.node_transform_r[i].z)) > fingerthreshold)
                 return false;
         }
         if (adjustflag == false)
@@ -459,7 +431,7 @@ public class GloveController : MonoBehaviour
 
         string jsonstr = JsonUtility.ToJson(motion);
 
-        writer = new StreamWriter(Application.dataPath + "/motionfiles/"+name+ sdata.chains[0].dataSide + ".json", false);
+        writer = new StreamWriter(Application.dataPath + "/motionfiles/"+name+"data"+ sdata.chains[0].dataSide + ".json", false);
         writer.Write(jsonstr);
         writer.Flush();
         writer.Close();
@@ -470,7 +442,7 @@ public class GloveController : MonoBehaviour
     {
         string datastr = "";
         StreamReader reader;
-        reader = new StreamReader(Application.dataPath + "/motionfiles/"+name+ sdata.chains[0].dataSide + ".json");
+        reader = new StreamReader(Application.dataPath + "/motionfiles/" + name + "data" + sdata.chains[0].dataSide + ".json");
         datastr = reader.ReadToEnd();
         reader.Close();
         Debug.Log("Loaded");

@@ -6,9 +6,10 @@ using System.IO;
 
 public class Joint_Fire_Sphere : MonoBehaviour
 {
-    public GameObject[] fire_spheres;
+    private GameObject[] fire_spheres=new GameObject[2];
     public float joint_threshold=0.3f;
     private Vector3 diff;
+    private Vector3 offset=new Vector3(90,0,0);
     public int step=0;
     public int stepmax = 250;
     [System.Serializable]
@@ -34,10 +35,21 @@ public class Joint_Fire_Sphere : MonoBehaviour
         public List<StarInfo> starinfo=new List<StarInfo>();
     }
 
+    private void Start()
+    {
+        int count = 0;
+        foreach(var fs in GameObject.FindGameObjectsWithTag("fire_sphere"))
+        {
+            if(fs.activeSelf==true&&fs.transform.parent==null)
+            {
+                fire_spheres[count++] = fs;
+            }
+        }
+    }
     // Update is called once per frame
     private void FixedUpdate()
     {
-        diff = fire_spheres[0].transform.root.position - fire_spheres[1].transform.root.position;
+        diff = fire_spheres[0].transform.position - fire_spheres[1].transform.position;
         if(Vector3.Dot(diff,diff)<joint_threshold)
         {
             for(int i=0;i<2;i++)
@@ -48,16 +60,24 @@ public class Joint_Fire_Sphere : MonoBehaviour
                 }
             }
             fire_spheres[0].transform.LookAt(fire_spheres[1].transform);
+            fire_spheres[0].transform.rotation *= Quaternion.Euler(offset);
             fire_spheres[1].transform.LookAt(fire_spheres[0].transform);
-            fire_spheres[0].transform.root.position = Vector3.Lerp(fire_spheres[0].transform.root.position,fire_spheres[1].transform.root.position,(float)step/stepmax);
+            fire_spheres[1].transform.rotation *= Quaternion.Euler(offset);
+            fire_spheres[0].transform.position = Vector3.Lerp(fire_spheres[0].transform.position,fire_spheres[1].transform.position,(float)step/stepmax);
             if(stepmax<=step)
             {
-
                 fire_spheres[0].transform.SetParent(fire_spheres[1].transform);
                 this.enabled = false;
                 DirectoryInfo dir = new DirectoryInfo(Application.dataPath + "/Prefabs/FireSpheres");
-                FileInfo[] info = dir.GetFiles(fire_spheres[0].name+"*.prefab");
+                FileInfo[] info = dir.GetFiles(fire_spheres[0].name+"*.json");
                 string name = fire_spheres[0].name + info.Length;
+                foreach(var child in fire_spheres[1].GetComponentsInChildren<Transform>(true))
+                {
+                    Debug.Log(child.name);
+                    child.SetParent(fire_spheres[1].transform);
+                }
+
+
                 //PrefabUtility.SaveAsPrefabAsset(fire_spheres[0].transform.root.gameObject, "Assets/Prefabs/FireSpheres/"+name+".prefab"); 
 
             }
@@ -66,20 +86,27 @@ public class Joint_Fire_Sphere : MonoBehaviour
         }
     }
 
-    //private void SaveFireSphere()
-    //{
-    //    StreamWriter writer;
+    public void saveSphereData(FireSphere firesphere, string name)
+    {
+        StreamWriter writer;
 
-    //    string jsonstr = JsonUtility.ToJson(motion);
+        string jsonstr = JsonUtility.ToJson(firesphere);
 
-    //    writer = new StreamWriter(Application.dataPath + "/FireSpheres/" + name + ".json", false);
-    //    writer.Write(jsonstr);
-    //    writer.Flush();
-    //    writer.Close();
-    //    Debug.Log("Saved");
-    //}
-    //private void LoadFireSphere()
-    //{
+        writer = new StreamWriter(Application.dataPath + "/Prefabs/FireSpheres/" + name + ".json", false);
+        writer.Write(jsonstr);
+        writer.Flush();
+        writer.Close();
+        Debug.Log("Saved");
+    }
 
-    //}
+    public FireSphere loadSphereData(string name)
+    {
+        string datastr = "";
+        StreamReader reader;
+        reader = new StreamReader(Application.dataPath + "/Prefabs/FireSpheres/" + name + ".json");
+        datastr = reader.ReadToEnd();
+        reader.Close();
+        Debug.Log("Loaded");
+        return JsonUtility.FromJson<FireSphere>(datastr);
+    }
 }

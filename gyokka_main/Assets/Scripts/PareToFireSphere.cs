@@ -9,7 +9,7 @@ public class PareToFireSphere : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
-        if (other.gameObject.tag == "grabbable"&&IsNotGrab(other.gameObject)&&other.transform.root.tag!="fire_sphere")
+        if (other.gameObject.tag == "gun_powder"&&IsNotGrab(other.gameObject)&&other.transform.root.tag!="fire_sphere")
             other.gameObject.transform.SetParent(parentObj.transform);
         var gb = GameObject.FindGameObjectsWithTag("Player");
         foreach(var gc in gb)
