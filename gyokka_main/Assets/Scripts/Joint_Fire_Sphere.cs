@@ -31,8 +31,8 @@ public class Joint_Fire_Sphere : MonoBehaviour
     [System.Serializable]
     public class FireSphere
     {
-        public List<Vector3> localPos=new List<Vector3>();
-        public List<StarInfo> starinfo=new List<StarInfo>();
+        public Vector3[] localPos;
+        public StarInfo starinfo=new StarInfo();
     }
 
     private void Start()
@@ -76,7 +76,7 @@ public class Joint_Fire_Sphere : MonoBehaviour
                     Debug.Log(child.name);
                     child.SetParent(fire_spheres[1].transform);
                 }
-
+                SaveFunction();
 
                 //PrefabUtility.SaveAsPrefabAsset(fire_spheres[0].transform.root.gameObject, "Assets/Prefabs/FireSpheres/"+name+".prefab"); 
 
@@ -86,7 +86,12 @@ public class Joint_Fire_Sphere : MonoBehaviour
         }
     }
 
-    public void saveSphereData(FireSphere firesphere, string name)
+    public void SaveFunction()
+    {
+
+    }
+
+    public void SaveSphereData(FireSphere firesphere, string name)
     {
         StreamWriter writer;
 
@@ -99,7 +104,7 @@ public class Joint_Fire_Sphere : MonoBehaviour
         Debug.Log("Saved");
     }
 
-    public FireSphere loadSphereData(string name)
+    public FireSphere LoadSphereData(string name)
     {
         string datastr = "";
         StreamReader reader;

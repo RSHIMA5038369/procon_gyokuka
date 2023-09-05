@@ -5,15 +5,18 @@ using UnityEngine;
 public class SpawnController : MonoBehaviour
 {
     public GameObject spawnobj;
+    public int spawnstar;
     private float time=0;
     private float maxtime = 0.3f;
+
 
     private void FixedUpdate()
     {
         
         if(IsInclination()&&time==0)
         {
-            Instantiate(spawnobj, this.transform.position, Quaternion.identity);
+            var star=Instantiate(spawnobj, this.transform.position, Quaternion.identity);
+            star.name = ""+spawnstar;
             time += Time.deltaTime;
         }
         else if (IsInclination())
@@ -31,7 +34,9 @@ public class SpawnController : MonoBehaviour
     }
     public GameObject GenerateObject(Vector3 centerpos)
     {
-        return Instantiate(spawnobj, centerpos, Quaternion.identity);
+        var star= Instantiate(spawnobj, centerpos, Quaternion.identity);
+        star.name = "" + spawnstar;
+        return star;
     }
 
     public bool IsInclination()

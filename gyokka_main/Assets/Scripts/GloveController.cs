@@ -52,7 +52,7 @@ public class GloveController : MonoBehaviour
     {
         detectmotions = new Motion[savename.Length];
         layermask = 1 << LayerMask.NameToLayer("Thlidable");
-        lineRenderer = this.gameObject.GetComponent<LineRenderer>();  //add alinerenderer
+        lineRenderer = this.gameObject.GetComponent<LineRenderer>();  //add linerenderer
         sdata = skeleton.skeletonData;    //スケルトンデータの取得
         for(int i=0;i<savename.Length;i++)  //motion load
         {
@@ -189,18 +189,20 @@ public class GloveController : MonoBehaviour
             {
                 grabObj.GetComponent<Rigidbody>().isKinematic = false;
             }
-            if (grabObj.GetComponent<fakerigidbody>()!=null)
-            {
-                grabObj.GetComponent<fakerigidbody>().ToGround();
-            }
+            
                 
             grabObj.transform.parent = null;
+            if (grabObj.GetComponent<fakerigidbody>() != null)
+            {
+                //Debug.Log("fake");
+                grabObj.GetComponent<fakerigidbody>().ToGround();
+            }
             grabObj = null;
         }
         if (grabObj != null && motiontype == "grabBydot" && premotion != "grabBydot")
         {
             Debug.Log(grabObj.name);
-            grabObj.gameObject.transform.SetParent(grabfingers[0].transform);
+            grabObj.gameObject.transform.SetParent(ORObject.transform);
             if (grabObj.tag == "fire_sphere")
             {
                 foreach (var rb in grabObj.GetComponentsInChildren<Rigidbody>())
@@ -357,7 +359,7 @@ public class GloveController : MonoBehaviour
                             return true;
                         if (d.Value.tag == "grabbable"||d.Value.tag=="gun_powder")
                             grabObj = d.Value;
-                        else if (d.Value.transform.root.tag == "shovel"|| d.Value.transform.root.tag=="fire_sphere"|| d.Value.transform.root.tag=="inside_sphere")
+                        else if (d.Value.transform.root.tag == "shovel"|| d.Value.transform.root.tag=="fire_sphere"|| d.Value.transform.root.tag=="inside_sphere"||d.Value.transform.root.tag=="grabbable")
                             grabObj = d.Value.transform.root.gameObject;
                         if(d.Value.tag=="SpawnObj")
                         {

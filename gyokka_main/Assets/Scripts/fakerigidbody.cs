@@ -5,31 +5,41 @@ using UnityEngine;
 public class fakerigidbody : MonoBehaviour
 {
     int layermask;
+    public Transform default_point;
     private void Start()
     {
         layermask = 1 << LayerMask.NameToLayer("Obstacle");
     }
     public void ToGround()
     {
-        this.gameObject.transform.rotation = Quaternion.LookRotation(Vector3.forward, Vector3.up);
+        Debug.Log("Toground"+this.transform.position);
+        this.gameObject.transform.rotation = Quaternion.LookRotation(Vector3.Scale(this.transform.forward,new Vector3(1,0,1)), Vector3.up);
         Ray ray = new Ray(this.gameObject.transform.position,-Vector3.up); // Rayを生成;
-
+        Debug.DrawRay(this.gameObject.transform.position, -Vector3.up, Color.green, 10f);
 
         RaycastHit hit;
         if (Physics.Raycast(ray, out hit, Mathf.Infinity,layermask)) // もしRayを投射して何らかのコライダーに衝突したら
         {
+            //Debug.Log("hit:" + hit.collider.gameObject.name+" pos:"+hit.point);
             StartCoroutine(gravity(hit.point));
-            Debug.Log(hit.collider.gameObject.name);
+            
+        }
+        else
+        {
+            //Debug.Log("nohit");
+            StartCoroutine(gravity(default_point.localPosition));
         }
     }
     IEnumerator gravity(Vector3 groundpos)
     {
-        var targetpos = new Vector3(groundpos.x, groundpos.y + this.transform.lossyScale.x, groundpos.z);
+        //Debug.Log(this.transform.lossyScale);
+        var targetpos = new Vector3(groundpos.x, groundpos.y + this.transform.lossyScale.y, groundpos.z);
+        //Debug.Log("targetpos:" + targetpos);
         var prepos = this.transform.position;
         float time = 0;
         while(this.transform.position!=targetpos)
         {
-            Debug.Log("time:" + time);
+            //Debug.Log("time:" + time);
             this.transform.position = Vector3.Lerp(prepos, targetpos, time+5*time);
             time += Time.deltaTime;
             yield return null;

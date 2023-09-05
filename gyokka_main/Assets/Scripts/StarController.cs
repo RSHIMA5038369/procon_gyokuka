@@ -47,20 +47,21 @@ public class StarController : MonoBehaviour
             starinfo.Add(LoadStarData(f.Name));
 
         }
-        for (int i = 0; i < starPos.Length; i++)
+        for (int i = 0; i < starPos.Length; i++)    //ƒtƒ@ƒCƒ‹”‚É•Ï‚¦‚é
         {
             var obj = Instantiate(star, starPos[i].position, Quaternion.identity);
             stars_gb.Add(obj);
-            obj.transform.SetParent(this.gameObject.transform);
+            obj.GetComponent<SpawnController>().spawnstar = i;
+            //obj.transform.SetParent(this.gameObject.transform);
         }
-        DisplayStars();
+        //DisplayStars();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKey(KeyCode.Space))
-            SaveStarData(s_i, savename);
+        //if (Input.GetKey(KeyCode.Space))
+        //    SaveStarData(s_i, savename);
     }
     public void SelectStars(int s_index)
     {
