@@ -10445,6 +10445,7 @@ GameObject:
   - component: {fileID: 1777260593}
   - component: {fileID: 1777260595}
   - component: {fileID: 1777260594}
+  - component: {fileID: 1777260596}
   m_Layer: 0
   m_Name: tutu
   m_TagString: grabbable
@@ -10503,6 +10504,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   default_point: {fileID: 81141674}
+--- !u!114 &1777260596
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1777260592}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 024b5f41197752144ba996f825959435, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1784411978
 GameObject:
   m_ObjectHideFlags: 0
