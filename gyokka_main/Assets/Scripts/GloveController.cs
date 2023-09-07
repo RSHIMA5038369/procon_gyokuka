@@ -357,7 +357,7 @@ public class GloveController : MonoBehaviour
                     {
                         if (grabObj != null)
                             return true;
-                        if (d.Value.tag == "grabbable"||d.Value.tag=="gun_powder")
+                        if ((d.Value.tag == "grabbable"||d.Value.tag=="gun_powder")&&d.Value.transform.root.tag!="Player")
                             grabObj = d.Value;
                         else if (d.Value.transform.root.tag == "shovel"|| d.Value.transform.root.tag=="fire_sphere"|| d.Value.transform.root.tag=="inside_sphere"||d.Value.transform.root.tag=="grabbable")
                             grabObj = d.Value.transform.root.gameObject;
