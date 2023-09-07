@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class InjectionStar : MonoBehaviour
 {
+    public GameObject ageyaku;
+    public float combution_heat;
     // Start is called before the first frame update
     void Start()
     {
@@ -15,6 +17,11 @@ public class InjectionStar : MonoBehaviour
     {
         
     }
+    public void StarMine()
+    {
+        var f=ageyaku.GetComponent<Rigidbody>().mass*combution_heat;
+    }
+
     public Vector3 gravity()
     {
         Vector3 g=Vector3.zero;
