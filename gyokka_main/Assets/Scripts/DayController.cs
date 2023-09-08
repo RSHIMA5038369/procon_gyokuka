@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class DayController : MonoBehaviour
 {
+    public float night_angle = -10;
+    public float noon_angle = 50;
     // Start is called before the first frame update
     void Start()
     {
@@ -22,11 +24,13 @@ public class DayController : MonoBehaviour
     public void ChangeNight()
     {
         var r = this.transform.rotation.eulerAngles;
-        r.x = -10;
+        r.x = night_angle;
         this.transform.rotation = Quaternion.Euler(r);
     }
     public void ChangeNoon()
     {
-
+        var r = this.transform.rotation.eulerAngles;
+        r.x = noon_angle;
+        this.transform.rotation = Quaternion.Euler(r);
     }
 }
