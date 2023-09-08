@@ -118,7 +118,7 @@ public class GloveController : MonoBehaviour
                 //Debug.Log(coll.gameObject.name);
                 if (coll.gameObject.tag == "selectable")
                 {
-                    StarController SC = GameObject.FindGameObjectWithTag("star_controller").GetComponent<StarController>();
+                    StarSelecter SC = GameObject.FindGameObjectWithTag("star_controller").GetComponent<StarSelecter>();
                     if (int.Parse(coll.gameObject.name) != SC.selectindex)
                     {
                         SC.SelectStars(int.Parse(coll.gameObject.name));

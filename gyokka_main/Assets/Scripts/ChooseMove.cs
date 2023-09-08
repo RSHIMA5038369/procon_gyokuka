@@ -64,7 +64,7 @@ public class ChooseMove : MonoBehaviour
 
     public void panelslide()
     {
-        var SC = this.GetComponent<StarController>();
+        var SC = this.GetComponent<StarSelecter>();
         if (slidenum > 0)
         {
             SC.index--;
