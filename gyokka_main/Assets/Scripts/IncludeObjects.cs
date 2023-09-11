@@ -24,19 +24,24 @@ public class IncludeObjects : MonoBehaviour
         rb.isKinematic = false;
         rb.AddForce(force, ForceMode.Impulse);
         firesphere.GetComponent<display>().Burn();
+        Invoke("Delete", 1);
+    }
+
+    public void Delete()
+    {
         firesphere = null;
         uchiage_gun_powder = null;
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.transform.root.tag == "fire_sphere")
+        if (other.gameObject.transform.tag == "fire_sphere"&&firesphere==null)
         {
             firesphere = other.gameObject;
             other.gameObject.transform.SetParent(this.transform);
             other.gameObject.GetComponent<Rigidbody>().isKinematic = true;
         }
-        else if (other.gameObject.transform.root.tag == "gun_powder")
+        else if (other.gameObject.transform.root.tag == "gun_powder"&& uchiage_gun_powder==null)
         {
             uchiage_gun_powder = other.gameObject;
             other.gameObject.transform.SetParent(this.transform);

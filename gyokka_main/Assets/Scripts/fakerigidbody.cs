@@ -6,9 +6,12 @@ public class fakerigidbody : MonoBehaviour
 {
     int layermask;
     public Transform default_point;
+    public Vector3 offset_pos;
+    private Vector3 firstpos;
     private void Start()
     {
         layermask = 1 << LayerMask.NameToLayer("Obstacle");
+        firstpos = this.transform.position;
     }
     public void ToGround()
     {
@@ -21,13 +24,17 @@ public class fakerigidbody : MonoBehaviour
         if (Physics.Raycast(ray, out hit, Mathf.Infinity,layermask)) // もしRayを投射して何らかのコライダーに衝突したら
         {
             //Debug.Log("hit:" + hit.collider.gameObject.name+" pos:"+hit.point);
-            StartCoroutine(gravity(hit.point));
+            StartCoroutine(gravity(hit.point+offset_pos));
             
+        }
+        else if(default_point!=null)
+        {
+            //Debug.Log("nohit");
+            StartCoroutine(gravity(default_point.position));
         }
         else
         {
-            //Debug.Log("nohit");
-            StartCoroutine(gravity(default_point.localPosition));
+            StartCoroutine(gravity(firstpos));
         }
     }
     IEnumerator gravity(Vector3 groundpos)

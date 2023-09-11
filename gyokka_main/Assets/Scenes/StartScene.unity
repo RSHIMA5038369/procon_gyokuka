@@ -128,6 +128,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 132d734e13ad11848ae8d0c0f57fff9e, type: 3}
   m_PrefabInstance: {fileID: 1310790494}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &65114226 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5866291713958633260, guid: f751077af0a612c4980122870910ad60, type: 3}
+  m_PrefabInstance: {fileID: 4214404801228382319}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &180975310
 GameObject:
   m_ObjectHideFlags: 0
@@ -1033,6 +1038,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: OVRControllerPrefab
       objectReference: {fileID: 0}
+    - target: {fileID: 112276, guid: d9809c5e8418bb047bf2c8ba1d1a2cec, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 488160, guid: d9809c5e8418bb047bf2c8ba1d1a2cec, type: 3}
       propertyPath: m_RootOrder
       value: 1
@@ -1079,17 +1088,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d9809c5e8418bb047bf2c8ba1d1a2cec, type: 3}
---- !u!114 &1247558520 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8761861109048497179, guid: 888692e40c8601c47a37ecda0e702185, type: 3}
-  m_PrefabInstance: {fileID: 8761861109844195661}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1649296a23018e14baf97b73011b7354, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1310224043
 GameObject:
   m_ObjectHideFlags: 0
@@ -1102,6 +1100,7 @@ GameObject:
   - component: {fileID: 1310224047}
   - component: {fileID: 1310224046}
   - component: {fileID: 1310224045}
+  - component: {fileID: 1310224048}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -1174,8 +1173,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1247558520}
-        m_TargetAssemblyTypeName: GloveController, Assembly-CSharp
+      - m_Target: {fileID: 1310224048}
+        m_TargetAssemblyTypeName: ManageMotion, Assembly-CSharp
         m_MethodName: SaveMotionFunction
         m_Mode: 1
         m_Arguments:
@@ -1224,6 +1223,45 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1310224043}
   m_CullTransparentMesh: 1
+--- !u!114 &1310224048
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1310224043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e84fa0230ebdbd4594e6006cf784370, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  savename: thumbs_up
+  save_hand: Right
+  righthand: {fileID: 1815897765}
+  lefthand: {fileID: 65114226}
+  sdata:
+    id: 0
+    name: 
+    lastTimestamp:
+      time: 0
+    type: 0
+    nodes: []
+    chains: []
+    colliders: []
+    meshes: []
+    settings:
+      scaleToTarget: 0
+      useEndPointApproximations: 0
+      collisionType: 0
+      targetType: 0
+      skeletonTargetUserData:
+        id: 0
+      skeletonTargetUserIndexData:
+        index: 0
+      skeletonTargetAnimationData:
+        id: 
+      skeletonTargetGloveData:
+        id: 0
 --- !u!1001 &1310790494
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1275,6 +1313,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7918335002988649766, guid: 132d734e13ad11848ae8d0c0f57fff9e, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 37b25457edf218f47990f457a025d247, type: 2}
     - target: {fileID: 919132149155446097, guid: 132d734e13ad11848ae8d0c0f57fff9e, type: 3}
       propertyPath: m_Name
       value: 0_room 1
@@ -1331,6 +1373,11 @@ MonoBehaviour:
 Transform:
   m_CorrespondingSourceObject: {fileID: 487254, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
   m_PrefabInstance: {fileID: 296773844}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1815897765 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8761861109048497176, guid: 888692e40c8601c47a37ecda0e702185, type: 3}
+  m_PrefabInstance: {fileID: 8761861109844195661}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1836773481
 GameObject:
@@ -1577,8 +1624,6 @@ MonoBehaviour:
       skeletonTargetGloveData:
         id: 0
   savename: []
-  save_num: 1
-  save_hand: right
   detectfingers:
   - {fileID: 1145086578966389649}
   - {fileID: 2730089477952474816}
@@ -1773,7 +1818,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2940259901029741054, guid: f751077af0a612c4980122870910ad60, type: 3}
   m_PrefabInstance: {fileID: 4214404801228382319}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 65114226}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b6714c57ef888444dbcd902e23fc32c9, type: 3}
@@ -1839,6 +1884,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2685962349007173199, guid: aacb5ec5309da0f43a26029ebd9cfcde, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 6562947cd3f92314c86f2ae5f3a10aac, type: 2}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: aacb5ec5309da0f43a26029ebd9cfcde, type: 3}
 --- !u!1001 &2326853505358323999
@@ -1848,6 +1897,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 830482468}
     m_Modifications:
+    - target: {fileID: 2254869080830902047, guid: 36bd2b9a6f8e14f49a8ef1d3124ef7f1, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 6562947cd3f92314c86f2ae5f3a10aac, type: 2}
     - target: {fileID: 2864321876716670523, guid: 36bd2b9a6f8e14f49a8ef1d3124ef7f1, type: 3}
       propertyPath: m_RootOrder
       value: 1
@@ -1924,7 +1977,7 @@ PrefabInstance:
       objectReference: {fileID: 467517609}
     - target: {fileID: 4214404799257109954, guid: f751077af0a612c4980122870910ad60, type: 3}
       propertyPath: savename.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4214404799257109954, guid: f751077af0a612c4980122870910ad60, type: 3}
       propertyPath: targets.Array.data[0]
@@ -1932,11 +1985,15 @@ PrefabInstance:
       objectReference: {fileID: 830482469}
     - target: {fileID: 4214404799257109954, guid: f751077af0a612c4980122870910ad60, type: 3}
       propertyPath: savename.Array.data[0]
-      value: touchdata
+      value: touch
       objectReference: {fileID: 0}
     - target: {fileID: 4214404799257109954, guid: f751077af0a612c4980122870910ad60, type: 3}
       propertyPath: savename.Array.data[1]
-      value: releasedata
+      value: release
+      objectReference: {fileID: 0}
+    - target: {fileID: 4214404799257109954, guid: f751077af0a612c4980122870910ad60, type: 3}
+      propertyPath: savename.Array.data[2]
+      value: thumbs_up
       objectReference: {fileID: 0}
     - target: {fileID: 5866291713958633250, guid: f751077af0a612c4980122870910ad60, type: 3}
       propertyPath: m_RootOrder
@@ -1988,7 +2045,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5866291713958633260, guid: f751077af0a612c4980122870910ad60, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f751077af0a612c4980122870910ad60, type: 3}
@@ -2062,6 +2119,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Board_Making
       objectReference: {fileID: 0}
+    - target: {fileID: 8671906501188469970, guid: 061d23b3602c15846a5de24ad18a14c8, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 6562947cd3f92314c86f2ae5f3a10aac, type: 2}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 061d23b3602c15846a5de24ad18a14c8, type: 3}
 --- !u!1 &5496965936552003560 stripped
@@ -2175,7 +2236,7 @@ PrefabInstance:
       objectReference: {fileID: 467517609}
     - target: {fileID: 8761861109048497179, guid: 888692e40c8601c47a37ecda0e702185, type: 3}
       propertyPath: savename.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8761861109048497179, guid: 888692e40c8601c47a37ecda0e702185, type: 3}
       propertyPath: targets.Array.data[0]
@@ -2183,11 +2244,15 @@ PrefabInstance:
       objectReference: {fileID: 830482469}
     - target: {fileID: 8761861109048497179, guid: 888692e40c8601c47a37ecda0e702185, type: 3}
       propertyPath: savename.Array.data[0]
-      value: touchdata
+      value: touch
       objectReference: {fileID: 0}
     - target: {fileID: 8761861109048497179, guid: 888692e40c8601c47a37ecda0e702185, type: 3}
       propertyPath: savename.Array.data[1]
-      value: releasedata
+      value: release
+      objectReference: {fileID: 0}
+    - target: {fileID: 8761861109048497179, guid: 888692e40c8601c47a37ecda0e702185, type: 3}
+      propertyPath: savename.Array.data[2]
+      value: thumbs_up
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 888692e40c8601c47a37ecda0e702185, type: 3}
@@ -2198,6 +2263,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 830482468}
     m_Modifications:
+    - target: {fileID: 4758764589999608963, guid: 91e5efad423718a4f988862fa8a5432f, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 6562947cd3f92314c86f2ae5f3a10aac, type: 2}
     - target: {fileID: 8199838224448634653, guid: 91e5efad423718a4f988862fa8a5432f, type: 3}
       propertyPath: m_Name
       value: Board_Pasting

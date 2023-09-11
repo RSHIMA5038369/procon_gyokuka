@@ -37,8 +37,11 @@ public class SphereGuide : MonoBehaviour
                 var guide_object = Instantiate(prefab, guide_balls[i].transform.position, Quaternion.identity);
                 guide_object.transform.RotateAround(new Vector3(this.transform.position.x,guide_balls[i].transform.position.y,this.transform.position.z), Vector3.up, theta);
                 guide_object.transform.SetParent(guide_balls[i].transform.parent.transform);
-                guide_object.GetComponent<MeshRenderer>().enabled = false;
-                guide_object.GetComponent<SphereCollider>().enabled = false;
+                if(i!=0)
+                {
+                    guide_object.GetComponent<MeshRenderer>().enabled = false;
+                    guide_object.GetComponent<SphereCollider>().enabled = false;
+                }
                 gb.Add(guide_object);
             }
             guide_ball_dic.Add(i, gb);

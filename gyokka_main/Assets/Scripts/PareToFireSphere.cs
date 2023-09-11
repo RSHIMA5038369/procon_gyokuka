@@ -5,7 +5,19 @@ using UnityEngine;
 public class PareToFireSphere : MonoBehaviour
 {
     public GameObject parentObj;
-    public List<GloveController> GC=new List<GloveController>();
+    private List<GloveController> GC=new List<GloveController>();
+
+    private void Start()
+    {
+        parentObj = this.gameObject.transform.parent.gameObject;
+        foreach(var gb in GameObject.FindGameObjectsWithTag("Player"))
+        {
+            if(gb.activeSelf==true)
+            {
+                GC.Add(gb.GetComponent<GloveController>());
+            }
+        }
+    }
 
     private void OnTriggerStay(Collider other)
     {

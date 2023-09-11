@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5718148501509560498}
   - component: {fileID: 5718148501509560493}
   - component: {fileID: 5718148501509560492}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: gun_powder_p
   m_TagString: gun_powder
   m_Icon: {fileID: 0}

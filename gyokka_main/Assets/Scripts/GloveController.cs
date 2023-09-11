@@ -18,8 +18,6 @@ public class GloveController : MonoBehaviour
     public Skeleton skeleton;
     public SkeletonData sdata;
     public string[] savename = { "touch" ,"release"};
-    public int save_num = 1;
-    public string save_hand = "Left";
     public GameObject[] detectfingers;  //モーションファイルと見比べるオブジェクトの指定
     public GameObject[] grabfingers; //0は親指
     public float grabthreshold = 1;
@@ -152,19 +150,16 @@ public class GloveController : MonoBehaviour
             this.transform.Translate(0, 0, 0.1f);
         if (Input.GetKey(KeyCode.DownArrow))
             this.transform.Translate(0, 0, -0.1f);
-        if (Input.GetKeyDown(KeyCode.R))
+        if (Input.GetKey(KeyCode.R))
         {
             //skeleton.onDataApplied();
             var dif = this.gameObject.transform.position - ORObject.transform.position;
             ORObject.transform.parent.transform.position += dif;
-            //var look_rotation = Quaternion.LookRotation(Camera.main.transform.forward, Vector3.up);//正面,左、頭上,下 //lateupdateでlocalを上書きしたい
-            //var lr = Quaternion.LookRotation(this.transform.forward - ORObject.transform.forward, Vector3.up);
-            ////var diff_rotation = Quaternion.Inverse(look_rotation) * ORObject.transform.rotation;
-            //Debug.Log("rotation_" + sdata.chains[0].dataSide + ":" + look_rotation.eulerAngles);
-            ////var offsetrotation = Quaternion.FromToRotation(offset[0], offset[1]);
-            //ORObject.transform.rotation = ORObject.transform.rotation * look_rotation * lr;
-            ////GameObject.Find("hand_l").transform.rotation= look_rotation * offsetrotation;
-            ////this.gameObject.GetComponent<Skeleton>().enabled = false;
+            ////var look_rotation = Quaternion.LookRotation(ORObject.transform.forward, Vector3.up);//正面,左、頭上,下 //lateupdateでlocalを上書きしたい
+            //var look_rotation = Quaternion.FromToRotation(ORObject.transform.forward, Vector3.forward);//正面,左、頭上,下 //lateupdateでlocalを上書きしたい
+            //Debug.Log("look:" + Quaternion.ToEulerAngles(look_rotation));
+            ////var dif_r = Quaternion.Inverse(look_rotation) * ORObject.transform.rotation;
+            //ORObject.transform.rotation *= look_rotation;
         }
         if (Input.GetKey(KeyCode.A))
             this.gameObject.GetComponent<Skeleton>().enabled = true;
@@ -353,7 +348,7 @@ public class GloveController : MonoBehaviour
                 {
                     float dot_d = Vector3.Dot(-d.Key.transform.up, -check.Key.transform.up);
                     //Debug.Log("dot_d:"+dot_d);
-                    if (dot_d < anglethreshold)
+                    if (dot_d < anglethreshold&&grabObj==null)
                     {
                         if (grabObj != null)
                             return true;
@@ -363,7 +358,9 @@ public class GloveController : MonoBehaviour
                             grabObj = d.Value.transform.root.gameObject;
                         if(d.Value.tag=="SpawnObj")
                         {
-                            grabObj=d.Value.GetComponent<SpawnController>().GenerateObject(d.Key.transform.position-check.Key.transform.position);
+                            Debug.Log("spawn:"+ (d.Key.transform.position+(d.Key.transform.position - check.Key.transform.position) / 2));
+                            grabObj=d.Value.GetComponent<SpawnController>().GenerateObject(d.Key.transform.position+(d.Key.transform.position-check.Key.transform.position)/2);
+                            grabObj.GetComponent<Rigidbody>().isKinematic = true;
                         }
                         Debug.Log(d.Value.transform.root.name);
                         return true;
@@ -411,34 +408,7 @@ public class GloveController : MonoBehaviour
         return r;
     }
 
-    public void SaveMotionFunction()
-    {
-        Debug.Log("" + sdata.chains[0].dataSide);
-        if(save_hand== ""+sdata.chains[0].dataSide)
-        {
-            Motion motion = new Motion();
-            //motion.motiondata = sdata;
-            for (int i = 0; i < sdata.nodes.Count; i++)
-            {
-                motion.nodename.Add(sdata.nodes[i].nodeName);
-                motion.node_transform_r.Add(sdata.nodes[i].unityTransform.localEulerAngles);
-            }
-            saveMotionData(motion, savename[save_num]);
-        }
-        
-    }
-    public void saveMotionData(Motion motion,string name)
-    {
-        StreamWriter writer;
-
-        string jsonstr = JsonUtility.ToJson(motion);
-
-        writer = new StreamWriter(Application.dataPath + "/motionfiles/"+name+"data"+ sdata.chains[0].dataSide + ".json", false);
-        writer.Write(jsonstr);
-        writer.Flush();
-        writer.Close();
-        Debug.Log("Saved");
-    }
+    
 
     public Motion loadMotionData(string name)
     {
