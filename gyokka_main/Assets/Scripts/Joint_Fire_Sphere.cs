@@ -12,6 +12,11 @@ public class Joint_Fire_Sphere : MonoBehaviour
     private Vector3 offset=new Vector3(90,0,0);
     public int step=0;
     public int stepmax = 250;
+    public bool joint = false;
+    public float offset_scale=-0.1f;
+    private int beat_count = 0;
+    public int beat_max=5;
+
     [System.Serializable]
     public class StarInfo
     {
@@ -50,11 +55,11 @@ public class Joint_Fire_Sphere : MonoBehaviour
     private void FixedUpdate()
     {
         diff = fire_spheres[0].transform.position - fire_spheres[1].transform.position;
-        if(Vector3.Dot(diff,diff)<joint_threshold)
+        if (Vector3.Dot(diff, diff) < joint_threshold)
         {
-            for(int i=0;i<2;i++)
+            for (int i = 0; i < 2; i++)
             {
-                foreach(var rb in fire_spheres[i].GetComponentsInChildren<Rigidbody>())
+                foreach (var rb in fire_spheres[i].GetComponentsInChildren<Rigidbody>())
                 {
                     Destroy(rb);
                 }
@@ -63,27 +68,58 @@ public class Joint_Fire_Sphere : MonoBehaviour
             fire_spheres[0].transform.rotation *= Quaternion.Euler(offset);
             fire_spheres[1].transform.LookAt(fire_spheres[0].transform);
             fire_spheres[1].transform.rotation *= Quaternion.Euler(offset);
-            fire_spheres[0].transform.position = Vector3.Lerp(fire_spheres[0].transform.position,fire_spheres[1].transform.position,(float)step/stepmax);
-            if(stepmax<=step)
+            fire_spheres[0].transform.position = Vector3.Lerp(fire_spheres[0].transform.position, fire_spheres[1].transform.position * 0.9999f, (float)step / stepmax);
+            if (stepmax <= step)
+            {
+                joint = true;
+                this.gameObject.transform.position = fire_spheres[1].transform.position;
+                if (this.gameObject.GetComponent<SphereCollider>() == null)
+                {
+                    var sc = this.gameObject.AddComponent<SphereCollider>();
+                    var rb = this.gameObject.AddComponent<Rigidbody>();
+                    rb.isKinematic = true;
+                    sc.radius = fire_spheres[0].transform.lossyScale.x + offset_scale;
+                }
+
+                //PrefabUtility.SaveAsPrefabAsset(fire_spheres[0].transform.root.gameObject, "Assets/Prefabs/FireSpheres/"+name+".prefab"); 
+
+            }
+            else
+                step++;
+
+        }
+        else
+            step = 0;
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if(joint==true)
+        {
+            if (collision.gameObject.name == "stick" && beat_count >= beat_max)
             {
                 fire_spheres[0].transform.SetParent(fire_spheres[1].transform);
                 this.enabled = false;
                 DirectoryInfo dir = new DirectoryInfo(Application.dataPath + "/Prefabs/FireSpheres");
-                FileInfo[] info = dir.GetFiles(fire_spheres[0].name+"*.json");
+                FileInfo[] info = dir.GetFiles(fire_spheres[0].name + "*.json");
                 string name = fire_spheres[0].name + info.Length;
-                foreach(var child in fire_spheres[1].GetComponentsInChildren<Transform>(true))
+                foreach (var child in fire_spheres[1].GetComponentsInChildren<Transform>(true))
                 {
                     Debug.Log(child.name);
                     child.SetParent(fire_spheres[1].transform);
                 }
                 SaveFunction();
-
-                //PrefabUtility.SaveAsPrefabAsset(fire_spheres[0].transform.root.gameObject, "Assets/Prefabs/FireSpheres/"+name+".prefab"); 
-
             }
-            step++;
-
+            else if(collision.gameObject.name == "stick")
+            {
+                Debug.Log("beat");
+                beat_count++;
+                fire_spheres[0].transform.position = Vector3.Lerp(fire_spheres[1].transform.position * 0.9999f, fire_spheres[1].transform.position, (float)beat_count / beat_max);
+            }
         }
+        
+        
+
     }
 
     public void SaveFunction()
