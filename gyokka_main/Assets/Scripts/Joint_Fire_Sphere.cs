@@ -55,7 +55,7 @@ public class Joint_Fire_Sphere : MonoBehaviour
     private void FixedUpdate()
     {
         diff = fire_spheres[0].transform.position - fire_spheres[1].transform.position;
-        if (Vector3.Dot(diff, diff) < joint_threshold)
+        if (Vector3.Dot(diff, diff) < joint_threshold&&beat_count<beat_max)
         {
             for (int i = 0; i < 2; i++)
             {
@@ -76,9 +76,10 @@ public class Joint_Fire_Sphere : MonoBehaviour
                 if (this.gameObject.GetComponent<SphereCollider>() == null)
                 {
                     var sc = this.gameObject.AddComponent<SphereCollider>();
-                    var rb = this.gameObject.AddComponent<Rigidbody>();
-                    rb.isKinematic = true;
+                    //var rb = this.gameObject.AddComponent<Rigidbody>();
+                    //rb.isKinematic = true;
                     sc.radius = fire_spheres[0].transform.lossyScale.x + offset_scale;
+                    sc.isTrigger = true;
                 }
 
                 //PrefabUtility.SaveAsPrefabAsset(fire_spheres[0].transform.root.gameObject, "Assets/Prefabs/FireSpheres/"+name+".prefab"); 
@@ -92,11 +93,11 @@ public class Joint_Fire_Sphere : MonoBehaviour
             step = 0;
     }
 
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider other)
     {
-        if(joint==true)
+        if (joint == true)
         {
-            if (collision.gameObject.name == "stick" && beat_count >= beat_max)
+            if (other.gameObject.name == "stick" && beat_count >= beat_max)
             {
                 fire_spheres[0].transform.SetParent(fire_spheres[1].transform);
                 this.enabled = false;
@@ -108,18 +109,24 @@ public class Joint_Fire_Sphere : MonoBehaviour
                     Debug.Log(child.name);
                     child.SetParent(fire_spheres[1].transform);
                 }
+                foreach (var child in fire_spheres[1].GetComponentsInChildren<Transform>(true))
+                {
+                    if (child.tag == "guide_sphere" || child.tag == "guide_ball")
+                        Destroy(child.gameObject);
+                }
+                foreach (var sg in fire_spheres[1].GetComponentsInChildren<SphereGuide>(true))
+                {
+                    sg.enabled = false;
+                }
                 SaveFunction();
             }
-            else if(collision.gameObject.name == "stick")
+            else if (other.gameObject.name == "stick")
             {
                 Debug.Log("beat");
                 beat_count++;
-                fire_spheres[0].transform.position = Vector3.Lerp(fire_spheres[1].transform.position * 0.9999f, fire_spheres[1].transform.position, (float)beat_count / beat_max);
+                fire_spheres[0].transform.position = Vector3.Lerp(fire_spheres[0].transform.position, fire_spheres[1].transform.position, (float)beat_count / beat_max);
             }
         }
-        
-        
-
     }
 
     public void SaveFunction()

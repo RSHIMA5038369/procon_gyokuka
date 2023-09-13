@@ -63,10 +63,17 @@ public class GloveController : MonoBehaviour
             Invoke("GetComponent_FH",3);
             
         }
+        Invoke("FirstCalibration", 0.5f);
         CenterEye = GameObject.Find("CenterEyeAnchor");
         var dif = this.gameObject.transform.position - ORObject.transform.position;
         ORObject.transform.parent.transform.position += dif;
         //SaveMotionFunction();
+    }
+    void FirstCalibration()
+    {
+        //skeleton.onDataApplied();
+        var dif = this.gameObject.transform.position - ORObject.transform.position;
+        ORObject.transform.parent.transform.position += dif;
     }
 
     void GetComponent_FH()
@@ -106,7 +113,7 @@ public class GloveController : MonoBehaviour
                 motiontype = MotionDetector();
         }
 
-        grabfunction();
+        handfunction();
 
         for (int i = 0; i < FH.Length; i++)
         {
@@ -169,7 +176,7 @@ public class GloveController : MonoBehaviour
         }
     }
 
-    private void grabfunction()
+    private void handfunction()
     {
         if(motiontype=="release"&&grabObj!=null)
         {
@@ -208,6 +215,24 @@ public class GloveController : MonoBehaviour
                 grabObj.GetComponent<Rigidbody>().isKinematic = true;
             }
                 
+        }
+        if(motiontype=="reset")
+        {
+            Debug.Log("reset");
+            //skeleton.onDataApplied();
+            var dif = this.gameObject.transform.position - ORObject.transform.position;
+            ORObject.transform.parent.transform.position += dif;
+        }
+        if(motiontype=="thumbs_up")
+        {
+            Ray ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward); // RayÇê∂ê¨;
+            LayerMask selectmask= 1 << LayerMask.NameToLayer("Selectable");
+
+            RaycastHit hit;
+            if (Physics.Raycast(ray, out hit, Mathf.Infinity, selectmask)) // thumbs_upÇ≈ìÆÇ≠ÇÊÇ§Ç…Ç∑ÇÈ
+            {
+
+            }
         }
 
     }

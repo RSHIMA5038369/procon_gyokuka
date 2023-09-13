@@ -69,10 +69,13 @@ public class SphereGuide : MonoBehaviour
         {
             foreach (var guide in dic)
             {
-                if (guide.GetComponent<Guide_Script>().on_ball == false)
+                if (guide.TryGetComponent<Guide_Script>(out var gs))
                 {
-                    flag = false;
-                    break;
+                    if(gs.on_ball==false)
+                    {
+                        flag = false;
+                        break;
+                    }
                 }
             }
         }
