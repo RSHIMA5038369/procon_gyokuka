@@ -16,6 +16,7 @@ public class Joint_Fire_Sphere : MonoBehaviour
     public float offset_scale=-0.1f;
     private int beat_count = 0;
     public int beat_max=5;
+    public StarFileManager SFM;
 
     [System.Serializable]
     public class StarInfo
@@ -37,7 +38,8 @@ public class Joint_Fire_Sphere : MonoBehaviour
     public class FireSphere
     {
         public Vector3[] localPos;
-        public StarInfo starinfo=new StarInfo();
+        public string[] starfile;
+        //public string[] parent_obj;
     }
 
     private void Start()
@@ -50,6 +52,7 @@ public class Joint_Fire_Sphere : MonoBehaviour
                 fire_spheres[count++] = fs;
             }
         }
+        SFM = GameObject.Find("StarManager").GetComponent<StarFileManager>();
     }
     // Update is called once per frame
     private void FixedUpdate()
@@ -131,7 +134,31 @@ public class Joint_Fire_Sphere : MonoBehaviour
 
     public void SaveFunction()
     {
+        fire_spheres[1].transform.rotation = Quaternion.identity;
+        List<Vector3> local_pos = new List<Vector3>();
+        List<string> file_name = new List<string>();
+        foreach (var child in fire_spheres[1].GetComponentsInChildren<Transform>(true))
+        {
+            if (child.tag == "gun_powder")
+            {
+                local_pos.Add(child.localPosition);
+                file_name.Add(SFM.info[int.Parse(child.name)].Name);
+            }
+        }
+        FireSphere sphereinfo = new FireSphere();
+        sphereinfo.localPos = local_pos.ToArray();
+        sphereinfo.starfile = file_name.ToArray();
+        string name=fire_spheres[1].name;
+        //FileInfo[] info;
+        //string firespherefilePath = "/Prefabs/FireSpheres";
+        //DirectoryInfo dir = new DirectoryInfo(Application.dataPath + firespherefilePath);//ファイル参照
+        //info = dir.GetFiles("*.json");
+        //foreach (FileInfo f in info)
+        //{
+            
 
+        //}
+        SaveSphereData(sphereinfo, name);
     }
 
     public void SaveSphereData(FireSphere firesphere, string name)

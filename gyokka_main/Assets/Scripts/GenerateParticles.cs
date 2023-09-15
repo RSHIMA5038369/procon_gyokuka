@@ -7,6 +7,7 @@ public class GenerateParticles : MonoBehaviour
     public int p_num = 10;
     public GameObject origin_object;
     public Vector3 displacement=new Vector3(0,0,0);
+    public string starnum = "0";
     // Start is called before the first frame update
     void Start()
     {
@@ -14,6 +15,7 @@ public class GenerateParticles : MonoBehaviour
         {
             var obj=Instantiate(origin_object, this.gameObject.transform.position+i*displacement, Quaternion.identity);
             obj.transform.SetParent(this.gameObject.transform);
+            obj.name = starnum;
         }
     }
 
@@ -24,6 +26,7 @@ public class GenerateParticles : MonoBehaviour
         {
             var obj = Instantiate(origin_object, this.gameObject.transform.position, Quaternion.identity);
             obj.transform.SetParent(this.gameObject.transform);
+            obj.name = starnum;
         }
     }
 }

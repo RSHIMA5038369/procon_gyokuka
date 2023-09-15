@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+
 public class SpawnController : MonoBehaviour
 {
     public GameObject spawnobj;
@@ -9,6 +10,7 @@ public class SpawnController : MonoBehaviour
     private float time=0;
     private float maxtime = 0.3f;
 
+    
 
     private void FixedUpdate()
     {

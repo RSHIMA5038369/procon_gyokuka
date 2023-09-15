@@ -17,7 +17,7 @@ public class GloveController : MonoBehaviour
     //public ChooseMove[] targets;    //スライドオブジェクト
     public Skeleton skeleton;
     public SkeletonData sdata;
-    public string[] savename = { "touch" ,"release"};
+    public string[] savename = { "touch" ,"release","thumbs_up","reset","pseudo_grab"};
     public GameObject[] detectfingers;  //モーションファイルと見比べるオブジェクトの指定
     public GameObject[] grabfingers; //0は親指
     public float grabthreshold = 1;
@@ -231,7 +231,10 @@ public class GloveController : MonoBehaviour
             RaycastHit hit;
             if (Physics.Raycast(ray, out hit, Mathf.Infinity, selectmask)) // thumbs_upで動くようにする
             {
-
+                if (hit.collider.gameObject.tag == "button")
+                {
+                    scene_changer.Change_Scene(hit.collider.gameObject.name);
+                }
             }
         }
 
