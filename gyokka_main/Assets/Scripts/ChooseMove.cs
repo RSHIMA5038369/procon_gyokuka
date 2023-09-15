@@ -19,6 +19,9 @@ public class ChooseMove : MonoBehaviour
     Text text;
     int slidenum=0;
 
+    private int explanation_panel_num=0;
+    public GameObject[] UI_panels;
+
     IEnumerator rt1()
     {
         int i = 0;
@@ -46,6 +49,7 @@ public class ChooseMove : MonoBehaviour
 
     public void SlideDetection(int num)
     {
+        Debug.Log("slide_dete");
         slidenum = num;
         slideEvent.Invoke();
     }
@@ -73,5 +77,27 @@ public class ChooseMove : MonoBehaviour
         else
             SC.index++;
         SC.DisplayStars();
+    }
+
+    public void explanationpanelslide()
+    {
+
+        if (slidenum > 0&& 0 < explanation_panel_num)
+        {
+            UI_panels[explanation_panel_num].SetActive(false);
+            explanation_panel_num--;
+        }
+
+        else if(slidenum < 0&&UI_panels.Length-1>explanation_panel_num)
+        {
+            UI_panels[explanation_panel_num].SetActive(false);
+            explanation_panel_num++;
+        }
+        else if (slidenum < 0 && UI_panels.Length - 1 <= explanation_panel_num)
+        {
+            UI_panels[explanation_panel_num].transform.parent.gameObject.SetActive(false);
+        }
+        Debug.Log("slide");
+        UI_panels[explanation_panel_num].SetActive(true);
     }
 }

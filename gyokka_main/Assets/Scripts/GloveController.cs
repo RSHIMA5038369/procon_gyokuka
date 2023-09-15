@@ -266,7 +266,7 @@ public class GloveController : MonoBehaviour
                 var CM=hit.collider.gameObject.transform.root.GetComponent<ChooseMove>();
                 CM?.SlideDetection((int)Mathf.Sign(difx));
 
-                vibration(strength, 0.3f);
+                //vibration(strength, 0.3f);
             }
             if (motiontype == "touch")
             {
