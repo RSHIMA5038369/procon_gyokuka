@@ -18,6 +18,7 @@ TagManager:
   - inside_sphere
   - SpawnObj
   - fuse
+  - kiln
   layers:
   - Default
   - TransparentFX
