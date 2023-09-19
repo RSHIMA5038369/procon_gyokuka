@@ -10,7 +10,8 @@ public class BowlController : MonoBehaviour
 
     private void Start()
     {
-        parentObj = this.gameObject.transform.parent.gameObject;
+        if(parentObj==null)
+            parentObj = this.gameObject.transform.parent.gameObject;
         foreach (var gb in GameObject.FindGameObjectsWithTag("Player"))
         {
             if (gb.activeSelf == true)
@@ -24,14 +25,20 @@ public class BowlController : MonoBehaviour
     {
         if(Vector3.Dot(this.transform.up,Vector3.down)>inclination_threshold)
         {
-
+            for(int i=0;i< this.transform.childCount;i++)
+            {
+                if(this.transform.GetChild(i).tag=="gun_powder")
+                {
+                    this.transform.GetChild(i).GetComponent<Rigidbody>().isKinematic = false;
+                }
+            }
         }
     }
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.tag == "gun_powder" && IsNotGrab(other.gameObject) && other.transform.root.tag != "fire_sphere")
-            other.gameObject.transform.SetParent(parentObj.transform);
+            other.gameObject.transform.SetParent(parentObj.transform,false);
         var gb = GameObject.FindGameObjectsWithTag("Player");
         //foreach (var gc in gb)
         //{
