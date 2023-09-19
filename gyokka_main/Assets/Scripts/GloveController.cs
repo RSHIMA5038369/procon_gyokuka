@@ -22,7 +22,7 @@ public class GloveController : MonoBehaviour
     public GameObject[] grabfingers; //0は親指
     public float grabthreshold = 1;
     public float fingerthreshold = 30;
-    string motiontype = "null";
+    public string motiontype = "null";
     string premotion = "null";
     public float[] strength;    //0～4親指から順番　範囲は0～1
     float[] strength_zero = { 0, 0, 0, 0, 0 };
@@ -250,6 +250,7 @@ public class GloveController : MonoBehaviour
         }
 
     }
+
 
     private void slidefunction()
     {

@@ -5,6 +5,7 @@ using UnityEngine;
 public class LeverController : MonoBehaviour
 {
     public GameObject kiln;
+    public float anglethreshold = 35;
     // Start is called before the first frame update
     void Start()
     {
@@ -12,9 +13,9 @@ public class LeverController : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
-        if(this.transform.rotation.eulerAngles.x>80)
+        if(this.transform.rotation.eulerAngles.x>anglethreshold)
         {
             kiln.transform.Rotate(0, 2.0f, 0, Space.Self);
         }
