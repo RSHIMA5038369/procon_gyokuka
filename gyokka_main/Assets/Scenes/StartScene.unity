@@ -774,6 +774,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   speed: 5
+  UI_panels: []
 --- !u!1 &902539499
 GameObject:
   m_ObjectHideFlags: 0
@@ -1947,9 +1948,13 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3154427818296515508, guid: 36bd2b9a6f8e14f49a8ef1d3124ef7f1, type: 3}
+      propertyPath: m_Name
+      value: Scene_Making
+      objectReference: {fileID: 0}
     - target: {fileID: 3209884828466123905, guid: 36bd2b9a6f8e14f49a8ef1d3124ef7f1, type: 3}
       propertyPath: m_Name
-      value: Board_Mixing
+      value: Board_Making
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 2326853505214491079, guid: 36bd2b9a6f8e14f49a8ef1d3124ef7f1, type: 3}
@@ -2128,7 +2133,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5447639493793361740, guid: 061d23b3602c15846a5de24ad18a14c8, type: 3}
       propertyPath: m_Name
-      value: Board_Making
+      value: Board_Mixing
+      objectReference: {fileID: 0}
+    - target: {fileID: 5536310547978264697, guid: 061d23b3602c15846a5de24ad18a14c8, type: 3}
+      propertyPath: m_Name
+      value: Scene_Mixing
       objectReference: {fileID: 0}
     - target: {fileID: 8671906501188469970, guid: 061d23b3602c15846a5de24ad18a14c8, type: 3}
       propertyPath: m_Materials.Array.data[0]

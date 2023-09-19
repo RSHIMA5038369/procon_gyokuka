@@ -18,19 +18,25 @@ public class MoveCamera : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Ray ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward); // RayÇê∂ê¨;
+        //Ray ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward); // RayÇê∂ê¨;
 
 
-        RaycastHit hit;
-        if (Physics.Raycast(ray, out hit, Mathf.Infinity, layermask)) // thumbs_upÇ≈ìÆÇ≠ÇÊÇ§Ç…Ç∑ÇÈ
-        {
-            if(iscoroutine==false)
-            {
-                StartCoroutine(MoveCameraPos(hit.collider.gameObject));
-            }
+        //RaycastHit hit;
+        //if (Physics.Raycast(ray, out hit, Mathf.Infinity, layermask)) // thumbs_upÇ≈ìÆÇ≠ÇÊÇ§Ç…Ç∑ÇÈ
+        //{
             
+            
+        //}
+    }
+    public void OnThumbsUp(GameObject hit)
+    {
+        if (iscoroutine == false)
+        {
+            StartCoroutine(MoveCameraPos(hit));
         }
     }
+
+
     IEnumerator MoveCameraPos(GameObject other)
     {
         iscoroutine = true;

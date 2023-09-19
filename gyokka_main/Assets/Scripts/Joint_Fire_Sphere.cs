@@ -53,6 +53,7 @@ public class Joint_Fire_Sphere : MonoBehaviour
             }
         }
         SFM = GameObject.Find("StarManager").GetComponent<StarFileManager>();
+        joint_threshold = joint_threshold * fire_spheres[0].transform.lossyScale.x / 4;
     }
     // Update is called once per frame
     private void FixedUpdate()

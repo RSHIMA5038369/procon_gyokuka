@@ -35,6 +35,7 @@ public class SphereGuide : MonoBehaviour
             for(theta=add_angles[i];theta<360;theta+=add_angles[i])
             {
                 var guide_object = Instantiate(prefab, guide_balls[i].transform.position, Quaternion.identity);
+                guide_object.transform.localScale = guide_balls[i].transform.lossyScale;
                 guide_object.transform.RotateAround(new Vector3(this.transform.position.x,guide_balls[i].transform.position.y,this.transform.position.z), Vector3.up, theta);
                 guide_object.transform.SetParent(guide_balls[i].transform.parent.transform);
                 if(i!=0)

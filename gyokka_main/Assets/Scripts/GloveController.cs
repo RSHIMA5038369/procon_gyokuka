@@ -38,6 +38,7 @@ public class GloveController : MonoBehaviour
     public SceneChanger scene_changer;
     public Vector3[] offset;
     private int layermask;
+    private LayerMask OtherPlayerLayer;
     [System.Serializable]
     public class Motion
     {
@@ -67,6 +68,8 @@ public class GloveController : MonoBehaviour
         CenterEye = GameObject.Find("CenterEyeAnchor");
         var dif = this.gameObject.transform.position - ORObject.transform.position;
         ORObject.transform.parent.transform.position += dif;
+        OtherPlayerLayer = 1 << LayerMask.NameToLayer("Player");
+        OtherPlayerLayer ^= OtherPlayerLayer;
         //SaveMotionFunction();
     }
     void FirstCalibration()
@@ -231,11 +234,19 @@ public class GloveController : MonoBehaviour
             RaycastHit hit;
             if (Physics.Raycast(ray, out hit, Mathf.Infinity, selectmask)) // thumbs_up‚Å“®‚­‚æ‚¤‚É‚·‚é
             {
+                Camera.main.GetComponent<MoveCamera>().OnThumbsUp(hit.collider.gameObject);
+            }
+            if (Physics.Raycast(ray, out hit, Mathf.Infinity, layermask)) // thumbs_up‚Å“®‚­‚æ‚¤‚É‚·‚é
+            {
                 if (hit.collider.gameObject.tag == "button")
                 {
                     scene_changer.Change_Scene(hit.collider.gameObject.name);
                 }
             }
+        }
+        if(motiontype=="pseudo_grab")
+        {
+
         }
 
     }
@@ -354,15 +365,17 @@ public class GloveController : MonoBehaviour
                 g_ray= new Ray(grabfingers[i].transform.position, -grabfingers[i].transform.up);
             else
                 g_ray = new Ray(grabfingers[i].transform.position, grabfingers[i].transform.up);
-            if (i==1)
+            if (true)
             {
-                Debug.DrawRay(g_ray.origin, g_ray.direction, Color.red, 1f);
+                //Debug.DrawRay(g_ray.origin, g_ray.direction, Color.red, 1f);
                 //Debug.Log("transform:" + -grabfingers[i].transform.up * grabray_length);
             }
+            
 
             RaycastHit g_hit;
-            if (Physics.Raycast(g_ray, out g_hit,grabray_length))
+            if (Physics.Raycast(g_ray, out g_hit, Mathf.Infinity, OtherPlayerLayer))
             {
+                Debug.Log("finger:" + grabfingers[i] + " hit:" + g_hit.collider.gameObject.name);
                 dic.Add(grabfingers[i],g_hit.collider.gameObject);
             }
         }
