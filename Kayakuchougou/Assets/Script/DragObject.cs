@@ -10,21 +10,29 @@ public class DragObject : MonoBehaviour {
     private Vector3 _prevPosition;
     public GameObject showobj;
     public Vector3 angle;
+    public Vector3 startrt;
     int amount = 0;
     int sc = 0;
     float wh = 0;
+    public float limitweight = 0;
     bool act;
     string tags;
+    int ei;
     [SerializeField]
     private GameObject Mcamera;
     [SerializeField]
     private List<ParticleSystem> powderList = new List<ParticleSystem>();
-    List<string> tagList = new List<string>();
     [SerializeField]
     List<Material> materialList = new List<Material>();
+    List<string> tagList = new List<string>();
     List<float> amountList = new List<float>();
     float[] kayakuamount = { 0,0,0,0,0,0,0,0,0,0,0,0};
+    Measurements ME;
+    string weihttag;
+    public float x = 0, y = 0, z = 0;
+    public float exeangle = 270;
     
+
 
 
     private void Awake()
@@ -33,6 +41,7 @@ public class DragObject : MonoBehaviour {
         {
             pl.Stop();
         }
+        startrt = this.transform.eulerAngles;
 
         
     }
@@ -51,12 +60,17 @@ public class DragObject : MonoBehaviour {
         tagList.Add("pink");
         tagList.Add("yellow");
         tagList.Add("green");
+        tagList.Add("bouru");
         _prevPosition = transform.position;
+        ME = GameObject.FindWithTag("bouru").GetComponent<Measurements>();
         //powder.gameObject.SetActive(false);
-        
+
     }
 
     private void Update() {
+
+        
+
         // deltaTime‚ª0‚Ìê‡‚Í‰½‚à‚µ‚È‚¢
         if (Mathf.Approximately(Time.deltaTime, 0))
             return;
@@ -82,66 +96,87 @@ public class DragObject : MonoBehaviour {
         //Šp“x‚ÌŽæ“¾
         angle = transform.eulerAngles;
 
-        if (angle.y >= 270 && amount > 0)
+        Debug.Log(angle);
+       
+
+        if (angle.y <= 90 && amount > 0)
         {
             switch(tags)
             {
                 case "kariumu":
                     powderList[1].Play();
                     kayakuamount[0] += 100;
+                   
                     break;
                 case "pori":
                     powderList[1].Play();
                     kayakuamount[1] += 100;
+                    
                     break;
                 case "sutorontiumu":
                     powderList[1].Play();
                     kayakuamount[2] += 100;
+                    
                     break;
                 case "natoriumu":
                     powderList[1].Play();
                     kayakuamount[3] += 100;
+                    
                     break;
                 case "bariumu":
                     powderList[1].Play();
                     kayakuamount[4] += 100;
+                   
                     break;
                 case "gomu":
                     powderList[2].Play();
                     kayakuamount[5] += 100;
+                    
                     break;
                 case "rejinn":
                     powderList[2].Play();
                     kayakuamount[6] += 100;
+                    
                     break;
                 case "dou":
                     powderList[3].Play();
                     kayakuamount[7] += 100;
+                    
                     break;
                 case "pink":
                     powderList[4].Play();
                     kayakuamount[8] += 100;
+                    
                     break;
                 case "yellow":
                     powderList[5].Play();
                     kayakuamount[9] += 100;
+                    
                     break;
                 case "green":
                     powderList[6].Play();
                     kayakuamount[10] += 100;
+                    
                     break;
                 case "magunariumu":
                     powderList[7].Play();
                     kayakuamount[11] += 100;
+                    
                     break;
             }
-              
-            
-            amount--;
-            
+            tags = "untagged";
+
+            //Debug.Log(this.gameObject.name);
+           
+
+            amount=0;
+            ME.weightup();
+
+
         }
 
-        if (angle.y <= 270 || amount == 0)
+       
+        if (angle.y >= 90 || amount == 0)
         {
             switch (tags)
             {
@@ -150,6 +185,7 @@ public class DragObject : MonoBehaviour {
                 case "sutorontiumu":
                 case "natoriumu":
                 case "bariumu":
+                    
                     powderList[1].Stop();
                     break;
                 case "gomu":
@@ -178,67 +214,85 @@ public class DragObject : MonoBehaviour {
         
 
         if (showobj.active == true) {
-            if (speed > 500) {
+            if (speed > 250 && amount>0) {
                 switch (tags)
                 {
                     case "kariumu":
-                        powderList[1].Play();
+                        powderList[8].Play();
                         kayakuamount[0]++;
+                        ei = 8;
                         break;
                     case "pori":
-                        powderList[1].Play();
+                        powderList[8].Play();
                         kayakuamount[1]++;
+                        ei = 8;
                         break;
                     case "sutorontiumu":
-                        powderList[1].Play();
+                        powderList[8].Play();
                         kayakuamount[2]++;
+                        ei = 8;
                         break;
                     case "natoriumu":
-                        powderList[1].Play();
+                        powderList[8].Play();
                         kayakuamount[3]++;
+                        ei = 8;
                         break;
                     case "bariumu":
-                        powderList[1].Play();
+                        powderList[8].Play();
                         kayakuamount[4]++;
+                        ei = 8;
                         break;
                     case "gomu":
-                        powderList[2].Play();
+                        powderList[9].Play();
                         kayakuamount[5]++;
+                        ei = 9;
                         break;
                     case "rejinn":
-                        powderList[2].Play();
+                        powderList[9].Play();
                         kayakuamount[6]++;
+                        ei = 9;
                         break;
                     case "dou":
-                        powderList[3].Play();
+                        powderList[10].Play();
                         kayakuamount[7]++;
+                        ei = 10;
                         break;
                     case "pink":
-                        powderList[4].Play();
+                        powderList[11].Play();
                         kayakuamount[8]++;
+                        ei = 11;
                         break;
                     case "yellow":
-                        powderList[5].Play();
+                        powderList[12].Play();
                         kayakuamount[9]++;
+                        ei = 12;
                         break;
                     case "green":
-                        powderList[6].Play();
+                        powderList[13].Play();
                         kayakuamount[10]++;
+                        ei = 13;
                         break;
                     case "magunariumu":
-                        powderList[7].Play();
+                        powderList[14].Play();
                         kayakuamount[11]++;
+                        ei = 14;
                         break;
                 }
                 amount--;
+                limitweight++;
             }
+            powderList[ei].Stop();
         }
-        //Debug.Log("amount");
-        //Debug.Log(amount);
+        //Debug.Log("amount="+amount);
 
 
         if (amount < 0)
             amount = 0;
+
+        if (amount == 0)
+        {
+            showobj.SetActive(false);
+        }
     }
 
     void OnMouseDown() {
@@ -261,13 +315,13 @@ public class DragObject : MonoBehaviour {
     void movecamera()
     {
         if (Input.GetKey(KeyCode.W))
-            Mcamera.transform.position += new Vector3(0, 0, 1) * Time.deltaTime;
-        if (Input.GetKey(KeyCode.A))
-            Mcamera.transform.position -= new Vector3(1, 0, 0) * Time.deltaTime;
-        if (Input.GetKey(KeyCode.D))
-            Mcamera.transform.position += new Vector3(1, 0, 0) * Time.deltaTime;
-        if (Input.GetKey(KeyCode.S))
             Mcamera.transform.position -= new Vector3(0, 0, 1) * Time.deltaTime;
+        if (Input.GetKey(KeyCode.A))
+            Mcamera.transform.position += new Vector3(1, 0, 0) * Time.deltaTime;
+        if (Input.GetKey(KeyCode.D))
+            Mcamera.transform.position -= new Vector3(1, 0, 0) * Time.deltaTime;
+        if (Input.GetKey(KeyCode.S))
+            Mcamera.transform.position += new Vector3(0, 0, 1) * Time.deltaTime;
 
     }
     
@@ -278,7 +332,7 @@ public class DragObject : MonoBehaviour {
 
         foreach(string tl in tagList)
         {
-            Debug.Log(collision.gameObject.tag + "=" + tl);
+           // Debug.Log(collision.gameObject.name + "=" + tl);
             if(collision.gameObject.tag == tl)
             {
                 showobj.SetActive(true);
@@ -310,13 +364,17 @@ public class DragObject : MonoBehaviour {
                     case "magunariumu":
                         i = 6;
                         break;
+                    case "bouru":
+                        ME.weghtdown();
+                        break;
                 }
+                
                 showobj.gameObject.GetComponent<Renderer>().material = materialList[i];
                 amount = 100;
                 tags = tl;
                 break;
             }
-            i++;
+            
            
         }
 
@@ -326,20 +384,19 @@ public class DragObject : MonoBehaviour {
 
     void ChangeAngle()
     {
-        if(Input.GetKey(KeyCode.E))
-        {
-            wh-=0.1f;
-            
-        }
+       
 
         if (Input.GetKey(KeyCode.Q))
         {
-            wh += 0.1f;
+
+            this.transform.eulerAngles = new Vector3(-110, -90, 90);
 
         }
 
-        this.transform.Rotate(new Vector3(0, wh, 0));
-        wh = 0;
+        if (Input.GetKeyUp(KeyCode.Q))
+        {
+            this.transform.eulerAngles = startrt;
+        }
     }
 
     
