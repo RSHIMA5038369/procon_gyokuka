@@ -19,6 +19,22 @@ TagManager:
   - SpawnObj
   - fuse
   - kiln
+  - liquid_powder
+  - gomu
+  - tuka
+  - bouru
+  - b1
+  - pink
+  - b2
+  - kariumu
+  - sutorontiumu
+  - bariumu
+  - yellow
+  - pori
+  - rejinn
+  - magunariumu
+  - green
+  - dou
   layers:
   - Default
   - TransparentFX
@@ -33,7 +49,7 @@ TagManager:
   - Selectable
   - Player
   - Catchable
-  - 
+  - IgnoreObject
   - 
   - 
   - 

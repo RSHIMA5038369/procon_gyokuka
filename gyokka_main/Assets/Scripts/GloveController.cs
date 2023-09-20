@@ -181,44 +181,46 @@ public class GloveController : MonoBehaviour
 
     private void handfunction()
     {
-        if(motiontype=="release"&&grabObj!=null)
-        {
-            Debug.Log("unpair");
-            if (grabObj.tag == "fire_sphere"|| grabObj.tag == "inside_sphere")
-            {
+        //if(motiontype=="release"&&grabObj!=null)
+        //{
+        //    Debug.Log("unpair");
+        //    if (grabObj.tag == "fire_sphere"|| grabObj.tag == "inside_sphere")
+        //    {
                 
-                foreach (var rb in grabObj?.GetComponentsInChildren<Rigidbody>())
-                    rb.isKinematic = false;
-            }
-            else if(grabObj.GetComponent<Rigidbody>()!=null)
-            {
-                grabObj.GetComponent<Rigidbody>().isKinematic = false;
-            }
+        //        foreach (var rb in grabObj?.GetComponentsInChildren<Rigidbody>())
+        //            rb.isKinematic = false;
+        //    }
+        //    else if(grabObj.GetComponent<Rigidbody>()!=null)
+        //    {
+        //        grabObj.GetComponent<Rigidbody>().isKinematic = false;
+        //    }
             
                 
-            grabObj.transform.parent = null;
-            if (grabObj.GetComponent<fakerigidbody>() != null)
-            {
-                //Debug.Log("fake");
-                grabObj.GetComponent<fakerigidbody>().ToGround();
-            }
-            grabObj = null;
-        }
-        if (grabObj != null && motiontype == "grabBydot" && premotion != "grabBydot")
-        {
-            Debug.Log(grabObj.name);
-            grabObj.gameObject.transform.SetParent(ORObject.transform);
-            if (grabObj.tag == "fire_sphere")
-            {
-                foreach (var rb in grabObj.GetComponentsInChildren<Rigidbody>())
-                    rb.isKinematic = true;
-            }
-            else if(grabObj.GetComponent<Rigidbody>()!=null)
-            {
-                grabObj.GetComponent<Rigidbody>().isKinematic = true;
-            }
+        //    grabObj.transform.parent = null;
+        //    if (grabObj.GetComponent<fakerigidbody>() != null)
+        //    {
+        //        //Debug.Log("fake");
+        //        grabObj.GetComponent<fakerigidbody>().ToGround();
+        //    }
+        //    grabObj = null;
+        //}
+
+
+        //if (grabObj != null && motiontype == "grabBydot" && premotion != "grabBydot")
+        //{
+        //    Debug.Log(grabObj.name);
+        //    grabObj.gameObject.transform.SetParent(ORObject.transform);
+        //    if (grabObj.tag == "fire_sphere")
+        //    {
+        //        foreach (var rb in grabObj.GetComponentsInChildren<Rigidbody>())
+        //            rb.isKinematic = true;
+        //    }
+        //    else if(grabObj.GetComponent<Rigidbody>()!=null)
+        //    {
+        //        grabObj.GetComponent<Rigidbody>().isKinematic = true;
+        //    }
                 
-        }
+        //}
         if(motiontype=="reset")
         {
             Debug.Log("reset");
