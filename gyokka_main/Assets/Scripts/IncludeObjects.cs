@@ -19,6 +19,8 @@ public class IncludeObjects : MonoBehaviour
 
     public void OnFire()
     {
+        if (firesphere == null || uchiage_gun_powder == null)
+            return;
         var rb = firesphere.GetComponent<Rigidbody>();
         Vector3 force = new Vector3(0, 85, 0);
         rb.isKinematic = false;

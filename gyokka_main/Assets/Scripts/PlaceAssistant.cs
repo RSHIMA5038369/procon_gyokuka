@@ -5,6 +5,7 @@ using UnityEngine;
 public class PlaceAssistant : MonoBehaviour
 {
     ShadowSelecter SS;
+    public GameObject place_obj;
 
     private void Start()
     {
@@ -18,10 +19,20 @@ public class PlaceAssistant : MonoBehaviour
             other.transform.root.position = this.transform.position;
             other.transform.root.rotation = this.transform.rotation;
             SS.Reset();
+            place_obj = other.gameObject.transform.root.gameObject;
             //this.gameObject.SetActive(false);
         }
     
 
+    }
+    private void OnTriggerExit(Collider other)
+    {
+        //if (other.gameObject.transform.root.name == "tutu")
+        //{
+        //    Debug.Log("Exit");
+        //    place_obj = null;
+        //    //this.gameObject.SetActive(false);
+        //}
     }
     private bool IsNotGrab(GameObject obj)
     {

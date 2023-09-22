@@ -14,9 +14,11 @@ public class FuseSelecter : MonoBehaviour
     private int tempselect = 0;
     public bool on_line = false;
     public GameObject[] fuses;
+    public GameObject SS;
     // Start is called before the first frame update
     void Start()
     {
+        SS = GameObject.Find("shadow_positions");
         System.Array.Resize(ref shadows, this.transform.childCount);
         System.Array.Resize(ref MR, this.transform.childCount);
         System.Array.Resize(ref select_flag, this.transform.childCount);
@@ -94,6 +96,8 @@ public class FuseSelecter : MonoBehaviour
             if (select_flag[i]==true)
             {
                 fuses[i] = obj;
+                obj.GetComponent<FuseConnecter>().OnConnectedFuse();
+                return;
             }
         }
     }
