@@ -41,7 +41,6 @@ public class GloveController : MonoBehaviour
     private int CatchableLayer;
     private int selectmask;
     private Ray camera_ray;
-    private CameraManager CAM;
 
     [System.Serializable]
     public class Motion
@@ -74,7 +73,6 @@ public class GloveController : MonoBehaviour
         ORObject.transform.parent.transform.position += dif;
         CatchableLayer = 1<<LayerMask.NameToLayer("Catchable");
         selectmask = 1<<LayerMask.NameToLayer("Selectable");
-        CAM = Camera.main.GetComponent<CameraManager>();
         //SaveMotionFunction();
     }
     void FirstCalibration()
@@ -100,7 +98,7 @@ public class GloveController : MonoBehaviour
     {
         camera_ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
         keybordInput();
-
+        CameraFunction();
         if (mesh != null)
         {
             if (!check_collisions())
@@ -122,7 +120,7 @@ public class GloveController : MonoBehaviour
                 motiontype = MotionDetector();
         }
 
-        handfunction();
+        HandFunction();
 
         for (int i = 0; i < FH.Length; i++)
         {
@@ -185,7 +183,46 @@ public class GloveController : MonoBehaviour
         }
     }
 
-    private void handfunction()
+    private void CameraFunction()
+    {
+        RaycastHit hit;
+        if (Physics.Raycast(camera_ray, out hit, Mathf.Infinity, selectmask))
+        {
+            if (grabObj == null)
+                return;
+            if (hit.collider.gameObject.tag == "select_shadow" &&(grabObj.name=="tutu"|| grabObj.tag == "fire_sphere"))
+            {
+                if(hit.collider.gameObject.transform.root.GetComponent<ShadowSelecter>().CheckHit(hit.collider.gameObject))
+                {
+                    Camera.main.GetComponent<MoveCamera>().OnThumbsUp(hit.collider.gameObject.transform.root.gameObject,true);
+                    if(GameObject.Find("FirstPos").TryGetComponent<InactiveByMoving>(out var IBM))
+                    {
+                        IBM.skip_thumbs_up = true;
+                    }
+                }
+                
+            }
+            else if (hit.collider.gameObject.tag == "select_fuse" && grabObj.tag == "fuse")
+            {
+                if (hit.collider.gameObject.transform.root.GetComponent<FuseSelecter>().CheckHit(hit.collider.gameObject))
+                {
+                    hit.collider.gameObject.transform.root.GetComponent<FuseSelecter>().SetFuse(grabObj);
+                    hit.collider.gameObject.transform.root.GetComponent<FuseSelecter>().Reset();
+                }
+
+            }
+            else if (hit.collider.gameObject.tag == "Untagged"&&hit.collider.gameObject.TryGetComponent<InactiveByMoving>(out var IBM))
+            {
+                if(IBM.skip_thumbs_up==true)
+                {
+                    Camera.main.GetComponent<MoveCamera>().OnThumbsUp(hit.collider.gameObject);
+                    IBM.skip_thumbs_up = false;
+                }
+            }
+        }
+    }
+
+    private void HandFunction()
     {
         if (motiontype == "release" && grabObj != null)
         {
@@ -208,6 +245,16 @@ public class GloveController : MonoBehaviour
                 //Debug.Log("fake");
                 grabObj.GetComponent<fakerigidbody>().ToGround();
             }
+            if(grabObj.tag=="tuka")
+            {
+                var DO = grabObj.GetComponent<DragObject>();
+                grabObj.transform.position = DO.firstPosition;
+                grabObj.transform.rotation = DO.firstRotation;
+            }
+            else if (grabObj.tag == "bouru")
+            {
+                grabObj.GetComponent<Measurements>().ResetPos();
+            }
             grabObj = null;
         }
 
@@ -223,29 +270,56 @@ public class GloveController : MonoBehaviour
                     rb.isKinematic = true;
                 
             }
-            else if (grabObj.GetComponent<Rigidbody>() != null)
+            else if (grabObj.GetComponent<Rigidbody>() != null&&grabObj.tag!="tuka")
             {
                 grabObj.GetComponent<Rigidbody>().isKinematic = true;
             }
 
         }
-        if (motiontype=="reset")
+        if (motiontype=="reset" && premotion != "reset")
         {
             Debug.Log("reset");
             //skeleton.onDataApplied();
             var dif = this.gameObject.transform.position - ORObject.transform.position;
             ORObject.transform.parent.transform.position += dif;
         }
-        if(motiontype=="thumbs_up")
+        if(motiontype=="thumbs_up"&&premotion!="thumbs_up")
         {
             Debug.Log("thumbs_up func");
             RaycastHit hit;
             if (Physics.Raycast(camera_ray, out hit, Mathf.Infinity, selectmask))
             {
-                if (hit.collider.gameObject.tag == "select_shadow" && CAM.selected == false)
+                if (hit.collider.gameObject.tag == "select_shadow"|| hit.collider.gameObject.tag == "select_fuse")
                 {
-                    CAM.selected = true;
-                    hit.collider.gameObject.transform.root.GetComponent<ShadowSelecter>().Selected(hit.collider.gameObject);
+                    if(hit.collider.gameObject.tag=="select_shadow")
+                    {
+                        var SS = hit.collider.gameObject.transform.root.GetComponent<ShadowSelecter>();
+                        if (!SS.CheckHit(hit.collider.gameObject))
+                        {
+                            SS.Reset();
+                            SS.Selected(hit.collider.gameObject);
+                        }
+                        else
+                        {
+                            SS.Reset();
+                        }
+                    }
+                    else if (hit.collider.gameObject.tag == "select_fuse")
+                    {
+                        var SS = hit.collider.gameObject.transform.root.GetComponent<FuseSelecter>();
+                        if (!SS.CheckHit(hit.collider.gameObject))
+                        {
+                            SS.Reset();
+                            SS.Selected(hit.collider.gameObject);
+                        }
+                        else
+                        {
+                            SS.Reset();
+                        }
+                    }
+
+
+
                 }
                 else if (hit.collider.gameObject.tag == "Untagged") 
                 {
@@ -266,6 +340,8 @@ public class GloveController : MonoBehaviour
         }
 
     }
+
+    
 
 
     private void slidefunction()
@@ -384,7 +460,7 @@ public class GloveController : MonoBehaviour
                 g_ray = new Ray(grabfingers[i].transform.position, grabfingers[i].transform.up);
             if (true)
             {
-                Debug.DrawRay(g_ray.origin, g_ray.direction, Color.red, 1f);
+                //Debug.DrawRay(g_ray.origin, g_ray.direction, Color.red, 1f);
                 //Debug.Log("transform:" + -grabfingers[i].transform.up * grabray_length);
             }
             
@@ -410,9 +486,9 @@ public class GloveController : MonoBehaviour
                     {
                         if (grabObj != null)
                             return true;
-                        if ((d.Value.tag == "grabbable"||d.Value.tag=="gun_powder")&&d.Value.transform.root.tag!="Player")
+                        if ((d.Value.tag == "grabbable"||(d.Value.tag=="gun_powder")&&d.Value.transform.root.tag!="Player")||d.Value.tag=="fuse")
                             grabObj = d.Value;
-                        else if (d.Value.transform.root.tag == "shovel"|| d.Value.transform.root.tag=="fire_sphere"|| d.Value.transform.root.tag=="inside_sphere"||d.Value.transform.root.tag=="grabbable")
+                        else if (d.Value.transform.root.tag == "shovel"|| d.Value.transform.root.tag=="fire_sphere"|| d.Value.transform.root.tag=="inside_sphere"||d.Value.transform.root.tag=="grabbable"||d.Value.transform.root.tag=="tuka"||d.Value.transform.root.tag=="bouru")
                             grabObj = d.Value.transform.root.gameObject;
                         if(d.Value.tag=="SpawnObj")
                         {

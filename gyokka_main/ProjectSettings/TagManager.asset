@@ -36,6 +36,7 @@ TagManager:
   - green
   - dou
   - select_shadow
+  - select_fuse
   layers:
   - Default
   - TransparentFX

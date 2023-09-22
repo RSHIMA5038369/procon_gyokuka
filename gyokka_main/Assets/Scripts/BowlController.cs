@@ -51,7 +51,7 @@ public class BowlController : MonoBehaviour
         if (other.gameObject.transform.root.gameObject == parentObj.gameObject.transform.root.gameObject)
             other.gameObject.transform.parent = null;
     }
-    private bool IsNotGrab(GameObject gb)
+    private bool IsNotGrab(GameObject gb) //TrackToObject‚ª‚Â‚¢‚Ä‚¢‚È‚¢‚Æ‚«‚É‚·‚é
     {
         for (int i = 0; i < GC.Count; i++)
         {

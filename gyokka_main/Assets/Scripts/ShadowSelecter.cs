@@ -33,7 +33,7 @@ public class ShadowSelecter : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        for(int i=0;i< this.transform.childCount;i++)
+        for (int i = 0; i < this.transform.childCount; i++)
         {
             if (on_line == true && tempselect == i)
                 continue;
@@ -42,6 +42,7 @@ public class ShadowSelecter : MonoBehaviour
                 MR[i].material.SetColor("_EmissionColor", normal);
             }
         }
+
         on_line = false;
         
     }
@@ -51,10 +52,10 @@ public class ShadowSelecter : MonoBehaviour
         int obj_index=0;
         for (int i = 0; i < this.transform.childCount; i++)
         {
-            if(select_flag[i]==true)
-            {
-                return;
-            }
+            //if(select_flag[i]==true)
+            //{
+            //    return;
+            //}
             if (obj==this.transform.GetChild(i).gameObject)
             {
                 obj_index = i;
@@ -76,5 +77,27 @@ public class ShadowSelecter : MonoBehaviour
             }
         }
         
+    }
+    public bool CheckHit(GameObject obj)
+    {
+        for (int i = 0; i < this.transform.childCount; i++)
+        {
+            if (obj == this.transform.GetChild(i).gameObject)
+            {
+                if (select_flag[i] == true)
+                    return true;
+                else
+                    return false;
+            }
+        }
+        return false;
+    }
+    public void Reset()
+    {
+        Debug.Log("select_reset");
+        for (int i = 0; i < this.transform.childCount; i++)
+        {
+            select_flag[i] = false;
+        }
     }
 }

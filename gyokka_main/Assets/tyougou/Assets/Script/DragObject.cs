@@ -8,6 +8,8 @@ public class DragObject : MonoBehaviour {
     private Vector3 velocity;
     float speed;
     private Vector3 _prevPosition;
+    public Vector3 firstPosition;
+    public Quaternion firstRotation;
     public GameObject showobj;
     public Vector3 angle;
     public Vector3 startrt;
@@ -62,6 +64,8 @@ public class DragObject : MonoBehaviour {
         tagList.Add("green");
         tagList.Add("bouru");
         _prevPosition = transform.position;
+        firstPosition = transform.position;
+        firstRotation = transform.rotation;
         ME = GameObject.FindWithTag("bouru").GetComponent<Measurements>();
         //powder.gameObject.SetActive(false);
 
@@ -69,7 +73,7 @@ public class DragObject : MonoBehaviour {
 
     private void Update() {
 
-        
+
 
         // deltaTimeが0の場合は何もしない
         if (Mathf.Approximately(Time.deltaTime, 0))
@@ -87,17 +91,17 @@ public class DragObject : MonoBehaviour {
         // 前フレーム位置を更新
         _prevPosition = position;
 
-        speed = (velocity.x* velocity.x + velocity.y* velocity.y + velocity.z* velocity.z)/10;
+        speed = (velocity.x * velocity.x + velocity.y * velocity.y + velocity.z * velocity.z) / 10;
         //Debug.Log(speed);
 
-        ChangeAngle();
-        movecamera();
+        //ChangeAngle();
+        //movecamera();
 
-        //角度の取得
+        ////角度の取得
         angle = transform.eulerAngles;
 
-        Debug.Log(angle);
-       
+        //Debug.Log(angle);
+
 
         if (angle.y <= 90 && amount > 0)
         {
@@ -213,7 +217,7 @@ public class DragObject : MonoBehaviour {
        
         
 
-        if (showobj.active == true) {
+        if (showobj.activeSelf == true) {
             if (speed > 250 && amount>0) {
                 switch (tags)
                 {

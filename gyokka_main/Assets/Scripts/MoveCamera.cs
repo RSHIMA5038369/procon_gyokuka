@@ -28,16 +28,16 @@ public class MoveCamera : MonoBehaviour
             
         //}
     }
-    public void OnThumbsUp(GameObject hit)
+    public void OnThumbsUp(GameObject hit,bool activeflag=false)
     {
         if (iscoroutine == false)
         {
-            StartCoroutine(MoveCameraPos(hit));
+            StartCoroutine(MoveCameraPos(hit,activeflag));
         }
     }
 
 
-    IEnumerator MoveCameraPos(GameObject other)
+    IEnumerator MoveCameraPos(GameObject other,bool active_flag)
     {
         iscoroutine = true;
         float time = 0;
@@ -48,9 +48,20 @@ public class MoveCamera : MonoBehaviour
             time += Time.deltaTime;
             yield return null;
         }
-        other.SetActive(false);
+        other.SetActive(active_flag);
         preobj.SetActive(true);
         preobj = other;
         iscoroutine = false;
+        if(other.gameObject.TryGetComponent<InactiveByMoving>(out var IBM))
+        {
+            for(int i=0;i<IBM.inactives.Length;i++)
+            {
+                IBM.inactives[i].SetActive(false);
+            }
+            for (int i = 0; i < IBM.actives.Length; i++)
+            {
+                IBM.actives[i].SetActive(true);
+            }
+        }
     }
 }

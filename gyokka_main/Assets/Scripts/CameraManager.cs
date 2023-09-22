@@ -5,7 +5,6 @@ using UnityEngine;
 public class CameraManager : MonoBehaviour
 {
     private Ray camera_ray;
-    public bool selected = false;
     int selectmask;
     // Start is called before the first frame update
     void Start()
@@ -18,12 +17,17 @@ public class CameraManager : MonoBehaviour
     {
         camera_ray= new Ray(Camera.main.transform.position, Camera.main.transform.forward);
         RaycastHit hit;
-        if (Physics.Raycast(camera_ray, out hit, Mathf.Infinity, selectmask)) // thumbs_up‚Å“®‚­‚æ‚¤‚É‚·‚é
+        if (Physics.Raycast(camera_ray, out hit, Mathf.Infinity, selectmask))
         {
-            if (hit.collider.gameObject.tag == "select_shadow" && selected == false)
+            if (hit.collider.gameObject.tag == "select_shadow"&& !hit.collider.gameObject.transform.root.GetComponent<ShadowSelecter>().CheckHit(hit.collider.gameObject))
             {
                 //Debug.Log(hit.collider.name);
                 hit.collider.gameObject.transform.root.GetComponent<ShadowSelecter>().OnEye(hit.collider.gameObject);
+            }
+            else if (hit.collider.gameObject.tag == "select_fuse" && !hit.collider.gameObject.transform.root.GetComponent<FuseSelecter>().CheckHit(hit.collider.gameObject))
+            {
+                Debug.Log("fuse:" + hit.collider.name);
+                hit.collider.gameObject.transform.root.GetComponent<FuseSelecter>().OnEye(hit.collider.gameObject);
             }
         }
     }

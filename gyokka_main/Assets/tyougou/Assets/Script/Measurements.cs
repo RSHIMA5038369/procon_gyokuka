@@ -26,6 +26,7 @@ public class Measurements : MonoBehaviour
     private float limitweight=0;
     public List<Material> PMList = new List<Material>();
     bool flag = false;
+    public float angle_threshold=0.7f;
 
     private void Awake()
     {
@@ -144,51 +145,56 @@ public class Measurements : MonoBehaviour
 
     void movert()
     {
-        
-        
-            if (Input.GetKey(KeyCode.R) && weight > 0)
+        if (Vector3.Dot(Vector3.down, this.transform.forward) > angle_threshold && weight > 0)
+        {
+            //bouru.transform.rotation = Quaternion.Euler(90, 90, 45);
+            //effectList[0].Play();
+            switch (tags)
             {
-                bouru.transform.rotation = Quaternion.Euler(90, 90, 45);
-                //effectList[0].Play();
-                switch (tags)
-                {
-                    case "siro":
-                        effectList[0].Play();
-                        break;
-                    case "kuro":
-                        effectList[1].Play();
-                        break;
-                    case "pink":
-                        effectList[2].Play();
-                        break;
-                    case "ki":
-                        effectList[3].Play();
-                        break;
-                    case "midori":
-                        effectList[4].Play();
-                        break;
-                }
+                case "siro":
+                    effectList[0].Play();
+                    break;
+                case "kuro":
+                    effectList[1].Play();
+                    break;
+                case "pink":
+                    effectList[2].Play();
+                    break;
+                case "ki":
+                    effectList[3].Play();
+                    break;
+                case "midori":
+                    effectList[4].Play();
+                    break;
+            }
 
-                totalweight++;
-                weight--;
-                limitweight--;
+            totalweight++;
+            weight--;
+            limitweight--;
 
-                if (weight == 0)
+            if (weight == 0)
+            {
+                foreach (ParticleSystem pl in effectList)
                 {
-                    foreach (ParticleSystem pl in effectList)
-                    {
-                        pl.Stop();
-                    }
-                
+                    pl.Stop();
                 }
-               
 
             }
-            
+
+
         }
+        else if (Vector3.Dot(Vector3.down, this.transform.forward) <= angle_threshold)
+        {
+            foreach (ParticleSystem pl in effectList)
+            {
+                pl.Stop();
+            }
+
+        }
+    }
     
 
-    private void OnMouseUp()
+    public void ResetPos()
     {
         this.transform.position = startps;
         this.transform.eulerAngles = startrt;
