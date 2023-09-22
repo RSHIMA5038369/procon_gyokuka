@@ -38,7 +38,11 @@ public class GloveController : MonoBehaviour
     public SceneChanger scene_changer;
     public Vector3[] offset;
     private int layermask;
-    private LayerMask OtherPlayerLayer;
+    private int CatchableLayer;
+    private int selectmask;
+    private Ray camera_ray;
+    private CameraManager CAM;
+
     [System.Serializable]
     public class Motion
     {
@@ -50,7 +54,7 @@ public class GloveController : MonoBehaviour
     void Start()
     {
         detectmotions = new Motion[savename.Length];
-        layermask = 1 << LayerMask.NameToLayer("Thlidable");
+        layermask =1<<LayerMask.NameToLayer("Thlidable");
         lineRenderer = this.gameObject.GetComponent<LineRenderer>();  //add linerenderer
         sdata = skeleton.skeletonData;    //スケルトンデータの取得
         for(int i=0;i<savename.Length;i++)  //motion load
@@ -68,8 +72,9 @@ public class GloveController : MonoBehaviour
         CenterEye = GameObject.Find("CenterEyeAnchor");
         var dif = this.gameObject.transform.position - ORObject.transform.position;
         ORObject.transform.parent.transform.position += dif;
-        OtherPlayerLayer = 1 << LayerMask.NameToLayer("Player");
-        OtherPlayerLayer ^= OtherPlayerLayer;
+        CatchableLayer = 1<<LayerMask.NameToLayer("Catchable");
+        selectmask = 1<<LayerMask.NameToLayer("Selectable");
+        CAM = Camera.main.GetComponent<CameraManager>();
         //SaveMotionFunction();
     }
     void FirstCalibration()
@@ -93,6 +98,7 @@ public class GloveController : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
+        camera_ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
         keybordInput();
 
         if (mesh != null)
@@ -181,47 +187,49 @@ public class GloveController : MonoBehaviour
 
     private void handfunction()
     {
-        //if(motiontype=="release"&&grabObj!=null)
-        //{
-        //    Debug.Log("unpair");
-        //    if (grabObj.tag == "fire_sphere"|| grabObj.tag == "inside_sphere")
-        //    {
-                
-        //        foreach (var rb in grabObj?.GetComponentsInChildren<Rigidbody>())
-        //            rb.isKinematic = false;
-        //    }
-        //    else if(grabObj.GetComponent<Rigidbody>()!=null)
-        //    {
-        //        grabObj.GetComponent<Rigidbody>().isKinematic = false;
-        //    }
-            
-                
-        //    grabObj.transform.parent = null;
-        //    if (grabObj.GetComponent<fakerigidbody>() != null)
-        //    {
-        //        //Debug.Log("fake");
-        //        grabObj.GetComponent<fakerigidbody>().ToGround();
-        //    }
-        //    grabObj = null;
-        //}
+        if (motiontype == "release" && grabObj != null)
+        {
+            Debug.Log("unpair");
+            if (grabObj.tag == "fire_sphere" || grabObj.tag == "inside_sphere")
+            {
+
+                foreach (var rb in grabObj?.GetComponentsInChildren<Rigidbody>())
+                    rb.isKinematic = false;
+            }
+            else if (grabObj.GetComponent<Rigidbody>() != null)
+            {
+                grabObj.GetComponent<Rigidbody>().isKinematic = false;
+            }
 
 
-        //if (grabObj != null && motiontype == "grabBydot" && premotion != "grabBydot")
-        //{
-        //    Debug.Log(grabObj.name);
-        //    grabObj.gameObject.transform.SetParent(ORObject.transform);
-        //    if (grabObj.tag == "fire_sphere")
-        //    {
-        //        foreach (var rb in grabObj.GetComponentsInChildren<Rigidbody>())
-        //            rb.isKinematic = true;
-        //    }
-        //    else if(grabObj.GetComponent<Rigidbody>()!=null)
-        //    {
-        //        grabObj.GetComponent<Rigidbody>().isKinematic = true;
-        //    }
+            Destroy(grabObj.GetComponent<TrackToObject>());
+            if (grabObj.GetComponent<fakerigidbody>() != null)
+            {
+                //Debug.Log("fake");
+                grabObj.GetComponent<fakerigidbody>().ToGround();
+            }
+            grabObj = null;
+        }
+
+
+        if (grabObj != null && motiontype == "grabBydot" && premotion != "grabBydot")
+        {
+            Debug.Log(grabObj.name);
+            var TTG = grabObj.AddComponent<TrackToObject>();
+            TTG.RegisterParent(ORObject.transform);
+            if (grabObj.tag == "fire_sphere")
+            {
+                foreach (var rb in grabObj.GetComponentsInChildren<Rigidbody>())
+                    rb.isKinematic = true;
                 
-        //}
-        if(motiontype=="reset")
+            }
+            else if (grabObj.GetComponent<Rigidbody>() != null)
+            {
+                grabObj.GetComponent<Rigidbody>().isKinematic = true;
+            }
+
+        }
+        if (motiontype=="reset")
         {
             Debug.Log("reset");
             //skeleton.onDataApplied();
@@ -230,15 +238,21 @@ public class GloveController : MonoBehaviour
         }
         if(motiontype=="thumbs_up")
         {
-            Ray ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward); // Rayを生成;
-            LayerMask selectmask= 1 << LayerMask.NameToLayer("Selectable");
-
+            Debug.Log("thumbs_up func");
             RaycastHit hit;
-            if (Physics.Raycast(ray, out hit, Mathf.Infinity, selectmask)) // thumbs_upで動くようにする
+            if (Physics.Raycast(camera_ray, out hit, Mathf.Infinity, selectmask))
             {
-                Camera.main.GetComponent<MoveCamera>().OnThumbsUp(hit.collider.gameObject);
+                if (hit.collider.gameObject.tag == "select_shadow" && CAM.selected == false)
+                {
+                    CAM.selected = true;
+                    hit.collider.gameObject.transform.root.GetComponent<ShadowSelecter>().Selected(hit.collider.gameObject);
+                }
+                else if (hit.collider.gameObject.tag == "Untagged") 
+                {
+                    Camera.main.GetComponent<MoveCamera>().OnThumbsUp(hit.collider.gameObject);
+                }
             }
-            if (Physics.Raycast(ray, out hit, Mathf.Infinity, layermask)) // thumbs_upで動くようにする
+            if (Physics.Raycast(camera_ray, out hit, Mathf.Infinity, layermask))
             {
                 if (hit.collider.gameObject.tag == "button")
                 {
@@ -370,15 +384,15 @@ public class GloveController : MonoBehaviour
                 g_ray = new Ray(grabfingers[i].transform.position, grabfingers[i].transform.up);
             if (true)
             {
-                //Debug.DrawRay(g_ray.origin, g_ray.direction, Color.red, 1f);
+                Debug.DrawRay(g_ray.origin, g_ray.direction, Color.red, 1f);
                 //Debug.Log("transform:" + -grabfingers[i].transform.up * grabray_length);
             }
             
 
             RaycastHit g_hit;
-            if (Physics.Raycast(g_ray, out g_hit, Mathf.Infinity, OtherPlayerLayer))
+            if (Physics.Raycast(g_ray, out g_hit, Mathf.Infinity,CatchableLayer))
             {
-                Debug.Log("finger:" + grabfingers[i] + " hit:" + g_hit.collider.gameObject.name);
+                //Debug.Log("finger:" + grabfingers[i] + " hit:" + g_hit.collider.gameObject.name);
                 dic.Add(grabfingers[i],g_hit.collider.gameObject);
             }
         }

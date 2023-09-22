@@ -35,6 +35,7 @@ TagManager:
   - magunariumu
   - green
   - dou
+  - select_shadow
   layers:
   - Default
   - TransparentFX
