@@ -8,7 +8,7 @@ public class FuseConnecter : MonoBehaviour
     public GameObject FuseLine;
     FuseSelecter FS;
     // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
         FS = GameObject.Find("fuse_positions").GetComponent<FuseSelecter>();
         LR = this.gameObject.GetComponent<LineRenderer>();
@@ -29,6 +29,23 @@ public class FuseConnecter : MonoBehaviour
             {
                 positions.Add(this.transform.position);
                 index--;
+                var flag = false;
+                for (int k = 0; k < FS.fuses.Length; k++)
+                {
+                    if (this.gameObject == FS.fuses[k])
+                    {
+                        flag = true;
+                        break;
+                    }
+                }
+                if (flag == false)
+                {
+                    LR.positionCount = positions.Count;
+                    Debug.Log("pos_count:" + positions.Count);
+                    LR.SetPositions(positions.ToArray());
+                    return;
+                }
+
             }
             else
             {
@@ -50,7 +67,6 @@ public class FuseConnecter : MonoBehaviour
                     }
                 }
                 LR.positionCount = positions.Count;
-                Debug.Log("pos_count:" + positions.Count);
                 LR.SetPositions(positions.ToArray());
                 return;
             }

@@ -13,7 +13,7 @@ public class SetOffFireworks : MonoBehaviour
     }
     private void OnCollisionEnter(Collision collision)
     {
-        if(collision.gameObject.tag=="Player")
+        if(collision.gameObject.transform.root.tag=="Player")
         {
             //FSでfuseが一致するものの番地のSSのトリガーにかかっているオブジェクト
             for (int i = 0; i < FS.fuses.Length; i++)
@@ -23,9 +23,10 @@ public class SetOffFireworks : MonoBehaviour
                     var obj = FS.SS.transform.GetChild(i).GetComponent<PlaceAssistant>().place_obj;
                     foreach(var IObj in obj.GetComponentsInChildren<IncludeObjects>())
                     {
+                        Debug.Log("fire");
                         IObj.OnFire();
                     }
-                    return;
+                    //return;
                 }
             }
         }

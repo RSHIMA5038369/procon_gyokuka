@@ -96,6 +96,7 @@ public class GloveController : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
+        
         camera_ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
         keybordInput();
         CameraFunction();
@@ -156,6 +157,7 @@ public class GloveController : MonoBehaviour
 
     private void keybordInput()
     {
+        Debug.Log("move");
         if (Input.GetKey(KeyCode.LeftArrow))
             this.transform.Translate(-0.1f, 0, 0);
         if (Input.GetKey(KeyCode.RightArrow))
@@ -169,6 +171,13 @@ public class GloveController : MonoBehaviour
             //skeleton.onDataApplied();
             var dif = this.gameObject.transform.position - ORObject.transform.position;
             ORObject.transform.parent.transform.position += dif;
+            var targetPose = Quaternion.LookRotation(Vector3.forward, Vector3.up);
+            for(int i=0;i<offset.Length;i++)
+            {
+                targetPose *= Quaternion.Euler(offset[i]);
+            }
+            var rotationDiff = Quaternion.Inverse(ORObject.transform.rotation) * this.transform.rotation;
+            this.transform.rotation = targetPose * rotationDiff;
             ////var look_rotation = Quaternion.LookRotation(ORObject.transform.forward, Vector3.up);//³–Ê,¶A“ªã,‰º //lateupdate‚Ålocal‚ðã‘‚«‚µ‚½‚¢
             //var look_rotation = Quaternion.FromToRotation(ORObject.transform.forward, Vector3.forward);//³–Ê,¶A“ªã,‰º //lateupdate‚Ålocal‚ðã‘‚«‚µ‚½‚¢
             //Debug.Log("look:" + Quaternion.ToEulerAngles(look_rotation));
@@ -282,6 +291,16 @@ public class GloveController : MonoBehaviour
             //skeleton.onDataApplied();
             var dif = this.gameObject.transform.position - ORObject.transform.position;
             ORObject.transform.parent.transform.position += dif;
+
+            var targetPose = Quaternion.LookRotation(Vector3.forward, Vector3.up);
+            for (int i = 0; i < offset.Length; i++)
+            {
+                targetPose *= Quaternion.Euler(offset[i]);
+            }
+            var rotationDiff = Quaternion.Inverse(ORObject.transform.rotation) * this.transform.rotation;
+            this.transform.rotation = targetPose * rotationDiff;
+            //var rotationMatrix = this.transform.rotation * Quaternion.Inverse(ORObject.transform.rotation);
+
         }
         if(motiontype=="thumbs_up"&&premotion!="thumbs_up")
         {
