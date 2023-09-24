@@ -8,6 +8,8 @@ public class KilnContentsController : MonoBehaviour
     private List<GloveController> GC = new List<GloveController>();
     private float inclination_threshold = 0.3f;
     public LeverController LC;
+    private GameEventController GEC;
+    private bool GEC_flag=false;
 
     private void Start()
     {
@@ -20,6 +22,7 @@ public class KilnContentsController : MonoBehaviour
                 GC.Add(gb.GetComponent<GloveController>());
             }
         }
+        GEC = GameObject.Find("GameEventController").GetComponent<GameEventController>();
     }
 
     private void FixedUpdate()
@@ -43,6 +46,11 @@ public class KilnContentsController : MonoBehaviour
             other.gameObject.layer = LayerMask.NameToLayer("IgnoreObject");
             //Debug.Log("layer:" + (LayerMask.NameToLayer("Default")));
             other.gameObject.transform.SetParent(parentObj.transform);
+            if(GEC_flag==false)
+            {
+                GEC_flag = true;
+                GEC.PhaseChange();
+            }
         }
         //var gb = GameObject.FindGameObjectsWithTag("Player");
         //foreach (var gc in gb)

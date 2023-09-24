@@ -9,10 +9,13 @@ public class OtamaController : MonoBehaviour
     public GameObject kilnparent;
     private bool inside_kiln = false;
     public LeverController LC;
+    private GameEventController GEC;
+    private bool GEC_flag = false;
     // Start is called before the first frame update
     void Start()
     {
         //carryobj = GameObject.Find("carryobj");
+        GEC = GameObject.Find("GameEventController").GetComponent<GameEventController>();
     }
 
     // Update is called once per frame
@@ -22,6 +25,11 @@ public class OtamaController : MonoBehaviour
         {
             if (inside_kiln == true&&carryobj.activeSelf==true&&LC.is_rotating==true)
             {
+                if(GEC_flag==false)
+                {
+                    GEC_flag = true;
+                    GEC.PhaseChange();
+                }
                 for (int i = 0; i < kilnparent.transform.childCount; i++)
                 {
                     kilnparent.transform.GetChild(i).transform.localScale += 0.01f * Vector3.one;

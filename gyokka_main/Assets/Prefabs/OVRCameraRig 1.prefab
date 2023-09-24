@@ -932,8 +932,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u53F3\u306B\u3042\u308B\u661F\u306E\u3082\u3068\u3068\u306A\u308B\u83DC\u7A2E\u3092\u5165\u308C\u307E\u3057\u3087\u3046"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ff8c4d0ce1858c34aabb862f9790a215, type: 2}
-  m_sharedMaterial: {fileID: -7998410258640356448, guid: ff8c4d0ce1858c34aabb862f9790a215, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2534,6 +2534,14 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 4428137923995253451, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+      propertyPath: offset.Array.data[0].y
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 4428137923995253451, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
+      propertyPath: offset.Array.data[1].z
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 4428137923995253451, guid: 425655a0d18e2724c9b5420cd9061080, type: 3}
       propertyPath: savename.Array.data[0]
       value: touch
       objectReference: {fileID: 0}
@@ -3346,8 +3354,16 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3199252663006063882, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
+      propertyPath: offset.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3199252663006063882, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
       propertyPath: savename.Array.size
       value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3199252663006063882, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
+      propertyPath: offset.Array.data[0].y
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 3199252663006063882, guid: 399bf5aa10d35754182baea7183efd92, type: 3}
       propertyPath: savename.Array.data[0]
