@@ -37,6 +37,7 @@ TagManager:
   - dou
   - select_shadow
   - select_fuse
+  - zoomUI
   layers:
   - Default
   - TransparentFX

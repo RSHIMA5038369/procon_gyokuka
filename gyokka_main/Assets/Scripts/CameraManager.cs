@@ -29,6 +29,10 @@ public class CameraManager : MonoBehaviour
                 Debug.Log("fuse:" + hit.collider.name);
                 hit.collider.gameObject.transform.root.GetComponent<FuseSelecter>().OnEye(hit.collider.gameObject);
             }
+
+            if (hit.collider.gameObject.tag == "zoomUI")
+                hit.transform.parent.gameObject.SetActive(true);
+            
         }
     }
 }
