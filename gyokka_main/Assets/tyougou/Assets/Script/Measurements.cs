@@ -27,6 +27,8 @@ public class Measurements : MonoBehaviour
     public List<Material> PMList = new List<Material>();
     bool flag = false;
     public float angle_threshold=0.7f;
+    public float[] kayakuamount = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+    public int kayaku_index = -1;
 
     private void Awake()
     {
@@ -168,6 +170,7 @@ public class Measurements : MonoBehaviour
                     break;
             }
 
+            kayakuamount[kayaku_index]++;
             totalweight++;
             weight--;
             limitweight--;
@@ -227,7 +230,7 @@ public class Measurements : MonoBehaviour
         flag = true;
     }
 
-    public void weghtdown()
+    public void weightdown()
     {
         if (limitweight > 0 && weight > 0 && flag)
         {

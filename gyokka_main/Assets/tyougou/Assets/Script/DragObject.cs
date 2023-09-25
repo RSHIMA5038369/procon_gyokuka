@@ -29,6 +29,7 @@ public class DragObject : MonoBehaviour {
     List<string> tagList = new List<string>();
     List<float> amountList = new List<float>();
     float[] kayakuamount = { 0,0,0,0,0,0,0,0,0,0,0,0};
+    public int plus_amount = 100;
     Measurements ME;
     string weihttag;
     public float x = 0, y = 0, z = 0;
@@ -109,63 +110,75 @@ public class DragObject : MonoBehaviour {
             {
                 case "kariumu":
                     powderList[1].Play();
-                    kayakuamount[0] += 100;
+                    kayakuamount[0] += plus_amount;
+                    ME.kayaku_index = 0;
                    
                     break;
                 case "pori":
                     powderList[1].Play();
-                    kayakuamount[1] += 100;
-                    
+                    kayakuamount[1] += plus_amount;
+                    ME.kayaku_index = 1;
+
                     break;
                 case "sutorontiumu":
                     powderList[1].Play();
-                    kayakuamount[2] += 100;
-                    
+                    kayakuamount[2] += plus_amount;
+                    ME.kayaku_index = 2;
+
                     break;
                 case "natoriumu":
                     powderList[1].Play();
-                    kayakuamount[3] += 100;
-                    
+                    kayakuamount[3] += plus_amount;
+                    ME.kayaku_index = 3;
+
                     break;
                 case "bariumu":
                     powderList[1].Play();
-                    kayakuamount[4] += 100;
-                   
+                    kayakuamount[4] += plus_amount;
+                    ME.kayaku_index = 4;
+
                     break;
                 case "gomu":
                     powderList[2].Play();
-                    kayakuamount[5] += 100;
-                    
+                    kayakuamount[5] += plus_amount;
+                    ME.kayaku_index = 5;
+
                     break;
                 case "rejinn":
                     powderList[2].Play();
-                    kayakuamount[6] += 100;
-                    
+                    kayakuamount[6] += plus_amount;
+                    ME.kayaku_index = 6;
+
                     break;
                 case "dou":
                     powderList[3].Play();
-                    kayakuamount[7] += 100;
-                    
+                    kayakuamount[7] += plus_amount;
+                    ME.kayaku_index = 7;
+
                     break;
                 case "pink":
                     powderList[4].Play();
-                    kayakuamount[8] += 100;
-                    
+                    kayakuamount[8] += plus_amount;
+                    ME.kayaku_index = 8;
+
                     break;
                 case "yellow":
                     powderList[5].Play();
-                    kayakuamount[9] += 100;
-                    
+                    kayakuamount[9] += plus_amount;
+                    ME.kayaku_index = 9;
+
                     break;
                 case "green":
                     powderList[6].Play();
-                    kayakuamount[10] += 100;
-                    
+                    kayakuamount[10] += plus_amount;
+                    ME.kayaku_index = 10;
+
                     break;
                 case "magunariumu":
                     powderList[7].Play();
-                    kayakuamount[11] += 100;
-                    
+                    kayakuamount[11] += plus_amount;
+                    ME.kayaku_index = 11;
+
                     break;
             }
             tags = "untagged";
@@ -369,12 +382,12 @@ public class DragObject : MonoBehaviour {
                         i = 6;
                         break;
                     case "bouru":
-                        ME.weghtdown();
+                        ME.weightdown();
                         break;
                 }
                 
                 showobj.gameObject.GetComponent<Renderer>().material = materialList[i];
-                amount = 100;
+                amount = plus_amount;
                 tags = tl;
                 break;
             }
