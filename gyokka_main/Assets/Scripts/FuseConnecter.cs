@@ -41,7 +41,7 @@ public class FuseConnecter : MonoBehaviour
                 if (flag == false)
                 {
                     LR.positionCount = positions.Count;
-                    Debug.Log("pos_count:" + positions.Count);
+                    //Debug.Log("pos_count:" + positions.Count);
                     LR.SetPositions(positions.ToArray());
                     return;
                 }

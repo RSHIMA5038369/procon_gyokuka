@@ -305,7 +305,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2147247733186578283, guid: aacb5ec5309da0f43a26029ebd9cfcde, type: 3}
       propertyPath: m_RootOrder
-      value: 6
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 2147247733186578283, guid: aacb5ec5309da0f43a26029ebd9cfcde, type: 3}
       propertyPath: m_LocalPosition.x
@@ -498,7 +498,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 830482468}
-  m_RootOrder: 5
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &620091962
 MonoBehaviour:
@@ -832,8 +832,8 @@ Transform:
   - {fileID: 543450652185624595}
   - {fileID: 543450651858850034}
   - {fileID: 543450653433626958}
-  - {fileID: 620091961}
   - {fileID: 187765488}
+  - {fileID: 620091961}
   m_Father: {fileID: 0}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1473,6 +1473,11 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8761861109048497176, guid: 888692e40c8601c47a37ecda0e702185, type: 3}
   m_PrefabInstance: {fileID: 8761861109844195661}
   m_PrefabAsset: {fileID: 0}
+--- !u!120 &1815897767 stripped
+LineRenderer:
+  m_CorrespondingSourceObject: {fileID: 8761861109048497178, guid: 888692e40c8601c47a37ecda0e702185, type: 3}
+  m_PrefabInstance: {fileID: 8761861109844195661}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1836773481
 GameObject:
   m_ObjectHideFlags: 0
@@ -1919,6 +1924,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6714c57ef888444dbcd902e23fc32c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!120 &1346985423827161491 stripped
+LineRenderer:
+  m_CorrespondingSourceObject: {fileID: 4214404799257109982, guid: f751077af0a612c4980122870910ad60, type: 3}
+  m_PrefabInstance: {fileID: 4214404801228382319}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1846929013990586117 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2584238191052478314, guid: f751077af0a612c4980122870910ad60, type: 3}
@@ -2070,6 +2080,10 @@ PrefabInstance:
       value: Right
       objectReference: {fileID: 0}
     - target: {fileID: 4214404799257109954, guid: f751077af0a612c4980122870910ad60, type: 3}
+      propertyPath: lineRenderer
+      value: 
+      objectReference: {fileID: 1346985423827161491}
+    - target: {fileID: 4214404799257109954, guid: f751077af0a612c4980122870910ad60, type: 3}
       propertyPath: grabthreshold
       value: 0.1
       objectReference: {fileID: 0}
@@ -2078,6 +2092,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 467517609}
     - target: {fileID: 4214404799257109954, guid: f751077af0a612c4980122870910ad60, type: 3}
+      propertyPath: offset.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4214404799257109954, guid: f751077af0a612c4980122870910ad60, type: 3}
       propertyPath: savename.Array.size
       value: 5
       objectReference: {fileID: 0}
@@ -2085,6 +2103,14 @@ PrefabInstance:
       propertyPath: targets.Array.data[0]
       value: 
       objectReference: {fileID: 830482469}
+    - target: {fileID: 4214404799257109954, guid: f751077af0a612c4980122870910ad60, type: 3}
+      propertyPath: offset.Array.data[0].y
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 4214404799257109954, guid: f751077af0a612c4980122870910ad60, type: 3}
+      propertyPath: offset.Array.data[1].z
+      value: 180
+      objectReference: {fileID: 0}
     - target: {fileID: 4214404799257109954, guid: f751077af0a612c4980122870910ad60, type: 3}
       propertyPath: savename.Array.data[0]
       value: touch
@@ -2343,6 +2369,10 @@ PrefabInstance:
       value: Right
       objectReference: {fileID: 0}
     - target: {fileID: 8761861109048497179, guid: 888692e40c8601c47a37ecda0e702185, type: 3}
+      propertyPath: lineRenderer
+      value: 
+      objectReference: {fileID: 1815897767}
+    - target: {fileID: 8761861109048497179, guid: 888692e40c8601c47a37ecda0e702185, type: 3}
       propertyPath: grabthreshold
       value: 0.1
       objectReference: {fileID: 0}
@@ -2351,6 +2381,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 467517609}
     - target: {fileID: 8761861109048497179, guid: 888692e40c8601c47a37ecda0e702185, type: 3}
+      propertyPath: offset.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8761861109048497179, guid: 888692e40c8601c47a37ecda0e702185, type: 3}
       propertyPath: savename.Array.size
       value: 5
       objectReference: {fileID: 0}
@@ -2358,6 +2392,10 @@ PrefabInstance:
       propertyPath: targets.Array.data[0]
       value: 
       objectReference: {fileID: 830482469}
+    - target: {fileID: 8761861109048497179, guid: 888692e40c8601c47a37ecda0e702185, type: 3}
+      propertyPath: offset.Array.data[0].y
+      value: 90
+      objectReference: {fileID: 0}
     - target: {fileID: 8761861109048497179, guid: 888692e40c8601c47a37ecda0e702185, type: 3}
       propertyPath: savename.Array.data[0]
       value: touch

@@ -41,6 +41,7 @@ public class GloveController : MonoBehaviour
     private int CatchableLayer;
     private int selectmask;
     private Ray camera_ray;
+    private GameObject FirstPos;
 
     [System.Serializable]
     public class Motion
@@ -50,6 +51,10 @@ public class GloveController : MonoBehaviour
     }
     Motion[] detectmotions;
     // Start is called before the first frame update
+    private void Awake()
+    {
+        FirstPos = GameObject.Find("FirstPos");
+    }
     void Start()
     {
         detectmotions = new Motion[savename.Length];
@@ -80,6 +85,13 @@ public class GloveController : MonoBehaviour
         //skeleton.onDataApplied();
         var dif = this.gameObject.transform.position - ORObject.transform.position;
         ORObject.transform.parent.transform.position += dif;
+        var targetPose = Quaternion.LookRotation(Vector3.forward, Vector3.up);
+        for (int i = 0; i < offset.Length; i++)
+        {
+            targetPose *= Quaternion.Euler(offset[i]);
+        }
+        var rotationDiff = Quaternion.Inverse(ORObject.transform.rotation) * this.transform.rotation;
+        this.transform.rotation = targetPose * rotationDiff;
     }
 
     void GetComponent_FH()
@@ -157,7 +169,7 @@ public class GloveController : MonoBehaviour
 
     private void keybordInput()
     {
-        Debug.Log("move");
+        //Debug.Log("move");
         if (Input.GetKey(KeyCode.LeftArrow))
             this.transform.Translate(-0.1f, 0, 0);
         if (Input.GetKey(KeyCode.RightArrow))
@@ -194,17 +206,29 @@ public class GloveController : MonoBehaviour
 
     private void CameraFunction()
     {
+        //Debug.Log("func");
         RaycastHit hit;
         if (Physics.Raycast(camera_ray, out hit, Mathf.Infinity, selectmask))
         {
             if (grabObj == null)
+            {
+                if (hit.collider.gameObject.tag == "Untagged" && hit.collider.gameObject.TryGetComponent<InactiveByMoving>(out var IBM))
+                {
+                    if (IBM.skip_thumbs_up == true)
+                    {
+                        Camera.main.GetComponent<MoveCamera>().OnThumbsUp(hit.collider.gameObject);
+                        IBM.skip_thumbs_up = false;
+                    }
+                }
                 return;
+            }
+                
             if (hit.collider.gameObject.tag == "select_shadow" &&(grabObj.name=="tutu"|| grabObj.tag == "fire_sphere"))
             {
                 if(hit.collider.gameObject.transform.root.GetComponent<ShadowSelecter>().CheckHit(hit.collider.gameObject))
                 {
                     Camera.main.GetComponent<MoveCamera>().OnThumbsUp(hit.collider.gameObject.transform.root.gameObject,true);
-                    if(GameObject.Find("FirstPos").TryGetComponent<InactiveByMoving>(out var IBM))
+                    if(FirstPos.TryGetComponent<InactiveByMoving>(out var IBM))
                     {
                         IBM.skip_thumbs_up = true;
                     }
@@ -220,14 +244,8 @@ public class GloveController : MonoBehaviour
                 }
 
             }
-            else if (hit.collider.gameObject.tag == "Untagged"&&hit.collider.gameObject.TryGetComponent<InactiveByMoving>(out var IBM))
-            {
-                if(IBM.skip_thumbs_up==true)
-                {
-                    Camera.main.GetComponent<MoveCamera>().OnThumbsUp(hit.collider.gameObject);
-                    IBM.skip_thumbs_up = false;
-                }
-            }
+            
+            //Debug.Log("hit:" + hit.collider.gameObject.name);
         }
     }
 
@@ -347,6 +365,7 @@ public class GloveController : MonoBehaviour
             }
             if (Physics.Raycast(camera_ray, out hit, Mathf.Infinity, layermask))
             {
+                Debug.Log("scene:" + hit.collider.gameObject.name);
                 if (hit.collider.gameObject.tag == "button")
                 {
                     scene_changer.Change_Scene(hit.collider.gameObject.name);
@@ -357,7 +376,11 @@ public class GloveController : MonoBehaviour
         {
 
         }
-
+        //RaycastHit chit;
+        //if (Physics.Raycast(camera_ray, out chit, Mathf.Infinity, layermask))
+        //{
+        //    Debug.Log("scene:" + chit.collider.gameObject.name);
+        //}
     }
 
     
