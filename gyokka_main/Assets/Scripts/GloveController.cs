@@ -76,7 +76,7 @@ public class GloveController : MonoBehaviour
         CenterEye = GameObject.Find("CenterEyeAnchor");
         var dif = this.gameObject.transform.position - ORObject.transform.position;
         ORObject.transform.parent.transform.position += dif;
-        CatchableLayer = 1<<LayerMask.NameToLayer("Catchable");
+        CatchableLayer = 1<<LayerMask.NameToLayer("Catchable") | 1 << LayerMask.NameToLayer("Spawn");
         selectmask = 1<<LayerMask.NameToLayer("Selectable");
         //SaveMotionFunction();
     }

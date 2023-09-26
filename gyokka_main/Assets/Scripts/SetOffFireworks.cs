@@ -65,6 +65,7 @@ public class SetOffFireworks : MonoBehaviour
                         Debug.Log("fire_obj:"+obj);
                         IObj.OnFire();
                     }
+                    DC.ChangeNight();
                     pre_pos = Camera.main.transform.root.position;
                     Camera.main.transform.root.position = subCameraPos.transform.position;
                     return;

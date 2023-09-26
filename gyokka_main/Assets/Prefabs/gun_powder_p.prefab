@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5718148501509560498}
   - component: {fileID: 5718148501509560493}
   - component: {fileID: 5718148501509560492}
-  m_Layer: 8
+  m_Layer: 12
   m_Name: gun_powder_p
   m_TagString: gun_powder
   m_Icon: {fileID: 0}
@@ -29,7 +29,7 @@ Transform:
   m_GameObject: {fileID: 5718148501509560495}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 3, y: 0.679, z: 9.613}
-  m_LocalScale: {x: 0.025, y: 0.025, z: 0.025}
+  m_LocalScale: {x: 0.014, y: 0.014, z: 0.014}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}

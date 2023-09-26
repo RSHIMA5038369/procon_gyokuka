@@ -44,7 +44,7 @@ public class SpawnController : MonoBehaviour
     public bool IsInclination()
     {
         var angle = Vector3.Dot(this.transform.forward, -Vector3.up);
-        if(angle>0)
+        if(angle>0.7)
         {
             return true;
         }

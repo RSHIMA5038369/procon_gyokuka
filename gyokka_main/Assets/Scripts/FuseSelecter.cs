@@ -44,7 +44,7 @@ public class FuseSelecter : MonoBehaviour
                 continue;
             if(fuses[i]!=null)
             {
-                MR[i].material.SetColor("_EmissionColor", fuses[i].GetComponent<MeshRenderer>().material.color);
+                MR[i].material.color = fuses[i].GetComponent<MeshRenderer>().material.color;//SetColor("_EmissionColor", fuses[i].GetComponent<MeshRenderer>().material.color);
             }
             else if (select_flag[i] == false)
             {

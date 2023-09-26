@@ -8,10 +8,12 @@ public class fakerigidbody : MonoBehaviour
     public Transform default_point;
     public Vector3 offset_pos;
     private Vector3 firstpos;
+    private Quaternion firstrot;
     private void Start()
     {
         layermask = 1 << LayerMask.NameToLayer("Obstacle");
         firstpos = this.transform.position;
+        firstrot = this.transform.rotation;
     }
     public void ToGround()
     {
@@ -34,16 +36,18 @@ public class fakerigidbody : MonoBehaviour
         }
         else
         {
-            StartCoroutine(gravity(firstpos));
+            StartCoroutine(gravity(firstpos + offset_pos, true));
         }
     }
-    IEnumerator gravity(Vector3 groundpos)
+    IEnumerator gravity(Vector3 groundpos,bool reset_rotation_flag=false)
     {
         //Debug.Log(this.transform.lossyScale);
         var targetpos = new Vector3(groundpos.x, groundpos.y + this.transform.lossyScale.y, groundpos.z);
         //Debug.Log("targetpos:" + targetpos);
         var prepos = this.transform.position;
         float time = 0;
+        if (reset_rotation_flag)
+            this.transform.rotation = firstrot;
         while(this.transform.position!=targetpos)
         {
             //Debug.Log("time:" + time);

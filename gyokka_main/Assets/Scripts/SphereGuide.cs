@@ -14,6 +14,7 @@ public class SphereGuide : MonoBehaviour
     public GameObject inside_guide_semisphere;
     public float[] add_angles;
     public int stair_num=0;
+    private int pre_stair_num = 0;
     Dictionary<int, List<GameObject>> guide_ball_dic = new Dictionary<int, List<GameObject>>();
 
     //x^2+y^2=r1^2
@@ -84,15 +85,21 @@ public class SphereGuide : MonoBehaviour
         if (flag == true)
         {
             stair_num++;
-            if(stair_num>=guide_balls.Length)
+            
+        }
+        if(stair_num!=pre_stair_num)
+        {
+            pre_stair_num = stair_num;
+            if (stair_num >= guide_balls.Length)
             {
-                if(inside_guide_semisphere!=null)
+                if (inside_guide_semisphere != null)
                     inside_guide_semisphere.SetActive(true);
                 this.enabled = false;
             }
             else
                 DisplayNextGuide();
         }
+        
     }
     void DisplayNextGuide()
     {
