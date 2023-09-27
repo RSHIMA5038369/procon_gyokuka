@@ -6,6 +6,7 @@ public class SphereGuide : MonoBehaviour
 {
     List<GameObject> guide = new List<GameObject>();
     public GameObject prefab;
+    public GameObject gun_powder;
     private float theta;
     public float theta_angle;
     private float phi;
@@ -16,10 +17,9 @@ public class SphereGuide : MonoBehaviour
     public int stair_num=0;
     private int pre_stair_num = 0;
     Dictionary<int, List<GameObject>> guide_ball_dic = new Dictionary<int, List<GameObject>>();
+    //Dictionary<int, List<GameObject>> ball_dic = new Dictionary<int, List<GameObject>>();
 
-    //x^2+y^2=r1^2
-    //(x-a)^2+(y-b)^2=r2^2
-    //-2ax+a^2-2by+b^2-r1^2+r2^2=0
+
 
     // Start is called before the first frame update
     void Start()
@@ -27,6 +27,7 @@ public class SphereGuide : MonoBehaviour
         for(int i=0;i<guide_balls.Length;i++)
         {
             List<GameObject> gb = new List<GameObject>();
+
             gb.Add(guide_balls[i]);
             if (i != 0)
             {
@@ -78,6 +79,25 @@ public class SphereGuide : MonoBehaviour
                         flag = false;
                         break;
                     }
+                }
+            }
+        }
+
+        if(Input.GetKeyDown(KeyCode.G))
+        {
+            if (guide_ball_dic.TryGetValue(stair_num, out var b_dic))
+            {
+                foreach (var guide in b_dic)
+                {
+                    if (guide.TryGetComponent<Guide_Script>(out var gs))
+                    {
+                        if (gs.on_ball == false)
+                        {
+                            Instantiate(gun_powder, guide.transform.position + new Vector3(0, 0.1f, 0), Quaternion.identity);
+                            return;
+                        }
+                    }
+                    
                 }
             }
         }

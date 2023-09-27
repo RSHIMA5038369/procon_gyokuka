@@ -14,7 +14,7 @@ public class PlaceAssistant : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
-        if (other.gameObject.transform.root.name=="tutu"&&IsNotGrab(other.gameObject)&&SS.CheckHit(this.gameObject))
+        if (other.gameObject.transform.root.name=="tutu"&&IsNotGrab(other.gameObject)&&SS.CheckHit(this.gameObject)&&place_obj!=other.gameObject.transform.root.gameObject)
         {
             other.transform.root.position = this.transform.position;
             other.transform.root.rotation = this.transform.rotation;

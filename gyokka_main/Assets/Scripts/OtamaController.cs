@@ -11,11 +11,19 @@ public class OtamaController : MonoBehaviour
     public LeverController LC;
     private GameEventController GEC;
     private bool GEC_flag = false;
+    public ParticleSystem PS;
+    private float time_max = 1f;
+    public bool is_coroutine = false;
+
+    private void Awake()
+    {
+        PS.Stop();
+    }
     // Start is called before the first frame update
     void Start()
     {
         //carryobj = GameObject.Find("carryobj");
-        GEC = GameObject.Find("GameEventController").GetComponent<GameEventController>();
+        GameObject.Find("GameEventController")?.TryGetComponent<GameEventController>(out GEC);
     }
 
     // Update is called once per frame
@@ -23,6 +31,10 @@ public class OtamaController : MonoBehaviour
     {
         if (Vector3.Dot(this.transform.up, Vector3.down) > inclination_threshold)
         {
+            if (carryobj.activeSelf == false)
+                return;
+            is_coroutine = true;
+            StartCoroutine(particle_controller());
             if (inside_kiln == true&&carryobj.activeSelf==true&&LC.is_rotating==true)
             {
                 if(GEC_flag==false)
@@ -35,12 +47,14 @@ public class OtamaController : MonoBehaviour
                     kilnparent.transform.GetChild(i).transform.localScale += 0.01f * Vector3.one;
                 }
             }
-            carryobj.SetActive(false);
+            
+            
             
         }
     }
     private void OnTriggerEnter(Collider other)
     {
+        //Debug.Log("hit:" + other.gameObject.name);
         if(other.gameObject.tag=="liquid_powder")
         {
             Debug.Log("trigger");
@@ -55,5 +69,26 @@ public class OtamaController : MonoBehaviour
     {
         if (other.gameObject.tag == "kiln")
             inside_kiln = false;
+    }
+
+    void OnParticleCollision(GameObject obj)
+    {
+        Debug.Log("par:" + obj.name);
+    }
+
+    IEnumerator particle_controller()
+    {
+        
+        PS.Play();
+        yield return new WaitForSeconds(time_max);
+        //while (time<time_max)
+        //{
+        //    time += Time.deltaTime;
+        //    yield return null;
+        //}
+        carryobj.SetActive(false);
+        PS.Stop();
+        is_coroutine = false;
+        //yield return null;
     }
 }

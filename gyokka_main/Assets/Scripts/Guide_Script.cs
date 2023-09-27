@@ -9,12 +9,15 @@ public class Guide_Script : MonoBehaviour
     public bool on_ball = false;
     private void OnTriggerEnter(Collider other)
     {
-        if (!on_ball&& other.transform.parent.transform.tag != "guide_ball"&&other.transform.tag=="gun_powder")
+        if (!on_ball&& other.transform.parent?.transform.tag != "guide_ball"&&other.transform.tag=="gun_powder")
         {
             Debug.Log(other.name);
+            //other.GetComponent<Rigidbody>().isKinematic = true;
             other.transform.SetParent(this.transform);
             on_ball = true;
             Destroy(other.GetComponent<Rigidbody>());
+            
+            //other.gameObject.GetComponent<Collider>().enabled = false;
             time = 0;
             StartCoroutine(on_guide(other.gameObject));
         }
@@ -27,13 +30,16 @@ public class Guide_Script : MonoBehaviour
             time += Time.deltaTime;
             yield return null;
         }
-        
+        this.gameObject.GetComponent<MeshRenderer>().enabled = false;
+        //star.GetComponent<Collider>().enabled = true;
+
     }
     private void OnTriggerExit(Collider other)
     {
-        if (on_ball && other.transform.parent.transform.tag == "guide_ball" && other.transform.tag == "gun_powder")
+        if (on_ball && other.transform.parent?.transform.tag == "guide_ball" && other.transform.tag == "gun_powder")
         {
             on_ball = false;
+            this.gameObject.GetComponent<MeshRenderer>().enabled = true;
         }
         
     }

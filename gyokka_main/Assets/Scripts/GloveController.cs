@@ -85,13 +85,13 @@ public class GloveController : MonoBehaviour
         //skeleton.onDataApplied();
         var dif = this.gameObject.transform.position - ORObject.transform.position;
         ORObject.transform.parent.transform.position += dif;
-        var targetPose = Quaternion.LookRotation(Vector3.forward, Vector3.up);
-        for (int i = 0; i < offset.Length; i++)
-        {
-            targetPose *= Quaternion.Euler(offset[i]);
-        }
-        var rotationDiff = Quaternion.Inverse(ORObject.transform.rotation) * this.transform.rotation;
-        this.transform.rotation = targetPose * rotationDiff;
+        //var targetPose = Quaternion.LookRotation(Vector3.forward, Vector3.up);
+        //for (int i = 0; i < offset.Length; i++)
+        //{
+        //    targetPose *= Quaternion.Euler(offset[i]);
+        //}
+        //var rotationDiff = Quaternion.Inverse(ORObject.transform.rotation) * this.transform.rotation;
+        //this.transform.rotation = targetPose * rotationDiff;
     }
 
     void GetComponent_FH()
@@ -223,7 +223,7 @@ public class GloveController : MonoBehaviour
                 return;
             }
                 
-            if (hit.collider.gameObject.tag == "select_shadow" &&(grabObj.name=="tutu"|| grabObj.tag == "fire_sphere"))
+            if (hit.collider.gameObject.tag == "select_shadow" &&(grabObj.name=="tutu"|| grabObj.tag == "fire_sphere"||grabObj.tag=="gun_powder"))
             {
                 if(hit.collider.gameObject.transform.root.GetComponent<ShadowSelecter>().CheckHit(hit.collider.gameObject))
                 {
@@ -251,6 +251,10 @@ public class GloveController : MonoBehaviour
 
     private void HandFunction()
     {
+        if(grabObj==null)
+        {
+            var centerpos = grabfingers[0].transform.position - grabfingers[grabfingers.Length - 1].transform.position;
+        }
         if (motiontype == "release" && grabObj != null)
         {
             Debug.Log("unpair");

@@ -10,6 +10,7 @@ public class SetOffFireworks : MonoBehaviour
     private Vector3 pre_pos=Vector3.zero;
     private bool is_connecting = false;
     private DayController DC;
+    public float delay_time=0.5f;
     // Start is called before the first frame update
     void Awake()
     {
@@ -59,18 +60,26 @@ public class SetOffFireworks : MonoBehaviour
             {
                 if (fuse == FS.fuses[i])
                 {
-                    var obj = FS.SS.transform.GetChild(i).GetComponent<PlaceAssistant>().place_obj;
-                    foreach (var IObj in obj.GetComponentsInChildren<IncludeObjects>())
-                    {
-                        Debug.Log("fire_obj:"+obj);
-                        IObj.OnFire();
-                    }
-                    DC.ChangeNight();
-                    pre_pos = Camera.main.transform.root.position;
-                    Camera.main.transform.root.position = subCameraPos.transform.position;
+                    StartCoroutine(SetOff(i));
                     return;
                 }
             }
         }
+    }
+
+    IEnumerator SetOff(int index)
+    {
+        DC.ChangeNight();
+        pre_pos = Camera.main.transform.root.position;
+        Camera.main.transform.root.position = subCameraPos.transform.position;
+        var obj = FS.SS.transform.GetChild(index).GetComponent<PlaceAssistant>().place_obj;
+        foreach (var IObj in obj.GetComponentsInChildren<IncludeObjects>())
+        {
+            Debug.Log("fire_obj:" + obj);
+            IObj.OnFire();
+            yield return new WaitForSeconds(delay_time);
+        }
+        
+        
     }
 }

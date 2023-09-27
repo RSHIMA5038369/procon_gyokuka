@@ -7,12 +7,14 @@ public class MoveCamera : MonoBehaviour
     public LayerMask layermask;
     private GameObject preobj;
     private bool iscoroutine = false;
+    private GameObject[] gloves;
     // Start is called before the first frame update
     void Start()
     {
         layermask = 1 << LayerMask.NameToLayer("Selectable");
         preobj = GameObject.Find("FirstPos");
         preobj.SetActive(false);
+        gloves = GameObject.FindGameObjectsWithTag("Player");
     }
 
     // Update is called once per frame
@@ -41,6 +43,10 @@ public class MoveCamera : MonoBehaviour
     {
         iscoroutine = true;
         float time = 0;
+        for(int i=0;i<gloves.Length;i++)
+        {
+            gloves[i].SetActive(false);
+        }
         while (Camera.main.transform.root.position!=other.transform.position)
         {
             //Debug.Log("time:" + time);
@@ -62,6 +68,10 @@ public class MoveCamera : MonoBehaviour
             {
                 IBM.actives[i].SetActive(true);
             }
+        }
+        for (int i = 0; i < gloves.Length; i++)
+        {
+            gloves[i].SetActive(true);
         }
     }
 }

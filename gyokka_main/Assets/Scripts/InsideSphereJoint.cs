@@ -6,12 +6,17 @@ public class InsideSphereJoint : MonoBehaviour
 {
     public float timemax = 3;
     public float time = 0;
+    private bool flag = false;
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log("enter:"+other.gameObject.name);
-        if(other.gameObject.transform.root.tag=="inside_sphere")
+        //Debug.Log("enter:"+other.gameObject.name);
+        if (other.gameObject.transform.root.tag == "inside_sphere" && flag == false)
         {
+            if(other.gameObject.transform.root.TryGetComponent<TrackToObject>(out var TTO))
+            {
+                Destroy(TTO);
+            }
             other.transform.root.rotation = this.transform.parent.parent.rotation;
             
             var SG = other.GetComponent<SphereGuide>();
@@ -19,25 +24,26 @@ public class InsideSphereJoint : MonoBehaviour
             {
                 SG.enabled = true;
             }
+            flag = true;
             StartCoroutine(on_guide(other.gameObject));
         }
-        else if(other.gameObject.transform.root.tag == "Player")
-        {
-            var GC = other.gameObject.GetComponent<GloveController>();
-            if (GC.grabObj.tag=="inside_sphere")
-            {
-                GC.grabObj = null;
-                other.transform.root.rotation = this.transform.parent.parent.rotation;
+        //else if(other.gameObject.transform.root.tag == "Player")
+        //{
+        //    var GC = other.gameObject.GetComponent<GloveController>();
+        //    if (GC.grabObj.tag=="inside_sphere")
+        //    {
+        //        GC.grabObj = null;
+        //        other.transform.root.rotation = this.transform.parent.parent.rotation;
 
-                var SG = other.GetComponent<SphereGuide>();
-                if (SG != null)
-                {
-                    SG.enabled = true;
-                }
-                StartCoroutine(on_guide(other.gameObject));
-            }
+        //        var SG = other.GetComponent<SphereGuide>();
+        //        if (SG != null)
+        //        {
+        //            SG.enabled = true;
+        //        }
+        //        StartCoroutine(on_guide(other.gameObject));
+        //    }
             
-        }
+        //}
     }
     IEnumerator on_guide(GameObject sphere)
     {
@@ -47,7 +53,11 @@ public class InsideSphereJoint : MonoBehaviour
             time += Time.deltaTime;
             yield return null;
         }
-        sphere.GetComponent<SphereGuide>().enabled = true;
+        if(sphere.TryGetComponent<SphereGuide>(out var SG))
+        {
+            SG.enabled = true;
+        }
+        this.transform.parent.GetComponent<MeshRenderer>().enabled = false;
         sphere.transform.root.SetParent(this.transform);
 
     }
