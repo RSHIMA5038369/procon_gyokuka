@@ -50,6 +50,7 @@ public class OtamaController : MonoBehaviour
                 }
                 
             }
+            carryobj.SetActive(false);
             
             
             
@@ -105,7 +106,7 @@ public class OtamaController : MonoBehaviour
         //    time += Time.deltaTime;
         //    yield return null;
         //}
-        carryobj.SetActive(false);
+        //carryobj.SetActive(false);
         PS.Stop();
         is_coroutine = false;
         //yield return null;

@@ -78,6 +78,7 @@ public class GloveController : MonoBehaviour
         ORObject.transform.parent.transform.position += dif;
         CatchableLayer = 1<<LayerMask.NameToLayer("Catchable") | 1 << LayerMask.NameToLayer("Spawn");
         selectmask = 1<<LayerMask.NameToLayer("Selectable");
+        scene_changer = GameObject.Find("SceneManager").GetComponent<SceneChanger>();
         //SaveMotionFunction();
     }
     void FirstCalibration()
@@ -376,7 +377,19 @@ public class GloveController : MonoBehaviour
                 }
             }
         }
-        if(motiontype=="pseudo_grab")
+        if (motiontype == "touch" && premotion != "touch")
+        {
+            RaycastHit hit;
+            if (Physics.Raycast(camera_ray, out hit, Mathf.Infinity, layermask))
+            {
+                Debug.Log("scene:" + hit.collider.gameObject.name);
+                if (hit.collider.gameObject.tag == "button")
+                {
+                    scene_changer.Change_Scene(hit.collider.gameObject.name);
+                }
+            }
+        }
+        if (motiontype=="pseudo_grab")
         {
 
         }

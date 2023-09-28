@@ -57,7 +57,7 @@ public class IncludeObjects : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.GetComponent<TrackToObject>() != null)
-            return;
+            Destroy(other.gameObject.GetComponent<TrackToObject>());
         if (other.gameObject.transform.tag == "fire_sphere"&&firesphere==null)
         {
             firesphere = other.gameObject;
