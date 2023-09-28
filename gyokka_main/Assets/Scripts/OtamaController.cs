@@ -14,6 +14,8 @@ public class OtamaController : MonoBehaviour
     public ParticleSystem PS;
     private float time_max = 1f;
     public bool is_coroutine = false;
+    public float density=1.6f; //g/cm^3
+
 
     private void Awake()
     {
@@ -46,12 +48,29 @@ public class OtamaController : MonoBehaviour
                 {
                     kilnparent.transform.GetChild(i).transform.localScale += 0.01f * Vector3.one;
                 }
+                
             }
             
             
             
         }
     }
+
+    private void ResetRequireGram(float pre_scale)
+    {
+        CalcRequireGram(pre_scale, pre_scale + 0.01f);
+    }
+
+    float CalcRequireGram(float r1,float r2) //r1,r1(cm) ”¼Œa
+    {
+        return (3.0f / 4) * Mathf.PI * (Mathf.Pow(r1, 3) - Mathf.Pow(r2, 3))*density;
+    }
+
+    float CalcStarScale(float pre)
+    {
+        return (CalcRequireGram(pre,pre+0.01f) / density) * (4.0f / 3) * Mathf.PI + Mathf.Pow(pre, 3);
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         //Debug.Log("hit:" + other.gameObject.name);
@@ -71,10 +90,10 @@ public class OtamaController : MonoBehaviour
             inside_kiln = false;
     }
 
-    void OnParticleCollision(GameObject obj)
-    {
-        Debug.Log("par:" + obj.name);
-    }
+    //void OnParticleCollision(GameObject obj)
+    //{
+    //    Debug.Log("par:" + obj.name);
+    //}
 
     IEnumerator particle_controller()
     {
