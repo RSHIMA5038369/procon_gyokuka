@@ -18,11 +18,11 @@ EditorBuildSettings:
     path: Assets/Scenes/Scene_Putting.unity
     guid: 1b8271b4ce44e0743addd16d720be28b
   - enabled: 1
+    path: Assets/Scenes/Scene_Pasting.unity
+    guid: aa697c64493d8c2448f1ee53ea2cb815
+  - enabled: 1
     path: Assets/Scenes/Scene_StarMine.unity
     guid: 12627a829cc859442b491a4d4c26416b
-  - enabled: 1
-    path: Assets/Scenes/MakeScene.unity
-    guid: 4c80737b03ca54840b3104831d0696f4
   m_configObjects:
     Unity.XR.Oculus.Settings: {fileID: 11400000, guid: 0689efa150b7b2348a70c47045a5629b, type: 2}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: c18bebe0a020f4f4ba860c064da4530a, type: 2}
