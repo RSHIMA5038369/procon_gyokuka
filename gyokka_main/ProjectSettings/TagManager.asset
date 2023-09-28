@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 2
+  tags:
+  - gun_powder
+  - RoomLight
+  - SamplesInfoPanel
+  - grabbable
+  - shovel
+  - fire_sphere
+  - selectable
+  - star_controller
+  - button
+  - guide_ball
+  - guide_sphere
+  - inside_sphere
+  - SpawnObj
+  - fuse
+  - kiln
+  - liquid_powder
+  - gomu
+  - tuka
+  - bouru
+  - b1
+  - pink
+  - b2
+  - kariumu
+  - sutorontiumu
+  - bariumu
+  - yellow
+  - pori
+  - rejinn
+  - magunariumu
+  - green
+  - dou
+  - select_shadow
+  - select_fuse
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - PostProcessing
+  - Water
+  - UI
+  - Thlidable
+  - Obstacle
+  - Gun_powder
+  - Spawn
+  - Selectable
+  - Player
+  - Catchable
+  - IgnoreObject
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
