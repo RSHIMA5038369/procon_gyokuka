@@ -532,6 +532,7 @@ GameObject:
   - component: {fileID: 2931418173969261226}
   - component: {fileID: 2931418173969261216}
   - component: {fileID: 2970350009001637348}
+  - component: {fileID: 6266212717143366111}
   - component: {fileID: 2931418173550460813}
   m_Layer: 11
   m_Name: OVRCameraRig 1
@@ -655,6 +656,18 @@ MonoBehaviour:
   resetHmdPoseByMiddleMouseButton: 1
   activateKeys: 3201000031010000
   pitchKeys: 3401000033010000
+--- !u!114 &6266212717143366111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2931418173962164036}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dc31bd6a43824142a4e37fe30cee95e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &2931418173550460813
 MonoBehaviour:
   m_ObjectHideFlags: 0

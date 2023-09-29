@@ -12,6 +12,7 @@ public class GenerateParticles : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        //Generate_Objects();
         Invoke("Generate", 1);
     }
     void Generate()
@@ -48,5 +49,10 @@ public class GenerateParticles : MonoBehaviour
             obj.transform.SetParent(this.gameObject.transform);
             obj.name = starnum;
         }
+    }
+    public void Generate_Objects()
+    {
+        var obj = Instantiate(origin_object, this.gameObject.transform.position, Quaternion.identity);
+        obj.name = origin_object.name;
     }
 }

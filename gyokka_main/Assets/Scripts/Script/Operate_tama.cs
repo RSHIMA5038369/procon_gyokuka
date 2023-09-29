@@ -9,10 +9,12 @@ public class Operate_tama : MonoBehaviour
 
     HingeJoint hj;
     public GameObject obj;
+    private GameObject tape_clone_pos;
     // Start is called before the first frame update
     void Start()
     {
         hj = GetComponent<HingeJoint>();
+        tape_clone_pos = GameObject.Find("tape_clone_pos");
         //HingeJoint hingeJoint= GetComponent<HingeJoint>();
     }
         
@@ -23,7 +25,7 @@ public class Operate_tama : MonoBehaviour
         
     }
     
-    void OnCollisionEnter(Collision collision) //trigger‚É‚·‚é
+    void OnCollisionEnter(Collision collision) //trigger‚É‚·‚é?
     {
 
             
@@ -38,8 +40,11 @@ public class Operate_tama : MonoBehaviour
             GetComponent<MeshRenderer>().enabled = false;
             var TTO=this.gameObject.AddComponent<TrackToObject>();
             TTO.RegisterParent(collision.gameObject.transform);
-            
-            Instantiate(obj);
+
+            tape_clone_pos.GetComponent<GenerateParticles>().Generate_Objects();
+            //var tape=Instantiate(obj,tape_clone_pos.position,Quaternion.identity);
+            //tape.transform.position = tape_clone_pos.position;
+            //Debug.Log("pos:" + tape_clone_pos.position);
 
                 // var pos=this.transform.position-collision.transform.position;
                 // this.gameObject.transform.SetParent(collision.transform,false);

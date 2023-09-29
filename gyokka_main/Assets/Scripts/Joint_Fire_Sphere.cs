@@ -13,7 +13,7 @@ public class Joint_Fire_Sphere : MonoBehaviour
     public int step=0;
     public int stepmax = 250;
     public bool joint = false;
-    public float offset_scale=-0.1f;
+    public float sphere_scale_radius=0.075f;
     private int beat_count = 0;
     public int beat_max=5;
     public StarFileManager SFM;
@@ -82,8 +82,9 @@ public class Joint_Fire_Sphere : MonoBehaviour
                     var sc = this.gameObject.AddComponent<SphereCollider>();
                     //var rb = this.gameObject.AddComponent<Rigidbody>();
                     //rb.isKinematic = true;
-                    sc.radius = fire_spheres[0].transform.lossyScale.x + offset_scale;
+                    sc.radius = sphere_scale_radius;
                     sc.isTrigger = true;
+                    this.gameObject.AddComponent<TapePaste>();
                 }
 
                 //PrefabUtility.SaveAsPrefabAsset(fire_spheres[0].transform.root.gameObject, "Assets/Prefabs/FireSpheres/"+name+".prefab"); 

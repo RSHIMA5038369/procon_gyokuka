@@ -37,6 +37,7 @@ TagManager:
   - dou
   - select_shadow
   - select_fuse
+  - paste_sphere
   layers:
   - Default
   - TransparentFX
@@ -52,7 +53,7 @@ TagManager:
   - Player
   - Catchable
   - IgnoreObject
-  - 
+  - Reputation
   - 
   - 
   - 
