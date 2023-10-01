@@ -6,7 +6,7 @@ using System.IO;
 
 public class Joint_Fire_Sphere : MonoBehaviour
 {
-    private GameObject[] fire_spheres=new GameObject[2];
+    public GameObject[] fire_spheres=new GameObject[2];
     public float joint_threshold=0.3f;
     private Vector3 diff;
     private Vector3 offset=new Vector3(90,0,0);

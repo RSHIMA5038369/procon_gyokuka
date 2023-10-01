@@ -331,7 +331,11 @@ public class GloveController : MonoBehaviour
             RaycastHit hit;
             if (Physics.Raycast(camera_ray, out hit, Mathf.Infinity, selectmask))
             {
-                if (hit.collider.gameObject.tag == "select_shadow"|| hit.collider.gameObject.tag == "select_fuse")
+                if (hit.collider.gameObject.tag == "button")
+                {
+                    scene_changer.Change_Scene(hit.collider.gameObject.name);
+                }
+                else if (hit.collider.gameObject.tag == "select_shadow"|| hit.collider.gameObject.tag == "select_fuse")
                 {
                     if(hit.collider.gameObject.tag=="select_shadow")
                     {
@@ -381,6 +385,14 @@ public class GloveController : MonoBehaviour
         {
             RaycastHit hit;
             if (Physics.Raycast(camera_ray, out hit, Mathf.Infinity, layermask))
+            {
+                Debug.Log("scene:" + hit.collider.gameObject.name);
+                if (hit.collider.gameObject.tag == "button")
+                {
+                    scene_changer.Change_Scene(hit.collider.gameObject.name);
+                }
+            }
+            if (Physics.Raycast(camera_ray, out hit, Mathf.Infinity, selectmask))
             {
                 Debug.Log("scene:" + hit.collider.gameObject.name);
                 if (hit.collider.gameObject.tag == "button")

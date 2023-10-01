@@ -19,7 +19,7 @@ public class ChooseMove : MonoBehaviour
     Text text;
     int slidenum=0;
 
-    private int explanation_panel_num=0;
+    public int explanation_panel_num=0;
     public GameObject[] UI_panels;
 
     IEnumerator rt1()

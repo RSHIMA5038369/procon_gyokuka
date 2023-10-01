@@ -17,6 +17,7 @@ public class SphereGuide : MonoBehaviour
     public int stair_num=0;
     private int pre_stair_num = 0;
     Dictionary<int, List<GameObject>> guide_ball_dic = new Dictionary<int, List<GameObject>>();
+    public int total_star_num=0;
     //Dictionary<int, List<GameObject>> ball_dic = new Dictionary<int, List<GameObject>>();
 
 
@@ -34,6 +35,7 @@ public class SphereGuide : MonoBehaviour
                 guide_balls[i].GetComponent<MeshRenderer>().enabled = false;
                 guide_balls[i].GetComponent<SphereCollider>().enabled = false;
             }
+            total_star_num++;
             for(theta=add_angles[i];theta<360;theta+=add_angles[i])
             {
                 var guide_object = Instantiate(prefab, guide_balls[i].transform.position, Quaternion.identity);
@@ -46,6 +48,7 @@ public class SphereGuide : MonoBehaviour
                     guide_object.GetComponent<SphereCollider>().enabled = false;
                 }
                 gb.Add(guide_object);
+                total_star_num++;
             }
             guide_ball_dic.Add(i, gb);
         }
