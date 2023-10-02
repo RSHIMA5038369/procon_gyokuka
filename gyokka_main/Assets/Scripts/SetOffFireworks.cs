@@ -70,8 +70,8 @@ public class SetOffFireworks : MonoBehaviour
     IEnumerator SetOff(int index)
     {
         DC.ChangeNight();
-        pre_pos = Camera.main.transform.root.position;
-        Camera.main.transform.root.position = subCameraPos.transform.position;
+        //pre_pos = Camera.main.transform.root.position;
+        //Camera.main.transform.root.position = subCameraPos.transform.position;
         var obj = FS.SS.transform.GetChild(index).GetComponent<PlaceAssistant>().place_obj;
         foreach (var IObj in obj.GetComponentsInChildren<IncludeObjects>())
         {

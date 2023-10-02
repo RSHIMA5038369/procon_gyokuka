@@ -93,10 +93,10 @@ public class ChooseMove : MonoBehaviour
             UI_panels[explanation_panel_num].SetActive(false);
             explanation_panel_num++;
         }
-        else if (slidenum < 0 && UI_panels.Length - 1 <= explanation_panel_num)
-        {
-            UI_panels[explanation_panel_num].transform.parent.gameObject.SetActive(false);
-        }
+        //else if (slidenum < 0 && UI_panels.Length - 1 <= explanation_panel_num)
+        //{
+        //    UI_panels[explanation_panel_num].transform.parent.gameObject.SetActive(false);
+        //}
         Debug.Log("slide");
         UI_panels[explanation_panel_num].SetActive(true);
     }

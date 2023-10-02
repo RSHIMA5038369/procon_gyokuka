@@ -383,23 +383,23 @@ public class GloveController : MonoBehaviour
         }
         if (motiontype == "touch" && premotion != "touch")
         {
-            RaycastHit hit;
-            if (Physics.Raycast(camera_ray, out hit, Mathf.Infinity, layermask))
-            {
-                Debug.Log("scene:" + hit.collider.gameObject.name);
-                if (hit.collider.gameObject.tag == "button")
-                {
-                    scene_changer.Change_Scene(hit.collider.gameObject.name);
-                }
-            }
-            if (Physics.Raycast(camera_ray, out hit, Mathf.Infinity, selectmask))
-            {
-                Debug.Log("scene:" + hit.collider.gameObject.name);
-                if (hit.collider.gameObject.tag == "button")
-                {
-                    scene_changer.Change_Scene(hit.collider.gameObject.name);
-                }
-            }
+            //RaycastHit hit;
+            //if (Physics.Raycast(camera_ray, out hit, Mathf.Infinity, layermask))
+            //{
+            //    Debug.Log("scene:" + hit.collider.gameObject.name);
+            //    if (hit.collider.gameObject.tag == "button")
+            //    {
+            //        scene_changer.Change_Scene(hit.collider.gameObject.name);
+            //    }
+            //}
+            //if (Physics.Raycast(camera_ray, out hit, Mathf.Infinity, selectmask))
+            //{
+            //    Debug.Log("scene:" + hit.collider.gameObject.name);
+            //    if (hit.collider.gameObject.tag == "button")
+            //    {
+            //        scene_changer.Change_Scene(hit.collider.gameObject.name);
+            //    }
+            //}
         }
         if (motiontype=="pseudo_grab")
         {
@@ -418,12 +418,16 @@ public class GloveController : MonoBehaviour
     private void slidefunction()
     {
         Ray ray = new Ray(ORObject.transform.position, -ORObject.transform.right * length); // Rayを生成;
-        if (display_razer)
+        if (display_razer&& motiontype == "touch")
         {
             lineRenderer.SetPosition(0, ORObject.transform.position);
             lineRenderer.SetPosition(1, ORObject.transform.position - ORObject.transform.right * length);
         }
-        
+        else
+        {
+            //reset linerenderer
+        }
+
 
         RaycastHit hit;
         if (Physics.Raycast(ray, out hit,Mathf.Infinity,layermask)) // もしRayを投射して何らかのコライダーに衝突したら
@@ -436,17 +440,18 @@ public class GloveController : MonoBehaviour
             }
             var dif = hit.point - prehitpos;
             float difx = Vector3.Dot(dif, -hit.collider.gameObject.transform.forward);
-            if (Mathf.Abs(difx) > threshold)
-            {
-                var CM=hit.collider.gameObject.transform.root.GetComponent<ChooseMove>();
-                CM?.SlideDetection((int)Mathf.Sign(difx));
-
-                //vibration(strength, 0.3f);
-            }
+            
+            
             if (motiontype == "touch")
             {
-                //freeslide
-                //Vector3 difobj = -ORObject.transform.right;
+                if (Mathf.Abs(difx) > threshold)
+                {
+                    var CM = hit.collider.gameObject.transform.root.GetComponent<ChooseMove>();
+                    CM?.SlideDetection((int)Mathf.Sign(difx));
+                    prehitpos = Vector3.zero;
+
+                    vibration(strength, 0.3f);
+                }
             }
             prehitpos = hit.point;
         }
