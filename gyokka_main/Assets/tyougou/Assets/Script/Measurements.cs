@@ -82,8 +82,10 @@ public class Measurements : MonoBehaviour
 
     void OnParticleCollision(GameObject obj)
     {
+        
         if(limitweight >= weight)
             weight++;
+
         Debug.Log("wight="+weight);
         Debug.Log("limitwight =" + limitweight);
         //Debug.Log("tag=" + obj.gameObject.name);
@@ -186,14 +188,14 @@ public class Measurements : MonoBehaviour
 
 
         }
-        else if (Vector3.Dot(Vector3.down, this.transform.forward) <= angle_threshold)
-        {
-            foreach (ParticleSystem pl in effectList)
-            {
-                pl.Stop();
-            }
+        //else if (Vector3.Dot(Vector3.down, this.transform.forward) <= angle_threshold)
+        //{
+        //    foreach (ParticleSystem pl in effectList)
+        //    {
+        //        pl.Stop();
+        //    }
 
-        }
+        //}
     }
     
 
@@ -218,33 +220,33 @@ public class Measurements : MonoBehaviour
         transform.position = GetMouseWorldPos() + mOffset;
     }
 
-    public void weightup()
+    public void weightup(string name)
     {
-        if (clickedGameObject.gameObject.name == "100g")
+        if (name == "100g")
             limitweight += 100;
-        if (clickedGameObject.gameObject.name == "50g")
+        if (name == "50g")
             limitweight += 50;
-        if (clickedGameObject.gameObject.name == "10g")
+        if (name == "10g")
             limitweight += 10;
 
         flag = true;
     }
 
-    public void weightdown()
+    public void weightdown(string name)
     {
         if (limitweight > 0 && weight > 0 && flag)
         {
-            if (clickedGameObject.gameObject.name == "100g")
+            if (name == "100g")
             {
                 limitweight -= 100;
                 weight -= 100;
             }
-            if (clickedGameObject.gameObject.name == "50g")
+            if (name == "50g")
             {
                 limitweight -= 50;
                 weight -= 50;
             }
-            if (clickedGameObject.gameObject.name == "10g")
+            if (name == "10g")
             {
                 limitweight -= 10;
                 weight -= 10;

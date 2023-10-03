@@ -13,6 +13,7 @@ public class DragObject : MonoBehaviour {
     public GameObject showobj;
     public Vector3 angle;
     public Vector3 startrt;
+    private float threshold = 0;
     int amount = 0;
     int sc = 0;
     float wh = 0;
@@ -104,7 +105,7 @@ public class DragObject : MonoBehaviour {
         //Debug.Log(angle);
 
 
-        if (angle.y <= 90 && amount > 0)
+        if (Vector3.Dot(this.transform.forward,Vector3.down)>threshold&&amount>0)
         {
             switch(tags)
             {
@@ -187,13 +188,11 @@ public class DragObject : MonoBehaviour {
            
 
             amount=0;
-            ME.weightup();
+            ME.weightup(this.gameObject.name);
 
 
         }
-
-       
-        if (angle.y >= 90 || amount == 0)
+        else if (Vector3.Dot(this.transform.forward, Vector3.down) > threshold || amount == 0)
         {
             switch (tags)
             {
@@ -382,7 +381,7 @@ public class DragObject : MonoBehaviour {
                         i = 6;
                         break;
                     case "bouru":
-                        ME.weightdown();
+                        ME.weightdown(this.gameObject.name);
                         break;
                 }
                 

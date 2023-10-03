@@ -65,6 +65,7 @@ public class IncludeObjects : MonoBehaviour
             other.gameObject.GetComponent<Rigidbody>().isKinematic = true;
             other.gameObject.transform.position = this.transform.position;
             var TTO=other.gameObject.AddComponent<TrackToObject>();
+            Debug.Log("add");
             TTO.RegisterParent(this.transform);
             if(uchiage_gun_powder!=null)
             {

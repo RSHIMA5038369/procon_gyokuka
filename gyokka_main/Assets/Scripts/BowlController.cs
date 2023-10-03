@@ -48,8 +48,10 @@ public class BowlController : MonoBehaviour
     }
     private void OnTriggerExit(Collider other)
     {
-        if (other.gameObject.transform.root.gameObject == parentObj.gameObject.transform.root.gameObject)
-            other.gameObject.transform.parent = null;
+        if (!(Vector3.Dot(this.transform.up, Vector3.down) > inclination_threshold))
+        {
+            other.gameObject.transform.position = this.gameObject.transform.position;
+        }
     }
     private bool IsNotGrab(GameObject gb) //TrackToObject‚ª‚Â‚¢‚Ä‚¢‚È‚¢‚Æ‚«‚É‚·‚é
     {

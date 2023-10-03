@@ -38,6 +38,8 @@ TagManager:
   - select_shadow
   - select_fuse
   - paste_sphere
+  - zoomUI
+  - scroll_panel
   layers:
   - Default
   - TransparentFX

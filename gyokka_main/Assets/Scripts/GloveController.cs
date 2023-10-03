@@ -42,6 +42,7 @@ public class GloveController : MonoBehaviour
     private int selectmask;
     private Ray camera_ray;
     private GameObject FirstPos;
+    private bool slide_flag = false;
 
     [System.Serializable]
     public class Motion
@@ -418,46 +419,83 @@ public class GloveController : MonoBehaviour
     private void slidefunction()
     {
         Ray ray = new Ray(ORObject.transform.position, -ORObject.transform.right * length); // Rayを生成;
-        if (display_razer&& motiontype == "touch")
+        if (motiontype == "touch")
         {
+            lineRenderer.enabled = true;
             lineRenderer.SetPosition(0, ORObject.transform.position);
             lineRenderer.SetPosition(1, ORObject.transform.position - ORObject.transform.right * length);
         }
         else
         {
-            //reset linerenderer
+            lineRenderer.enabled = false;
+            slide_flag = false;
         }
 
 
         RaycastHit hit;
-        if (Physics.Raycast(ray, out hit,Mathf.Infinity,layermask)) // もしRayを投射して何らかのコライダーに衝突したら
+        if (motiontype == "touch")//変位でスライド検出
         {
-            //Debug.Log(hit.collider.gameObject.name);
-            //変位でスライド検出
-            if (prehitpos == Vector3.zero)
+            if (Physics.Raycast(ray, out hit, Mathf.Infinity, layermask)) // もしRayを投射して何らかのコライダーに衝突したら
             {
-                prehitpos = hit.point;
-            }
-            var dif = hit.point - prehitpos;
-            float difx = Vector3.Dot(dif, -hit.collider.gameObject.transform.forward);
-            
-            
-            if (motiontype == "touch")
-            {
-                if (Mathf.Abs(difx) > threshold)
+                if (slide_flag == false)
                 {
-                    var CM = hit.collider.gameObject.transform.root.GetComponent<ChooseMove>();
-                    CM?.SlideDetection((int)Mathf.Sign(difx));
-                    prehitpos = Vector3.zero;
+                    //Debug.Log(hit.collider.gameObject.name);
+                    if (hit.collider.gameObject.tag == "scroll_panel")
+                    {
+                        if (prehitpos == Vector3.zero)
+                        {
+                            prehitpos = hit.point;
+                        }
+                        var dif = hit.point - prehitpos;
+                        float difx = Vector3.Dot(dif, -hit.collider.gameObject.transform.forward);
 
-                    vibration(strength, 0.3f);
+
+                        if (Mathf.Abs(difx) > threshold)
+                        {
+                            var CM = hit.collider.gameObject.transform.parent.GetComponent<ChooseMove>();
+                            CM?.SlideDetection((int)Mathf.Sign(difx));
+                            prehitpos = Vector3.zero;
+
+                            vibration(strength, 0.3f);
+                            slide_flag = true;
+                        }
+                        prehitpos = hit.point;
+                    }
+                    else
+                    {
+                        if (prehitpos == Vector3.zero)
+                        {
+                            prehitpos = hit.point;
+                        }
+                        var dif = hit.point - prehitpos;
+                        float difx = Vector3.Dot(dif, -hit.collider.gameObject.transform.forward);
+
+
+                        if (Mathf.Abs(difx) > threshold)
+                        {
+                            var CM = hit.collider.gameObject.transform.root.GetComponent<ChooseMove>();
+                            CM?.SlideDetection((int)Mathf.Sign(difx));
+                            prehitpos = Vector3.zero;
+
+                            vibration(strength, 0.3f);
+                            if (CM?.IsAction == true)
+                            {
+                                slide_flag = true;
+                                CM.IsAction = false;
+                            }
+                                
+                        }
+                        prehitpos = hit.point;
+                    }
                 }
+
+
             }
-            prehitpos = hit.point;
         }
         else
         {
             prehitpos = Vector3.zero;
+            slide_flag = false;
         }
     }
 
