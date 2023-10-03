@@ -259,6 +259,18 @@ public class GloveController : MonoBehaviour
         }
         if (motiontype == "release" && grabObj != null)
         {
+            if(!grabObj.TryGetComponent<TrackToObject>(out var PBR))
+            {
+                grabObj = null;
+                return;
+            }
+            if(grabObj.TryGetComponent<ResetByRelease>(out var RBR))
+            {
+                Destroy(grabObj.GetComponent<TrackToObject>());
+                grabObj = null;
+                RBR.MoveToFirst();
+                return;
+            }
             Debug.Log("unpair");
             if (grabObj.tag == "fire_sphere" || grabObj.tag == "inside_sphere")
             {
@@ -368,6 +380,10 @@ public class GloveController : MonoBehaviour
 
 
                 }
+                else if(hit.collider.gameObject.tag=="dry")
+                {
+                    hit.collider.gameObject.GetComponent<DryFunction>().Dry();
+                }
                 else if (hit.collider.gameObject.tag == "Untagged") 
                 {
                     Camera.main.GetComponent<MoveCamera>().OnThumbsUp(hit.collider.gameObject);
@@ -422,6 +438,8 @@ public class GloveController : MonoBehaviour
         if (motiontype == "touch")
         {
             lineRenderer.enabled = true;
+            lineRenderer.startWidth = 0.01f;
+            lineRenderer.endWidth = 0.01f;
             lineRenderer.SetPosition(0, ORObject.transform.position);
             lineRenderer.SetPosition(1, ORObject.transform.position - ORObject.transform.right * length);
         }
@@ -610,7 +628,7 @@ public class GloveController : MonoBehaviour
                             grabObj=d.Value.GetComponent<SpawnController>().GenerateObject(d.Key.transform.position+(d.Key.transform.position-check.Key.transform.position)/2);
                             grabObj.GetComponent<Rigidbody>().isKinematic = true;
                         }
-                        Debug.Log(d.Value.transform.root.name);
+                        Debug.Log("root_name:"+d.Value.transform.root.name);
                         return true;
                     }
                         

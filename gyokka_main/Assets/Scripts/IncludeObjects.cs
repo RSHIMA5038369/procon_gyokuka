@@ -57,20 +57,22 @@ public class IncludeObjects : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.GetComponent<TrackToObject>() != null)
-            Destroy(other.gameObject.GetComponent<TrackToObject>());
+            return;
         if (other.gameObject.transform.tag == "fire_sphere"&&firesphere==null)
         {
             firesphere = other.gameObject;
             //other.gameObject.transform.SetParent(this.transform,true);
             other.gameObject.GetComponent<Rigidbody>().isKinematic = true;
             other.gameObject.transform.position = this.transform.position;
-            var TTO=other.gameObject.AddComponent<TrackToObject>();
+            var TTO = firesphere.gameObject.AddComponent<TrackToObject>();
             Debug.Log("add");
             TTO.RegisterParent(this.transform);
-            if(uchiage_gun_powder!=null)
+
+            if (uchiage_gun_powder!=null)
             {
                 lineR.material.color = fuse_material;
             }
+            //Time.timeScale = 0;
         }
         else if (other.gameObject.transform.root.tag == "gun_powder"&&other.gameObject.name=="black_gun_powder"&& uchiage_gun_powder==null)
         {

@@ -59,13 +59,21 @@ public class Joint_Fire_Sphere : MonoBehaviour
     private void FixedUpdate()
     {
         diff = fire_spheres[0].transform.position - fire_spheres[1].transform.position;
-        if (Vector3.Dot(diff, diff) < joint_threshold&&beat_count<beat_max)
+        if (joint)
+        {
+            this.gameObject.transform.position = fire_spheres[1].transform.position;
+        }
+        if (Vector3.Dot(diff, diff) < joint_threshold&&beat_count<beat_max&&joint==false)
         {
             for (int i = 0; i < 2; i++)
             {
                 foreach (var rb in fire_spheres[i].GetComponentsInChildren<Rigidbody>())
                 {
                     Destroy(rb);
+                }
+                if(fire_spheres[i].TryGetComponent<TrackToObject>(out var TTO))
+                {
+                    Destroy(TTO);
                 }
             }
             fire_spheres[0].transform.LookAt(fire_spheres[1].transform);
@@ -79,6 +87,7 @@ public class Joint_Fire_Sphere : MonoBehaviour
                 this.gameObject.transform.position = fire_spheres[1].transform.position;
                 if (this.gameObject.GetComponent<SphereCollider>() == null)
                 {
+                    fire_spheres[0].transform.SetParent(fire_spheres[1].transform);
                     var sc = this.gameObject.AddComponent<SphereCollider>();
                     //var rb = this.gameObject.AddComponent<Rigidbody>();
                     //rb.isKinematic = true;

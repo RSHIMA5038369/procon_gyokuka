@@ -102,7 +102,7 @@ public class ChooseMove : MonoBehaviour
         //{
         //    UI_panels[explanation_panel_num].transform.parent.gameObject.SetActive(false);
         //}
-        Debug.Log("slide");
+        Debug.Log("slide:"+UI_panels.Length);
         UI_panels[explanation_panel_num].SetActive(true);
     }
 }

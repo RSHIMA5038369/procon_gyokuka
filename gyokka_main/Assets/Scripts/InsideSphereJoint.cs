@@ -25,7 +25,7 @@ public class InsideSphereJoint : MonoBehaviour
                 SG.enabled = true;
             }
             flag = true;
-            StartCoroutine(on_guide(other.gameObject));
+            StartCoroutine(on_guide(other.gameObject.transform.root.gameObject));
         }
         //else if(other.gameObject.transform.root.tag == "Player")
         //{

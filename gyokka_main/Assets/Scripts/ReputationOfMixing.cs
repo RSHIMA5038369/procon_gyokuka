@@ -19,9 +19,14 @@ public class ReputationOfMixing : MonoBehaviour
 	[SerializeField]
 	private TextMeshProUGUI create_star_txt;
 	[SerializeField]
+	private TextMeshProUGUI point_txt;
+	[SerializeField]
 	private GameObject pre_repu;
 	[SerializeField]
 	private GameObject reputation_obj;
+	private int objection_size=10;
+	public GameObject kilnp;
+
 	////　タイマー表示用テキスト
 	//private Text timerText;
 
@@ -30,7 +35,7 @@ public class ReputationOfMixing : MonoBehaviour
 		minute = 0;
 		seconds = 0f;
 		oldSeconds = 0f;
-		ME = GameObject.FindWithTag("bouru").GetComponent<Measurements>();
+		ME = GameObject.FindWithTag("bouru")?.GetComponent<Measurements>();
 		reputation_obj = this.transform.Find("reputation").gameObject;
 	}
 
@@ -53,10 +58,12 @@ public class ReputationOfMixing : MonoBehaviour
 	{
 		reputation_obj.SetActive(true);
 		pre_repu.SetActive(false);
-		var star = GameObject.FindGameObjectsWithTag("gun_powder");
+		var star = kilnp.GetComponentsInChildren<Transform>();
 		float max_size = 0;
 		foreach(var s in star)
         {
+			if (s.transform == kilnp.transform)
+				continue;
             if (max_size < s.gameObject.transform.lossyScale.x)
             {
 				max_size = s.gameObject.transform.lossyScale.x;
@@ -66,6 +73,6 @@ public class ReputationOfMixing : MonoBehaviour
 		minutes_txt.text = minute.ToString("00");
 		seconds_txt.text = ((int)seconds).ToString("00");
 		create_star_txt.text = ((int)(max_size * 100)).ToString("00")+"mm";
-
+		point_txt.text = (100-Mathf.Abs((objection_size - (int)(max_size * 100))*10)).ToString() + "点";
 	}
 }

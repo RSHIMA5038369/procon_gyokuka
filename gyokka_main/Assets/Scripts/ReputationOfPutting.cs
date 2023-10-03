@@ -21,6 +21,8 @@ public class ReputationOfPutting : MonoBehaviour
 	[SerializeField]
 	private TextMeshProUGUI total_txt;
 	[SerializeField]
+	private TextMeshProUGUI point_txt;
+	[SerializeField]
 	private GameObject pre_repu;
 	[SerializeField]
 	private GameObject reputation_obj;
@@ -70,20 +72,30 @@ public class ReputationOfPutting : MonoBehaviour
 		minutes_txt.text = minute.ToString("00");
 		seconds_txt.text = ((int)seconds).ToString("00");
 		int total = 0;
-		foreach(var f in JFS.fire_spheres)
+		int auto_total = 0;
+		foreach(var f in JFS.fire_spheres)//autoputting‚ð‚Ì‚¼‚­
         {
-			total += f.GetComponent<SphereGuide>().total_star_num;
+			var SG = f.GetComponent<SphereGuide>();
+			if (!SG.auto_putting)
+				total += SG.total_star_num;
+			else
+				auto_total += SG.total_star_num;
         }
 		total_txt.text = total.ToString();
 		int putting = 0;
 		foreach(var s in GameObject.FindGameObjectsWithTag("gun_powder"))
         {
-            if (s.transform.parent != null)
+            if (s.transform.root.tag=="fire_sphere")
             {
 				putting++;
             }
         }
-		put_txt.text = putting.ToString();
 
+		putting -= auto_total;
+		put_txt.text = putting.ToString();
+		int percent = (int)((float)putting / total * 100);
+		if (percent < 0 || percent > 100)
+			percent = 100;
+		point_txt.text = percent.ToString()+"“_";
 	}
 }

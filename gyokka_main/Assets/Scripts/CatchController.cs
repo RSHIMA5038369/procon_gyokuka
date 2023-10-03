@@ -45,8 +45,9 @@ public class CatchController : MonoBehaviour
                 var grab_anchor = GC[i].grabObj.gameObject.transform.Find("grabpos");
                 GC[i].grabObj.gameObject.transform.position = GC[i].ORObject.transform.Find("graboriginpos").position;
                 GC[i].grabObj.gameObject.transform.position = GC[i].grabObj.gameObject.transform.position + GC[i].grabObj.gameObject.transform.position - grab_anchor.position;
+                parentobj.transform.position = GC[i].grabObj.gameObject.transform.position;
                 //GC[i].grabObj.gameObject.transform.rotation = Quaternion.identity;
-                if(rotationflag)
+                if (rotationflag)
                     GC[i].grabObj.gameObject.transform.rotation = GC[i].ORObject.transform.Find("graboriginpos").rotation;
                 //GC[i].grabObj.gameObject.transform.rotation *= grab_anchor.rotation;
                 //GC[i].grabObj.gameObject.transform.rotation = grab_anchor.rotation;

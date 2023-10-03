@@ -15,6 +15,7 @@ public class OtamaController : MonoBehaviour
     private float time_max = 1f;
     public bool is_coroutine = false;
     public float density=1.6f; //g/cm^3
+    public bool require_dry = false;
 
 
     private void Awake()
@@ -39,6 +40,8 @@ public class OtamaController : MonoBehaviour
             StartCoroutine(particle_controller());
             if (inside_kiln == true&&carryobj.activeSelf==true&&LC.is_rotating==true)
             {
+                if (require_dry == true)
+                    return;
                 if(GEC_flag==false)
                 {
                     GEC_flag = true;
@@ -48,6 +51,7 @@ public class OtamaController : MonoBehaviour
                 {
                     kilnparent.transform.GetChild(i).transform.localScale += 0.01f * Vector3.one;
                 }
+                require_dry = true;
                 
             }
             carryobj.SetActive(false);

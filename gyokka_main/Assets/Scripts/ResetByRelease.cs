@@ -17,5 +17,9 @@ public class ResetByRelease : MonoBehaviour
     {
         this.transform.position = first_pos;
         this.transform.rotation = first_rot;
+        if(this.TryGetComponent<Rigidbody>(out var rb))
+        {
+            rb.isKinematic = true;
+        }
     }
 }

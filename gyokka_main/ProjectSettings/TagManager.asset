@@ -40,6 +40,7 @@ TagManager:
   - paste_sphere
   - zoomUI
   - scroll_panel
+  - dry
   layers:
   - Default
   - TransparentFX

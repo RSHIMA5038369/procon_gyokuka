@@ -128,6 +128,7 @@ public class CameraManager : MonoBehaviour
                         break;
 
                 }
+                GameObject.Find("slide_panel").SetActive(false);
             }
         }
     }

@@ -48,10 +48,18 @@ public class BowlController : MonoBehaviour
     }
     private void OnTriggerExit(Collider other)
     {
-        if (!(Vector3.Dot(this.transform.up, Vector3.down) > inclination_threshold))
+        if(other.gameObject.tag== "gun_powder")
         {
-            other.gameObject.transform.position = this.gameObject.transform.position;
+            if ((Vector3.Dot(this.transform.up, Vector3.down) <= inclination_threshold))
+            {
+                other.gameObject.transform.position = this.gameObject.transform.position;
+            }
+            else
+            {
+                other.gameObject.transform.parent = null;
+            }
         }
+        
     }
     private bool IsNotGrab(GameObject gb) //TrackToObject‚ª‚Â‚¢‚Ä‚¢‚È‚¢‚Æ‚«‚É‚·‚é
     {

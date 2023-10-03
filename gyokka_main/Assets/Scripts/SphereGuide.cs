@@ -18,6 +18,7 @@ public class SphereGuide : MonoBehaviour
     private int pre_stair_num = 0;
     Dictionary<int, List<GameObject>> guide_ball_dic = new Dictionary<int, List<GameObject>>();
     public int total_star_num=0;
+    public bool auto_putting = false;
     //Dictionary<int, List<GameObject>> ball_dic = new Dictionary<int, List<GameObject>>();
 
 
@@ -85,7 +86,24 @@ public class SphereGuide : MonoBehaviour
                 }
             }
         }
+        if(auto_putting)
+        {
+            if (guide_ball_dic.TryGetValue(stair_num, out var b_dic))
+            {
+                foreach (var guide in b_dic)
+                {
+                    if (guide.TryGetComponent<Guide_Script>(out var gs))
+                    {
+                        if (gs.on_ball == false)
+                        {
+                            Instantiate(gun_powder, guide.transform.position, Quaternion.identity);
+                            //return;
+                        }
+                    }
 
+                }
+            }
+        }
         if(Input.GetKeyDown(KeyCode.G))
         {
             if (guide_ball_dic.TryGetValue(stair_num, out var b_dic))

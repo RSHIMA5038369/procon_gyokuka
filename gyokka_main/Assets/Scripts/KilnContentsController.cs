@@ -10,6 +10,7 @@ public class KilnContentsController : MonoBehaviour
     public LeverController LC;
     private GameEventController GEC;
     private bool GEC_flag=false;
+    public CatchController CC;
 
     private void Start()
     {
@@ -22,7 +23,7 @@ public class KilnContentsController : MonoBehaviour
                 GC.Add(gb.GetComponent<GloveController>());
             }
         }
-        GEC = GameObject.Find("GameEventController").GetComponent<GameEventController>();
+        GEC = GameObject.Find("GameEventController")?.GetComponent<GameEventController>();
     }
 
     private void FixedUpdate()
@@ -51,6 +52,7 @@ public class KilnContentsController : MonoBehaviour
                 GEC_flag = true;
                 GEC.PhaseChange();
             }
+            CC.catchflag = true;
         }
         //var gb = GameObject.FindGameObjectsWithTag("Player");
         //foreach (var gc in gb)

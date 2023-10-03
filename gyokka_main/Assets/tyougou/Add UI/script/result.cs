@@ -61,7 +61,7 @@ public class result : MonoBehaviour
                 par1.transform.GetChild(i).gameObject.GetComponent<TextMeshProUGUI>().text = ((int)((ME.kayakuamount[i]/ME.totalweight)*100)).ToString();
             else
                 par1.transform.GetChild(i).gameObject.GetComponent<TextMeshProUGUI>().text = "0";
-            buf[0, i] = ME.kayakuamount[i];
+            buf[0, i] = (int)((ME.kayakuamount[i] / ME.totalweight) * 100);
 
             switch (cflag)
             {
