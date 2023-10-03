@@ -570,7 +570,7 @@ public class GloveController : MonoBehaviour
         reader = new StreamReader(Application.dataPath + "/motionfiles/" + name + "data" + sdata.chains[0].dataSide + ".json");
         datastr = reader.ReadToEnd();
         reader.Close();
-        Debug.Log("Loaded");
+        //Debug.Log("Loaded");
         return JsonUtility.FromJson<Motion>(datastr);
     }
 }

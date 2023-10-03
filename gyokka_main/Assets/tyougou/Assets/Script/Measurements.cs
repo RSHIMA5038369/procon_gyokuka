@@ -29,6 +29,7 @@ public class Measurements : MonoBehaviour
     public float angle_threshold=0.7f;
     public float[] kayakuamount = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
     public int kayaku_index = -1;
+    
 
     private void Awake()
     {

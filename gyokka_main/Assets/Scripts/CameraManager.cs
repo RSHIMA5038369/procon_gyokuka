@@ -6,10 +6,22 @@ public class CameraManager : MonoBehaviour
 {
     private Ray camera_ray;
     int selectmask;
+    int[] countpage = {1,1};
+    [System.NonSerialized]
+    public GameObject tutorial;
+    [System.NonSerialized]
+    public GameObject haigou;
+    [System.NonSerialized]
+    public GameObject hyouka;
+
     // Start is called before the first frame update
     void Start()
     {
         selectmask = 1 << LayerMask.NameToLayer("Selectable");
+
+        tutorial = GameObject.Find("tutorial");
+        haigou = GameObject.Find("haigou");
+        hyouka = GameObject.Find("hyouka");
     }
 
     // Update is called once per frame
@@ -30,9 +42,14 @@ public class CameraManager : MonoBehaviour
                 hit.collider.gameObject.transform.root.GetComponent<FuseSelecter>().OnEye(hit.collider.gameObject);
             }
 
-            if (hit.collider.gameObject.tag == "zoomUI")
-                hit.transform.parent.gameObject.SetActive(true);
-            
+            if (hit.collider.gameObject.name == "collider_tutorial")
+                tutorial.gameObject.SetActive(true);
+            if (hit.collider.gameObject.name == "collider_haigou")
+                haigou.gameObject.SetActive(true);
+            if (hit.collider.gameObject.name == "collider_haigou")
+                hyouka.gameObject.SetActive(true);
+
+
         }
     }
 }
