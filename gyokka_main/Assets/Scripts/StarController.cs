@@ -7,11 +7,14 @@ public class StarController : MonoBehaviour
     // Start is called before the first frame update
     public List<float> change_time = new List<float>();
     public List<Color> color_changes = new List<Color>();
+    private TrailRenderer TR;
     private float time=0;
     public int phase=0;
     void Start()
     {
-        GetComponent<Renderer>().material.color = color_changes[phase];
+        //GetComponent<MeshRenderer>().material.color = color_changes[phase];
+        TR = this.GetComponent<TrailRenderer>();
+        //TR.material.color= color_changes[phase];
     }
     private void FixedUpdate()
     {

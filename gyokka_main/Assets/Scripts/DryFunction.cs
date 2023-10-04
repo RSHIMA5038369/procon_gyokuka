@@ -5,13 +5,19 @@ using UnityEngine;
 public class DryFunction : MonoBehaviour
 {
     public GameObject D_Light;
-    public int rotation_angle=1;
+    public int rotation_angle=3;
     public GameObject pseudo_powder;
     public OtamaController OC;
     public void Dry()
     {
         if (OC.require_dry == false)
             return;
+        Debug.Log("dry");
+        pseudo_powder.SetActive(true);
+        StartCoroutine(Day_Change());
+    }
+    public void DrySphere()
+    {
         Debug.Log("dry");
         pseudo_powder.SetActive(true);
         StartCoroutine(Day_Change());

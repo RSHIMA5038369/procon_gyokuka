@@ -32,7 +32,7 @@ public class PareToFireSphere : MonoBehaviour
     }
     private void OnTriggerExit(Collider other)
     {
-        if (other.gameObject.transform.root.gameObject==this.gameObject.transform.root.gameObject)
+        if (other.gameObject.transform.root.gameObject==this.gameObject.transform.root.gameObject&& other.gameObject.tag == "gun_powder")
             other.gameObject.transform.parent = null;
     }
     //private bool IsNotGrab(GameObject gb)

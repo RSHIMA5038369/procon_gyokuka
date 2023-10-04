@@ -17,6 +17,10 @@ public class ReputationOfPasting : MonoBehaviour
 	[SerializeField]
 	private TextMeshProUGUI seconds_txt;
 	[SerializeField]
+	private TextMeshProUGUI pre_mura_txt;
+	[SerializeField]
+	private TextMeshProUGUI point_txt;
+	[SerializeField]
 	private GameObject pre_repu;
 	[SerializeField]
 	private GameObject reputation_obj;
@@ -63,6 +67,8 @@ public class ReputationOfPasting : MonoBehaviour
 		//}
 		minutes_txt.text = minute.ToString("00");
 		seconds_txt.text = ((int)seconds).ToString("00");
+		pre_mura_txt.text = "80";
+		point_txt.text = "80“_";
 
 	}
 }

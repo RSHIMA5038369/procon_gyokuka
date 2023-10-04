@@ -7,6 +7,7 @@ public class InsideSphereJoint : MonoBehaviour
     public float timemax = 3;
     public float time = 0;
     private bool flag = false;
+    private Vector3 offset = new Vector3(0, 0.01f, 0);
 
     private void OnTriggerEnter(Collider other)
     {
@@ -49,7 +50,7 @@ public class InsideSphereJoint : MonoBehaviour
     {
         while (time < timemax)
         {
-            sphere.transform.root.position = Vector3.Lerp(sphere.transform.root.position, this.transform.root.position, time / timemax);
+            sphere.transform.root.position = Vector3.Lerp(sphere.transform.root.position, this.transform.root.position+offset, time / timemax);
             time += Time.deltaTime;
             yield return null;
         }
@@ -59,6 +60,7 @@ public class InsideSphereJoint : MonoBehaviour
         }
         this.transform.parent.GetComponent<MeshRenderer>().enabled = false;
         sphere.transform.root.SetParent(this.transform);
+        this.enabled = false;
 
     }
 }
