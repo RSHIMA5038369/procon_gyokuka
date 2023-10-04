@@ -380,6 +380,10 @@ public class GloveController : MonoBehaviour
 
 
                 }
+                else if (hit.collider.gameObject.tag == "executor")
+                {
+                    hit.collider.gameObject.GetComponent<ExecutePreparation>().Execute();
+                }
                 else if(hit.collider.gameObject.tag=="dry")
                 {
                     hit.collider.gameObject.GetComponent<DryFunction>().Dry();

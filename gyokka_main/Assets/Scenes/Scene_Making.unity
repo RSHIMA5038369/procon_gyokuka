@@ -296567,7 +296567,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2045520142
 RectTransform:
   m_ObjectHideFlags: 0
@@ -304234,7 +304234,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 215937190718524313, guid: f9636bb87ad7e684e96912a2c3371b29, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 215937190738551200, guid: f9636bb87ad7e684e96912a2c3371b29, type: 3}
       propertyPath: m_Sprite

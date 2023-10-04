@@ -10,7 +10,7 @@ EditorBuildSettings:
     guid: 505f25c742fe7244aaf3bd7551c729b6
   - enabled: 1
     path: Assets/Scenes/Scene_Making.unity
-    guid: 6b06dd2d76d094b46bee09f1ee1ab5b2
+    guid: bdd9f4dd7e985ed4e88274d7a8cef94e
   - enabled: 1
     path: Assets/Scenes/Scene_Mixing.unity
     guid: 98103c7dfc6e8e741a9605ebf1e7e435

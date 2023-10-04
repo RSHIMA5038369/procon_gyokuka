@@ -153,13 +153,15 @@ public class Joint_Fire_Sphere : MonoBehaviour
             if (child.tag == "gun_powder")
             {
                 local_pos.Add(child.localPosition);
-                file_name.Add(SFM.info[int.Parse(child.name)].Name);
+                if(SFM.info.Length>0)
+                    file_name.Add(SFM.info[int.Parse(child.name)].Name);
             }
         }
         FireSphere sphereinfo = new FireSphere();
         sphereinfo.localPos = local_pos.ToArray();
         sphereinfo.starfile = file_name.ToArray();
         string name=fire_spheres[1].name;
+        name = "fire_sphere5";
         //FileInfo[] info;
         //string firespherefilePath = "/Prefabs/FireSpheres";
         //DirectoryInfo dir = new DirectoryInfo(Application.dataPath + firespherefilePath);//ファイル参照
@@ -178,7 +180,7 @@ public class Joint_Fire_Sphere : MonoBehaviour
 
         string jsonstr = JsonUtility.ToJson(firesphere);
 
-        writer = new StreamWriter(Application.dataPath + "/Prefabs/FireSpheres/" + name + ".json", false);
+        writer = new StreamWriter(Application.dataPath + "/FireSpheres/" + name + ".json", false);
         writer.Write(jsonstr);
         writer.Flush();
         writer.Close();
@@ -189,7 +191,7 @@ public class Joint_Fire_Sphere : MonoBehaviour
     {
         string datastr = "";
         StreamReader reader;
-        reader = new StreamReader(Application.dataPath + "/Prefabs/FireSpheres/" + name + ".json");
+        reader = new StreamReader(Application.dataPath + "/FireSpheres/" + name + ".json");
         datastr = reader.ReadToEnd();
         reader.Close();
         Debug.Log("Loaded");

@@ -25,7 +25,7 @@ public class display : MonoBehaviour
     void Start()
     {
         
-        f = LoadSphereData("fire_sphere (4)");
+        f = LoadSphereData("fire_sphere5");
     }
 
     public void Burn()
@@ -87,7 +87,7 @@ public class display : MonoBehaviour
     {
         string datastr = "";
         StreamReader reader;
-        reader = new StreamReader(Application.dataPath + "/Prefabs/FireSpheres/" + name + ".json");
+        reader = new StreamReader(Application.dataPath + "/FireSpheres/" + name + ".json");
         datastr = reader.ReadToEnd();
         reader.Close();
         Debug.Log("Loaded");

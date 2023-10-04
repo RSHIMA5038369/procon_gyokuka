@@ -41,6 +41,7 @@ TagManager:
   - zoomUI
   - scroll_panel
   - dry
+  - executor
   layers:
   - Default
   - TransparentFX
