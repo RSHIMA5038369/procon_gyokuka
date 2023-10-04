@@ -96,7 +96,8 @@ public class SphereGuide : MonoBehaviour
                     {
                         if (gs.on_ball == false)
                         {
-                            Instantiate(gun_powder, guide.transform.position, Quaternion.identity);
+                            var obj=Instantiate(gun_powder, guide.transform.position, Quaternion.identity);
+                            obj.name = "0";
                             //return;
                         }
                     }
