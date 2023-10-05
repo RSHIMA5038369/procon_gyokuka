@@ -131,7 +131,7 @@ MonoBehaviour:
   change_time:
   - 4
   color_changes:
-  - {r: 1, g: 0.4137531, b: 0, a: 0}
+  - {r: 1, g: 0.7039857, b: 0, a: 1}
   phase: 0
 --- !u!96 &8928372446151922353
 TrailRenderer:
@@ -175,7 +175,7 @@ TrailRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Time: 0.2
+  m_Time: 0.5
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 1

@@ -215669,6 +215669,10 @@ PrefabInstance:
       value: 11.5
       objectReference: {fileID: 0}
     - target: {fileID: 3229720107991651856, guid: 02cb51dd75fbf7e41a624bd092caa0e6, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -397
+      objectReference: {fileID: 0}
+    - target: {fileID: 3229720107991651856, guid: 02cb51dd75fbf7e41a624bd092caa0e6, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
@@ -296567,7 +296571,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2045520142
 RectTransform:
   m_ObjectHideFlags: 0
@@ -304142,7 +304146,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 215937190556800732, guid: f9636bb87ad7e684e96912a2c3371b29, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 215937190718524312, guid: f9636bb87ad7e684e96912a2c3371b29, type: 3}
       propertyPath: m_Pivot.x
@@ -304234,7 +304238,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 215937190718524313, guid: f9636bb87ad7e684e96912a2c3371b29, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 215937190738551200, guid: f9636bb87ad7e684e96912a2c3371b29, type: 3}
       propertyPath: m_Sprite
@@ -304330,7 +304334,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 215937192090220358, guid: f9636bb87ad7e684e96912a2c3371b29, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 215937192230662011, guid: f9636bb87ad7e684e96912a2c3371b29, type: 3}
       propertyPath: m_IsActive

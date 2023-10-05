@@ -22,14 +22,16 @@ public class FuseSelecter : MonoBehaviour
         System.Array.Resize(ref shadows, this.transform.childCount);
         System.Array.Resize(ref MR, this.transform.childCount);
         System.Array.Resize(ref select_flag, this.transform.childCount);
-        System.Array.Resize(ref fuses, this.transform.childCount);
+        if(fuses.Length==0)
+            System.Array.Resize(ref fuses, this.transform.childCount);
         for (int i = 0; i < this.transform.childCount; i++)
         {
             shadows[i] = this.transform.GetChild(i).gameObject;
             MR[i] = shadows[i].GetComponent<MeshRenderer>();
             select_flag[i] = false;
             MR[i].material.EnableKeyword("_EMISSION");
-            fuses[i] = null;
+            if(fuses[i]==null)
+                fuses[i] = null;
         }
         this.gameObject.SetActive(false);
 

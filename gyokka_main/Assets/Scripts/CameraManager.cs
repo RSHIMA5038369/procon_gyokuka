@@ -19,6 +19,7 @@ public class CameraManager : MonoBehaviour
     public GameObject hyouka;
     public GameObject reputation_pnl;
     public GameObject pre_pnl;
+    public TextMeshProUGUI TMPUGUI;
     // Start is called before the first frame update
     void Start()
     {
@@ -35,7 +36,6 @@ public class CameraManager : MonoBehaviour
             //haigou.gameObject.SetActive(false);
             //hyouka.gameObject.SetActive(false);
         }
-        
     }
 
     // Update is called once per frame
@@ -46,45 +46,45 @@ public class CameraManager : MonoBehaviour
         RaycastHit hit;
         if(Physics.Raycast(camera_ray,out hit, Mathf.Infinity, otherplayermask))
         {
+            
             switch (hit.collider.tag)
             {
                 case "button":
                     MoveCanvas.transform.Find("On" + hit.collider.tag + "Canvas").gameObject.SetActive(true);
-                    Debug.Log("button_hit");
-                    TextMeshProUGUI TMPUGUI=null;
-                    foreach (var tmp in hit.collider.gameObject.GetComponentsInChildren<TextMeshProUGUI>())
-                        TMPUGUI = tmp;
+                    //foreach (var tmp in hit.collider.gameObject.GetComponentsInChildren<TextMeshProUGUI>())
+                    //    TMPUGUI = tmp;
                     switch (hit.collider.name)
                     {
                         case "StartScene":
                             TMPUGUI.text = "ƒ^ƒCƒgƒ‹‚ÉˆÚ“®‚·‚é";
                             break;
                         case "Scene_Making":
-                            TMPUGUI.text = "‰Î–ò”z‡H’ö‚ÉˆÚ“®‚·‚é";
+                            TMPUGUI.text = "‰Î–ò”z‡‚ÌH’ö‚ÖˆÚ“®‚·‚é";
                             break;
                         case "Scene_Mixing":
-                            TMPUGUI.text = "‘¢—±H’ö‚ÉˆÚ“®‚·‚é";
+                            TMPUGUI.text = "‘¢—±‚ÌH’ö‚ÖˆÚ“®‚·‚é";
                             break;
                         case "Scene_Putting":
-                            TMPUGUI.text = "‹Ê‚ßH’ö‚ÉˆÚ“®‚·‚é";
+                            TMPUGUI.text = "‹Ê‚ß‚ÌH’ö‚ÖˆÚ“®‚·‚é";
                             break;
                         case "Scene_Pasting":
-                            TMPUGUI.text = "‹Ê“\‚èH’ö‚ÉˆÚ“®‚·‚é";
+                            TMPUGUI.text = "‹Ê“\‚è‚ÌH’ö‚ÖˆÚ“®‚·‚é";
                             break;
                         case "Scene_StarMine":
-                            TMPUGUI.text = "‘Å‚¿ã‚°H’ö‚ÉˆÚ“®‚·‚é";
+                            TMPUGUI.text = "‘Å‚¿ã‚°‚ÌH’ö‚ÖˆÚ“®‚·‚é";
                             break;
 
                     }
                     break;
                 default:
                     MoveCanvas.transform.Find("OnbuttonCanvas").gameObject.SetActive(false);
+                    TMPUGUI.text = "‚±‚ÌH’ö‚ÉˆÚ“®‚·‚é";
                     break;
             }
         }
         if (Physics.Raycast(camera_ray, out hit, Mathf.Infinity, selectmask))
         {
-            //Debug.Log("hit_name:" + hit.collider.name);
+            Debug.Log("hit_name:" + hit.collider.name);
             if (hit.collider.gameObject.tag == "select_shadow"&& !hit.collider.gameObject.transform.root.GetComponent<ShadowSelecter>().CheckHit(hit.collider.gameObject))
             {
                 //Debug.Log(hit.collider.name);

@@ -7,7 +7,17 @@ public class ExecutePreparation : MonoBehaviour
     public GameObject[] sphere_obj;
     public GameObject[] powder_obj;
     public GameObject[] spot;
-    
+    public GameObject[] p_fuses;
+    private FuseSelecter FS;
+    public MoveCamera MC;
+    public GameObject s_pos;
+    private void Start()
+    {
+        //MC.OnThumbsUp(s_pos);
+        FS = GameObject.Find("fuse_positions").GetComponent<FuseSelecter>();
+        //Execute();
+    }
+
     public void Execute()
     {
         for(int i = 0; i < spot.Length; i++)
@@ -48,6 +58,10 @@ public class ExecutePreparation : MonoBehaviour
                     }
                 }
             }
+        }
+        for(int i=0;i<FS.fuses.Length;i++)
+        {
+            FS.fuses[i] = p_fuses[i];
         }
     }
 }

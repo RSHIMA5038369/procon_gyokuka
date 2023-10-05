@@ -10,11 +10,13 @@ public class SetOffFireworks : MonoBehaviour
     private Vector3 pre_pos=Vector3.zero;
     private bool is_connecting = false;
     private DayController DC;
+    public PlaceAssistant[] PA;
     public float delay_time=0.5f;
     // Start is called before the first frame update
     void Awake()
     {
         FS = GameObject.Find("fuse_positions").GetComponent<FuseSelecter>();
+        PA = GameObject.Find("shadow_positions").GetComponentsInChildren<PlaceAssistant>();
         subCameraPos = GameObject.Find("subCamera");
         DC = GameObject.Find("Directional Light").GetComponent<DayController>();
     }
@@ -35,7 +37,7 @@ public class SetOffFireworks : MonoBehaviour
         is_connecting = true;
         for (int i = 0; i < FS.fuses.Length; i++)
         {
-            if (FS.fuses[i] == null)
+            if (FS.fuses[i] == null||PA[i].place_obj==null)
             {
                 is_connecting = false;
                 break;
@@ -43,7 +45,7 @@ public class SetOffFireworks : MonoBehaviour
         }
         if (is_connecting)
         {
-            DC.ChangeNight();
+            //DC.ChangeNight();
         }
     }
     private void OnTriggerEnter(Collider other)

@@ -42,6 +42,7 @@ TagManager:
   - scroll_panel
   - dry
   - executor
+  - start_button
   layers:
   - Default
   - TransparentFX

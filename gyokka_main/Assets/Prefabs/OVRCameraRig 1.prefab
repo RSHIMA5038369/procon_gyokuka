@@ -675,6 +675,7 @@ MonoBehaviour:
   hyouka: {fileID: 0}
   reputation_pnl: {fileID: 0}
   pre_pnl: {fileID: 0}
+  TMPUGUI: {fileID: 3229720108315287226}
 --- !u!114 &2931418173550460813
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3723,6 +3724,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: OnbuttonCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 7139739046056144808, guid: 0324440efe83e064d881f615c4d5d6a7, type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7139739046056144808, guid: 0324440efe83e064d881f615c4d5d6a7, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7139739046056144811, guid: 0324440efe83e064d881f615c4d5d6a7, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -3793,7 +3802,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7139739046056144811, guid: 0324440efe83e064d881f615c4d5d6a7, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 58.1
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 7139739046056144811, guid: 0324440efe83e064d881f615c4d5d6a7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -3807,6 +3816,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7139739046271477519, guid: 0324440efe83e064d881f615c4d5d6a7, type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7139739047297090147, guid: 0324440efe83e064d881f615c4d5d6a7, type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0324440efe83e064d881f615c4d5d6a7, type: 3}
 --- !u!224 &3229720107991651856 stripped
@@ -3814,3 +3831,14 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7139739046056144811, guid: 0324440efe83e064d881f615c4d5d6a7, type: 3}
   m_PrefabInstance: {fileID: 5748624498260638139}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &3229720108315287226 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7139739046271477505, guid: 0324440efe83e064d881f615c4d5d6a7, type: 3}
+  m_PrefabInstance: {fileID: 5748624498260638139}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
