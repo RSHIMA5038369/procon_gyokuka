@@ -7,7 +7,7 @@ public class CatchController : MonoBehaviour
     public GameObject catchobj;
     public bool catchflag = false;
     public bool rotationflag = true;
-    private Transform firststate;
+    //private Transform firststate;
     private GloveController[] GC=new GloveController[2];
     public GameObject parentobj;
     private void Start()
@@ -15,7 +15,7 @@ public class CatchController : MonoBehaviour
         var obj = GameObject.FindGameObjectsWithTag("Player");
         for (int i = 0; i < 2; i++)
             GC[i] = obj[i].GetComponent<GloveController>();
-        firststate = catchobj.transform;
+        //firststate = catchobj.transform;
     }
     private void OnTriggerStay(Collider other)
     {
@@ -58,29 +58,35 @@ public class CatchController : MonoBehaviour
             }
             if(GC[i].motiontype=="release"&&GC[i].grabObj == catchobj)
             {
+                var g_obj = GC[i].grabObj;
                 Debug.Log("unpair");
-                if (GC[i].grabObj.tag == "fire_sphere" || GC[i].grabObj.tag == "inside_sphere")
-                {
+                //if (GC[i].grabObj.tag == "fire_sphere" || GC[i].grabObj.tag == "inside_sphere")
+                //{
 
-                    foreach (var rb in parentobj?.GetComponentsInChildren<Rigidbody>())
-                        rb.isKinematic = false;
-                }
-                else if (GC[i].grabObj.GetComponent<Rigidbody>() != null)
-                {
-                    GC[i].grabObj.GetComponent<Rigidbody>().isKinematic = false;
-                }
+                //    foreach (var rb in parentobj?.GetComponentsInChildren<Rigidbody>())
+                //        rb.isKinematic = false;
+                //}
+                //else if (GC[i].grabObj.GetComponent<Rigidbody>() != null)
+                //{
+                //    GC[i].grabObj.GetComponent<Rigidbody>().isKinematic = false;
+                //}
 
 
-                GC[i].grabObj.transform.parent = null;
+                //GC[i].grabObj.transform.parent = null;
                 if (GC[i].grabObj.GetComponent<fakerigidbody>() != null)
                 {
                     //Debug.Log("fake");
                     GC[i].grabObj.GetComponent<fakerigidbody>().ToGround();
                 }
                 GC[i].grabObj = null;
-                catchobj.transform.position = firststate.position;
-                catchobj.transform.rotation = firststate.rotation;
-                Destroy(catchobj.GetComponent<TrackToObject>());
+                Destroy(g_obj.GetComponent<TrackToObject>());
+                if(g_obj.TryGetComponent<ResetByRelease>(out var RBR))
+                {
+                    RBR.MoveToFirst();
+                }
+                //catchobj.transform.position = firststate.position;
+                //catchobj.transform.rotation = firststate.rotation;
+                
             }
         }
     }

@@ -16,7 +16,7 @@ public class OtamaController : MonoBehaviour
     public bool is_coroutine = false;
     public float density=1.6f; //g/cm^3
     public bool require_dry = false;
-
+    public bool skip_dry = false;
 
     private void Awake()
     {
@@ -41,20 +41,25 @@ public class OtamaController : MonoBehaviour
             if (inside_kiln == true&&carryobj.activeSelf==true&&LC.is_rotating==true)
             {
                 if (require_dry == true)
-                    return;
-                if(GEC_flag==false)
                 {
-                    GEC_flag = true;
-                    GEC.PhaseChange();
+                    carryobj.SetActive(false);
+                    return;
                 }
+                    
+                //if(GEC_flag==false&&GEC!=null)
+                //{
+                //    GEC_flag = true;
+                //    GEC.PhaseChange();
+                //}
                 for (int i = 0; i < kilnparent.transform.childCount; i++)
                 {
                     kilnparent.transform.GetChild(i).transform.localScale += 0.01f * Vector3.one;
                 }
-                require_dry = true;
+                if(skip_dry==false)
+                    require_dry = true;
                 
             }
-            carryobj.SetActive(false);
+            
             
             
             

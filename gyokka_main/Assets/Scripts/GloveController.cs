@@ -259,6 +259,8 @@ public class GloveController : MonoBehaviour
         }
         if (motiontype == "release" && grabObj != null)
         {
+            if (grabObj.layer != CatchableLayer)
+                return;
             if(!grabObj.TryGetComponent<TrackToObject>(out var PBR))
             {
                 grabObj = null;

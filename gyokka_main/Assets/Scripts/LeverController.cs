@@ -23,7 +23,7 @@ public class LeverController : MonoBehaviour
         {
             kiln.transform.Rotate(0, 2.0f, 0, Space.Self);
             is_rotating = true;
-            if(GEC_flag==false)
+            if(GEC_flag== false&&GEC != null)
             {
                 GEC_flag = true;
                 GEC.PhaseChange();

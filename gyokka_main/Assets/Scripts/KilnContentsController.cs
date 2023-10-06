@@ -11,6 +11,7 @@ public class KilnContentsController : MonoBehaviour
     private GameEventController GEC;
     private bool GEC_flag=false;
     public CatchController CC;
+    private Vector3 offset=new Vector3(0,-1.75f,0);
 
     private void Start()
     {
@@ -47,7 +48,7 @@ public class KilnContentsController : MonoBehaviour
             other.gameObject.layer = LayerMask.NameToLayer("IgnoreObject");
             //Debug.Log("layer:" + (LayerMask.NameToLayer("Default")));
             other.gameObject.transform.SetParent(parentObj.transform);
-            if(GEC_flag==false)
+            if(GEC_flag==false && GEC != null)
             {
                 GEC_flag = true;
                 GEC.PhaseChange();
@@ -70,7 +71,7 @@ public class KilnContentsController : MonoBehaviour
         }
         else if (other.gameObject.transform.root.gameObject == parentObj.gameObject.transform.root.gameObject && LC.is_rotating == true)
         {
-            other.gameObject.transform.position = this.transform.position;
+            other.gameObject.transform.position = this.transform.position+offset;
         }
 
     }
