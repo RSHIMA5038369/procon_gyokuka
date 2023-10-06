@@ -49,7 +49,7 @@ public class MoveCamera : MonoBehaviour
         }
         while (Camera.main.transform.root.position!=other.transform.position)
         {
-            //Debug.Log("time:" + time);
+            Debug.Log("time:" + time);
             Camera.main.transform.root.position = Vector3.Lerp(Camera.main.transform.root.position, other.transform.position,time);
             time += Time.deltaTime;
             yield return null;

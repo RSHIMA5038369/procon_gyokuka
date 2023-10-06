@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class ExecutePreparation : MonoBehaviour
 {
+    public bool IsDemo = true;
     public GameObject[] sphere_obj;
     public GameObject[] powder_obj;
     public GameObject[] spot;
@@ -13,9 +14,10 @@ public class ExecutePreparation : MonoBehaviour
     public GameObject s_pos;
     private void Start()
     {
-        //MC.OnThumbsUp(s_pos);
+        
         FS = GameObject.Find("fuse_positions").GetComponent<FuseSelecter>();
-        //Execute();
+        if(IsDemo)
+            StartCoroutine(delay_start());
     }
 
     public void Execute()
@@ -63,5 +65,11 @@ public class ExecutePreparation : MonoBehaviour
         {
             FS.fuses[i] = p_fuses[i];
         }
+    }
+    IEnumerator delay_start()
+    {
+        yield return new WaitForSeconds(1);
+        MC.OnThumbsUp(s_pos);
+        Execute();
     }
 }
