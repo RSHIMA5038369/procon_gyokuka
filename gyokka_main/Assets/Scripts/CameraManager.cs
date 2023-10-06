@@ -81,6 +81,11 @@ public class CameraManager : MonoBehaviour
                     TMPUGUI.text = "‚±‚ÌH’ö‚ÉˆÚ“®‚·‚é";
                     break;
             }
+            if (hit.collider.gameObject.layer == 1 << LayerMask.NameToLayer("Reputation"))
+            {
+                MoveCanvas.transform.Find("On" + hit.collider.tag + "Canvas").gameObject.SetActive(true);
+                TMPUGUI.text = "‚±‚ÌH’ö‚ÉˆÚ“®‚·‚é";
+            }
         }
         if (Physics.Raycast(camera_ray, out hit, Mathf.Infinity, selectmask))
         {
