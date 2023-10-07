@@ -2,6 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using XCharts.Runtime;
+using System.IO;
+using System;
 
 public class result : MonoBehaviour
 {
@@ -17,8 +20,18 @@ public class result : MonoBehaviour
     int[] yellow = new int[10] { 50, 15, 0, 0, 15, 0, 15, 0, 0, 5 };
     int[] blue = new int[10] { 63, 0, 12, 0, 8, 0, 0, 0, 12, 5 };
     int[] green = new int[10] { 20, 16, 0, 16, 6, 0, 0, 37, 0, 5 };
+    string[] substance_name = new string[10] { "過塩素酸カリウム","マグナリウム", "ポリ塩化ビニル", "塩化ゴム", "フェノールレジン", "炭酸ストロンチウム", "シュウ酸ナトリウム", "硝酸バリウム", "酸化銅", "みじん粉"};
     bool flag = true;
     public float elapsedTime;
+    public GameObject radarchart;
+    private static DateTime UnixEpoch = new DateTime(1970, 1, 1, 0, 0, 0, 0);
+
+    [SerializeField]
+    public class Composition
+    {
+        public string[] names;
+        public int[] ratio_powders;
+    }
 
     // Start is called before the first frame update
     void OnEnable()
@@ -49,19 +62,22 @@ public class result : MonoBehaviour
 
     private IEnumerator DelayCoroutine()
     {
-
+        
         yield return new WaitForSeconds(1);
 
         for (int i = 0; i < 10; i++)
         {
-            
+            int par1_num = 0;
 
             //Debug.Log("child name" + par1.transform.GetChild(count).transform.name);
-            if(ME.totalweight!=0)
-                par1.transform.GetChild(i).gameObject.GetComponent<TextMeshProUGUI>().text = ((int)((ME.kayakuamount[i]/ME.totalweight)*100)).ToString();
+            if (ME.totalweight != 0)
+            {
+                par1.transform.GetChild(i).gameObject.GetComponent<TextMeshProUGUI>().text = ((int)((ME.kayakuamount[i] / ME.totalweight) * 100)).ToString();
+                par1_num = ((int)((ME.kayakuamount[i] / ME.totalweight) * 100));
+            }
             else
                 par1.transform.GetChild(i).gameObject.GetComponent<TextMeshProUGUI>().text = "0";
-            buf[0, i] = (int)((ME.kayakuamount[i] / ME.totalweight) * 100);
+            buf[0, i] = par1_num;
 
             switch (cflag)
             {
@@ -107,6 +123,59 @@ public class result : MonoBehaviour
             point.gameObject.GetComponent<TextMeshProUGUI>().text = j.ToString();
             j++;
         }
+        var RC = radarchart.GetComponent<RadarChart>();
+        SerieData data = new SerieData();
+        RC.series[0].data[0].data[0] = (100 - subtract / count);
+        RC.series[0].data[0].data[1] = 10;//time
+        RC.series[0].data[0].data[2] = 100-count;//火薬を落とした数と反比例させる
+        radarchart.SetActive(true);
+        SaveCompositionFunction();
+        Debug.Log(":" + RC.series[0].data[0].GetData(0));
     }
 
+    private void SaveCompositionFunction()
+    {
+        int[] num_powders = new int[10];
+        for(int i=0;i< num_powders.Length; i++)
+        {
+            num_powders[i] = (int)buf[0, i];
+        }
+        Composition comp = new Composition();
+        comp.names = substance_name;
+        comp.ratio_powders = num_powders;
+        SaveCompositionData(comp, GetUnixTime(DateTime.Now).ToString());
+
+    }
+
+    
+
+    // DateTimeからUnixTimeへ変換
+    public static long GetUnixTime(DateTime dateTime)
+    {
+        return (long)(dateTime - UnixEpoch).TotalSeconds;
+    }
+
+    public void SaveCompositionData(Composition co, string name)
+    {
+        StreamWriter writer;
+
+        string jsonstr = JsonUtility.ToJson(co);
+
+        writer = new StreamWriter(Application.dataPath + "/Compositions/" + name + ".json", false);
+        writer.Write(jsonstr);
+        writer.Flush();
+        writer.Close();
+        Debug.Log("Saved");
+    }
+
+    public Composition LoadCompositionData(string name)
+    {
+        string datastr = "";
+        StreamReader reader;
+        reader = new StreamReader(Application.dataPath + "/Compositions/" + name + ".json");
+        datastr = reader.ReadToEnd();
+        reader.Close();
+        Debug.Log("Loaded");
+        return JsonUtility.FromJson<Composition>(datastr);
+    }
 }
