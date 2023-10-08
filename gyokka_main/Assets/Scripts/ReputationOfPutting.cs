@@ -55,7 +55,12 @@ public class ReputationOfPutting : MonoBehaviour
 		//}
 		oldSeconds = seconds;
 	}
-	public void Reputation()
+    private void OnEnable()
+    {
+		Reputation();
+    }
+
+    public void Reputation()
 	{
 		reputation_obj.SetActive(true);
 		pre_repu.SetActive(false);

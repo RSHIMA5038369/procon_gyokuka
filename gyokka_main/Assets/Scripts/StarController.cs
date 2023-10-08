@@ -12,9 +12,9 @@ public class StarController : MonoBehaviour
     public int phase=0;
     void Start()
     {
-        //GetComponent<MeshRenderer>().material.color = color_changes[phase];
+        GetComponent<MeshRenderer>().material.color = color_changes[phase];
         TR = this.GetComponent<TrailRenderer>();
-        //TR.material.color= color_changes[phase];
+        TR.material.color= color_changes[phase];
     }
     private void FixedUpdate()
     {

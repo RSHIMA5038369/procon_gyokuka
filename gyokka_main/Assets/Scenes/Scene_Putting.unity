@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.18028378, g: 0.22571412, b: 0.30692285, a: 1}
+  m_IndirectSpecularColor: {r: 0.18028352, g: 0.22571376, b: 0.30692244, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -1610,8 +1610,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u7DD1"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 5400ba31276b7864097704a5d811765c, type: 2}
-  m_sharedMaterial: {fileID: 1519840872796049678, guid: 5400ba31276b7864097704a5d811765c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3203,7 +3203,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 802589176}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e104203005402204badfd0a21952cb6f, type: 3}
   m_Name: 
@@ -4571,8 +4571,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u9752"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 5400ba31276b7864097704a5d811765c, type: 2}
-  m_sharedMaterial: {fileID: 1519840872796049678, guid: 5400ba31276b7864097704a5d811765c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5028,8 +5028,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u8D64"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 5400ba31276b7864097704a5d811765c, type: 2}
-  m_sharedMaterial: {fileID: 1519840872796049678, guid: 5400ba31276b7864097704a5d811765c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5731,6 +5731,7 @@ MonoBehaviour:
   hyouka: {fileID: 0}
   reputation_pnl: {fileID: 802589176}
   pre_pnl: {fileID: 0}
+  TMPUGUI: {fileID: 0}
 --- !u!1 &1376930154 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 100536142521797225, guid: cae1cf946366e6f459e1df8e47ff4628, type: 3}
@@ -9561,6 +9562,7 @@ MonoBehaviour:
   is_coroutine: 0
   density: 1.6
   require_dry: 0
+  skip_dry: 0
 --- !u!4 &1945837406 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1733240391642905561, guid: cae1cf946366e6f459e1df8e47ff4628, type: 3}
@@ -11710,7 +11712,7 @@ PrefabInstance:
       objectReference: {fileID: 5718148501509560495, guid: 9f7293cf23bd3e240b1c639322616b8b, type: 3}
     - target: {fileID: 1669527156691339904, guid: 188f3be0537a9444795998de3e6b1194, type: 3}
       propertyPath: auto_putting
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1669527156691339904, guid: 188f3be0537a9444795998de3e6b1194, type: 3}
       propertyPath: add_angles.Array.size
