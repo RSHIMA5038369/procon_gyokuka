@@ -19,6 +19,9 @@ public class CatchController : MonoBehaviour
     }
     private void OnTriggerStay(Collider other)
     {
+        //Debug.Log("this:" + this.gameObject.name);
+        if (other.gameObject.transform.root != GC[0].transform.root)
+            return;
         //Debug.Log("other:" + other.gameObject.name);
         for(int i=0;i<2;i++)
         {

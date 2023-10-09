@@ -8,6 +8,8 @@ public class ExecutePreparation : MonoBehaviour
     public GameObject[] sphere_obj;
     public GameObject[] powder_obj;
     public GameObject[] spot;
+    public GameObject tutu;
+    public PlaceAssistant PA;
     public GameObject[] p_fuses;
     private FuseSelecter FS;
     public MoveCamera MC;
@@ -16,8 +18,14 @@ public class ExecutePreparation : MonoBehaviour
     {
         
         FS = GameObject.Find("fuse_positions").GetComponent<FuseSelecter>();
-        if(IsDemo)
+        if (IsDemo)
+        {
+            tutu.transform.position = new Vector3(-23.64f, 0.91f, -8.203f);
+            tutu.transform.rotation = Quaternion.identity;
+            PA.place_obj = tutu;
             StartCoroutine(delay_start());
+        }
+            
     }
 
     public void Execute()
@@ -32,7 +40,7 @@ public class ExecutePreparation : MonoBehaviour
                 {
                     var TTO = powder_obj[j]?.GetComponent<TrackToObject>();
                     var TTO_s = sphere_obj[j]?.GetComponent<TrackToObject>();
-                    if (IObj.uchiage_gun_powder == null&&TTO?.VirtualParent.gameObject.layer!=(1<<LayerMask.NameToLayer("Catchable"))&&p==false&&powder_obj[j]!=null)
+                    if (IObj.uchiage_gun_powder == null&&TTO?.VirtualParent.gameObject.layer!=LayerMask.NameToLayer("Catchable")&&p==false&&powder_obj[j]!=null)
                     {
                         ////Debug.Log("spot:" + spot[i].name + powder_obj[j].name);
                         //if (powder_obj[j].transform.parent != null)
@@ -48,7 +56,7 @@ public class ExecutePreparation : MonoBehaviour
                         powder_obj[j] = null;
                         p = true;
                     }
-                    if (IObj.firesphere == null && TTO_s?.VirtualParent.gameObject.layer != (1 << LayerMask.NameToLayer("Catchable"))&&s==false && sphere_obj[j] != null)
+                    if (IObj.firesphere == null && TTO_s?.VirtualParent.gameObject.layer !=LayerMask.NameToLayer("Catchable")&&s==false && sphere_obj[j] != null)
                     {
                         foreach (var rb in sphere_obj[j].transform.GetComponentsInChildren<Rigidbody>())
                         {
@@ -61,10 +69,14 @@ public class ExecutePreparation : MonoBehaviour
                 }
             }
         }
-        for(int i=0;i<FS.fuses.Length;i++)
+        if (IsDemo)
         {
-            FS.fuses[i] = p_fuses[i];
+            for (int i = 0; i < FS.fuses.Length; i++)
+            {
+                FS.fuses[i] = p_fuses[i];
+            }
         }
+        
     }
     IEnumerator delay_start()
     {

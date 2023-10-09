@@ -5,6 +5,7 @@ using Manus.Haptics;
 using UnityEngine;
 using System.IO;
 using Manus;
+using UnityEngine.SceneManagement;
 
 public class GloveController : MonoBehaviour
 {
@@ -43,7 +44,8 @@ public class GloveController : MonoBehaviour
     private Ray camera_ray;
     private GameObject FirstPos;
     private bool slide_flag = false;
-
+    private bool putting_scene = false;
+    private float d_threshold=0.001f;
     [System.Serializable]
     public class Motion
     {
@@ -55,6 +57,10 @@ public class GloveController : MonoBehaviour
     private void Awake()
     {
         FirstPos = GameObject.Find("FirstPos");
+        if (SceneManager.GetActiveScene().name == "Scene_Putting")
+        {
+            putting_scene = true;
+        }
     }
     void Start()
     {
@@ -253,15 +259,53 @@ public class GloveController : MonoBehaviour
 
     private void HandFunction()
     {
-        if(grabObj==null)
+        if(grabObj==null&&putting_scene==true)
         {
-            var centerpos = grabfingers[0].transform.position - grabfingers[grabfingers.Length - 1].transform.position;
+            var thum_to_index = grabfingers[0].transform.position - grabfingers[grabfingers.Length - 1].transform.position;
+            var center_pos = grabfingers[grabfingers.Length - 1].transform.position + thum_to_index / 2;
+            var distance = Vector3.Dot(thum_to_index, thum_to_index);
+            //Debug.Log("distance:" + distance);
+            if (distance <= d_threshold)
+            {
+                var min = Mathf.Infinity;
+                foreach (var g in GameObject.FindGameObjectsWithTag("gun_powder"))
+                {
+                    var d = center_pos - g.transform.position;
+                    if(min>Vector3.Dot(d,d)&& Vector3.Dot(d, d) <= d_threshold&&g.transform.root.tag!="fire_sphere")
+                    {
+                        //Debug.Log("grab_update");
+                        grabObj = g;
+                        min = Vector3.Dot(d, d);
+                    }
+                }
+                if (grabObj != null)
+                {
+                    grabObj.transform.position = center_pos;
+                    var TTG = grabObj.AddComponent<TrackToObject>();
+                    TTG.RegisterParent(ORObject.transform);
+                    if (grabObj.tag == "fire_sphere")
+                    {
+                        foreach (var rb in grabObj.GetComponentsInChildren<Rigidbody>())
+                            rb.isKinematic = true;
+
+                    }
+                    else if (grabObj.GetComponent<Rigidbody>() != null && grabObj.tag != "tuka")
+                    {
+                        grabObj.GetComponent<Rigidbody>().isKinematic = true;
+                    }
+                }
+            }
         }
         if (motiontype == "release" && grabObj != null)
         {
-            if (grabObj.layer != CatchableLayer)
+            
+            if (grabObj.layer != LayerMask.NameToLayer("Catchable"))
+            {
+                //Debug.Log("layer_grab:" + grabObj.layer);
+                //Debug.Log("layer:" + (LayerMask.NameToLayer("Catchable")));
                 return;
-            if(!grabObj.TryGetComponent<TrackToObject>(out var PBR))
+            }
+            if (!grabObj.TryGetComponent<TrackToObject>(out var PBR))
             {
                 grabObj = null;
                 return;

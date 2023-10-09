@@ -20,6 +20,7 @@ public class CameraManager : MonoBehaviour
     public GameObject reputation_pnl;
     public GameObject pre_pnl;
     public TextMeshProUGUI TMPUGUI;
+    private GameObject OnbuttonCanvas;
     // Start is called before the first frame update
     void Start()
     {
@@ -36,21 +37,41 @@ public class CameraManager : MonoBehaviour
             //haigou.gameObject.SetActive(false);
             //hyouka.gameObject.SetActive(false);
         }
+        OnbuttonCanvas = MoveCanvas.transform.Find("OnbuttonCanvas").gameObject;
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
+        
     }
 
     // Update is called once per frame
     void FixedUpdate()
     {
-        //if(tutorial.gameObject.activeSelf)
-        camera_ray= new Ray(Camera.main.transform.position, Camera.main.transform.forward);
-        RaycastHit hit;
-        if(Physics.Raycast(camera_ray,out hit, Mathf.Infinity, otherplayermask))
+        if (Input.GetKeyDown(KeyCode.Escape))
         {
-            
+            if (Cursor.visible == false)
+            {
+                Cursor.visible = true;
+                Cursor.lockState = CursorLockMode.None;
+            }
+            else
+            {
+                Cursor.visible = false;
+                Cursor.lockState = CursorLockMode.Locked;
+            }
+
+        }
+        //if(tutorial.gameObject.activeSelf)
+        camera_ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
+        RaycastHit hit;
+        if(OnbuttonCanvas.activeSelf==true)
+            OnbuttonCanvas.SetActive(false);
+        if (Physics.Raycast(camera_ray,out hit, Mathf.Infinity, otherplayermask))
+        {
+            Debug.Log("hit_collider:" + hit.collider.gameObject.name);
             switch (hit.collider.tag)
             {
                 case "button":
-                    MoveCanvas.transform.Find("On" + hit.collider.tag + "Canvas").gameObject.SetActive(true);
+                    OnbuttonCanvas.SetActive(true);
                     //foreach (var tmp in hit.collider.gameObject.GetComponentsInChildren<TextMeshProUGUI>())
                     //    TMPUGUI = tmp;
                     switch (hit.collider.name)
@@ -73,19 +94,22 @@ public class CameraManager : MonoBehaviour
                         case "Scene_StarMine":
                             TMPUGUI.text = "ë≈Çøè„Ç∞ÇÃçHíˆÇ÷à⁄ìÆÇ∑ÇÈ";
                             break;
+                        case "Reputation":
+                            TMPUGUI.text = "ï]âøÇµÇƒÇ‡ÇÁÇ§";
+                            break;
 
                     }
                     break;
                 default:
-                    MoveCanvas.transform.Find("OnbuttonCanvas").gameObject.SetActive(false);
+                    //MoveCanvas.transform.Find("OnbuttonCanvas").gameObject.SetActive(false);
                     TMPUGUI.text = "Ç±ÇÃçHíˆÇ…à⁄ìÆÇ∑ÇÈ";
                     break;
             }
-            if (hit.collider.gameObject.layer == 1 << LayerMask.NameToLayer("Reputation"))
-            {
-                MoveCanvas.transform.Find("On" + hit.collider.tag + "Canvas").gameObject.SetActive(true);
-                TMPUGUI.text = "Ç±ÇÃçHíˆÇ…à⁄ìÆÇ∑ÇÈ";
-            }
+            //if (hit.collider.gameObject.layer == 1 << LayerMask.NameToLayer("Reputation"))
+            //{
+            //    OnbuttonCanvas.SetActive(true);
+            //    TMPUGUI.text = "Ç±ÇÃçHíˆÇ…à⁄ìÆÇ∑ÇÈ";
+            //}
         }
         if (Physics.Raycast(camera_ray, out hit, Mathf.Infinity, selectmask))
         {

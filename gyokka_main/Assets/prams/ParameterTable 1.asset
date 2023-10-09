@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f03ec48febf84464cb61d5232187ea60, type: 3}
+  m_Name: ParameterTable 1
+  m_EditorClassIdentifier: 
+  substance: "\u904E\u5869\u7D20\u9178\u30AB\u30EA\u30A6\u30E0"
+  formula: KClO4
+  OB: 0.462
+  molar_mass: 138.5
+  density: 2.52
+  melting_point: 570
+  enthalpy: -432.6

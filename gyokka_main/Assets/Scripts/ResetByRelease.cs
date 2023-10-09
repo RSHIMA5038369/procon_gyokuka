@@ -6,6 +6,9 @@ public class ResetByRelease : MonoBehaviour
 {
     Vector3 first_pos;
     Quaternion first_rot;
+    public bool reset_pos = true;
+    public bool reset_rot = true;
+
 
     // Start is called before the first frame update
     void Start()
@@ -15,8 +18,10 @@ public class ResetByRelease : MonoBehaviour
     }
     public void MoveToFirst()
     {
-        this.transform.position = first_pos;
-        this.transform.rotation = first_rot;
+        if(reset_pos)
+            this.transform.position = first_pos;
+        if(reset_rot)
+            this.transform.rotation = first_rot;
         if(this.TryGetComponent<Rigidbody>(out var rb))
         {
             rb.isKinematic = true;

@@ -27,10 +27,10 @@ public class IncludeObjects : MonoBehaviour
             lineR.SetPosition(1, this.gameObject.transform.GetChild(1).position);
             lineR.material.color = fuse_material;
         }
-        if(Input.GetKeyDown(KeyCode.Space))
-        {
-            OnFire();
-        }
+        //if(Input.GetKeyDown(KeyCode.Space))
+        //{
+        //    OnFire();
+        //}
     }
 
 

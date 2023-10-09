@@ -59,10 +59,10 @@ public class OtamaController : MonoBehaviour
                     require_dry = true;
                 
             }
-            
-            
-            
-            
+            carryobj.SetActive(false);
+
+
+
         }
     }
 

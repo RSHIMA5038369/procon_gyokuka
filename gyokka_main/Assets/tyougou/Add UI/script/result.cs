@@ -69,7 +69,7 @@ public class result : MonoBehaviour
         {
             int par1_num = 0;
 
-            //Debug.Log("child name" + par1.transform.GetChild(count).transform.name);
+            Debug.Log("kayaku_num:" + ME.kayakuamount[i]);
             if (ME.totalweight != 0)
             {
                 par1.transform.GetChild(i).gameObject.GetComponent<TextMeshProUGUI>().text = ((int)((ME.kayakuamount[i] / ME.totalweight) * 100)).ToString();

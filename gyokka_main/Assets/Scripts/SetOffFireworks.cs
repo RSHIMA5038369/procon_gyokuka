@@ -12,6 +12,7 @@ public class SetOffFireworks : MonoBehaviour
     private DayController DC;
     public PlaceAssistant[] PA;
     public float delay_time=0.5f;
+    public bool enable_space_key = false;
     // Start is called before the first frame update
     void Awake()
     {
@@ -46,6 +47,17 @@ public class SetOffFireworks : MonoBehaviour
         if (is_connecting)
         {
             //DC.ChangeNight();
+        }
+        if (Input.GetKeyDown(KeyCode.Space)&&enable_space_key==true)
+        {
+            for (int i = 0; i < FS.fuses.Length; i++)
+            {
+                if (fuse == FS.fuses[i])
+                {
+                    StartCoroutine(SetOff(i));
+                    return;
+                }
+            }
         }
     }
     private void OnTriggerEnter(Collider other)

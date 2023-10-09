@@ -55,10 +55,10 @@ public class ReputationOfPutting : MonoBehaviour
 		//}
 		oldSeconds = seconds;
 	}
-    private void OnEnable()
-    {
-		Reputation();
-    }
+  //  private void OnEnable()
+  //  {
+		//Reputation();
+  //  }
 
     public void Reputation()
 	{
@@ -95,8 +95,8 @@ public class ReputationOfPutting : MonoBehaviour
 				putting++;
             }
         }
-
-		putting -= auto_total;
+		total += auto_total;
+		//putting -= auto_total;
 		put_txt.text = putting.ToString();
 		int percent = (int)((float)putting / total * 100);
 		if (percent < 0 || percent > 100)
