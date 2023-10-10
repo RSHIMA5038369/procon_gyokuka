@@ -20,11 +20,13 @@ public class result : MonoBehaviour
     int[] yellow = new int[10] { 50, 15, 0, 0, 15, 0, 15, 0, 0, 5 };
     int[] blue = new int[10] { 63, 0, 12, 0, 8, 0, 0, 0, 12, 5 };
     int[] green = new int[10] { 20, 16, 0, 16, 6, 0, 0, 37, 0, 5 };
-    string[] substance_name = new string[10] { "過塩素酸カリウム","マグナリウム", "ポリ塩化ビニル", "塩化ゴム", "フェノールレジン", "炭酸ストロンチウム", "シュウ酸ナトリウム", "硝酸バリウム", "酸化銅", "みじん粉"};
+    int[] order = new int[10] { 3, 1, 1, 1, 1, 2, 2, 3, 3, 4 };
+    string[] substance_name = new string[10] { "過塩素酸カリウム", "マグナリウム", "ポリ塩化ビニル", "塩化ゴム", "フェノールレジン", "炭酸ストロンチウム", "シュウ酸ナトリウム", "硝酸バリウム", "酸化銅", "みじん粉" };
     bool flag = true;
     public float elapsedTime;
     public GameObject radarchart;
     private static DateTime UnixEpoch = new DateTime(1970, 1, 1, 0, 0, 0, 0);
+    public TimeCount TC;
 
     [SerializeField]
     public class Composition
@@ -62,7 +64,7 @@ public class result : MonoBehaviour
 
     private IEnumerator DelayCoroutine()
     {
-        
+        var total_time = TC.minute * 60 + TC.seconds;
         yield return new WaitForSeconds(1);
 
         for (int i = 0; i < 10; i++)
@@ -123,11 +125,22 @@ public class result : MonoBehaviour
             point.gameObject.GetComponent<TextMeshProUGUI>().text = j.ToString();
             j++;
         }
+        int dif_count = 0;
+        for(int i = 1; i < ME.kayaku_order.Count; i++)
+        {
+            var dif = ME.kayaku_order[i] - ME.kayaku_order[i - 1];
+            if (dif < 0)
+            {
+                dif_count++;
+            }
+        }
+
+
         var RC = radarchart.GetComponent<RadarChart>();
         SerieData data = new SerieData();
         RC.series[0].data[0].data[0] = (100 - subtract / count);
-        RC.series[0].data[0].data[1] = 10;//time
-        RC.series[0].data[0].data[2] = 100-count;//火薬を落とした数と反比例させる
+        RC.series[0].data[0].data[1] = 100-total_time/180;//time
+        RC.series[0].data[0].data[2] = 100-dif_count*10;//順番
         radarchart.SetActive(true);
         SaveCompositionFunction();
         Debug.Log(":" + RC.series[0].data[0].GetData(0));

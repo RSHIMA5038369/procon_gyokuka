@@ -81,7 +81,7 @@ public class ExecutePreparation : MonoBehaviour
     IEnumerator delay_start()
     {
         yield return new WaitForSeconds(1);
-        MC.OnThumbsUp(s_pos);
+        //MC.OnThumbsUp(s_pos);
         Execute();
     }
 }

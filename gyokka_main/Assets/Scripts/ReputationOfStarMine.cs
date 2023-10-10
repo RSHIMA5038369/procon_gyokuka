@@ -11,7 +11,6 @@ public class ReputationOfStarMine : MonoBehaviour
 	private float seconds;
 	//@‘O‚ÌUpdate‚Ì‚Ì•b”
 	private float oldSeconds;
-	private Measurements ME;
 	[SerializeField]
 	private TextMeshProUGUI minutes_txt;
 	[SerializeField]

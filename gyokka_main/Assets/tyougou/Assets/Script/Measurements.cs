@@ -28,7 +28,9 @@ public class Measurements : MonoBehaviour
     bool flag = false;
     public float angle_threshold=0.7f;
     public float[] kayakuamount = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+    public List<int> kayaku_order=new List<int>();
     public int kayaku_index = -1;
+    private int pre_kayaku_index = -1;
 
     private void Awake()
     {
@@ -84,7 +86,11 @@ public class Measurements : MonoBehaviour
     {
         
         if(limitweight >= weight)
-            weight++;
+        {
+            weight=limitweight;
+            Debug.Log("wight++:" + weight);
+        }
+            
 
         Debug.Log("wight="+weight);
         Debug.Log("limitwight =" + limitweight);
@@ -151,6 +157,10 @@ public class Measurements : MonoBehaviour
     {
         if (Vector3.Dot(Vector3.down, this.transform.forward) > angle_threshold && weight > 0)
         {
+            if(pre_kayaku_index!=kayaku_index)
+            {
+                kayaku_order.Add(kayaku_index);
+            }
             //bouru.transform.rotation = Quaternion.Euler(90, 90, 45);
             //effectList[0].Play();
             switch (tags)
@@ -171,7 +181,7 @@ public class Measurements : MonoBehaviour
                     effectList[4].Play();
                     break;
             }
-
+            Debug.Log("limit_weight_Me:" + limitweight+",weight:"+weight);
             kayakuamount[kayaku_index]++;
             totalweight++;
             weight--;
@@ -182,9 +192,13 @@ public class Measurements : MonoBehaviour
                 foreach (ParticleSystem pl in effectList)
                 {
                     pl.Stop();
+                    limitweight=0;
                 }
 
             }
+
+            if (limitweight < 0)
+                limitweight = 0;
 
 
         }

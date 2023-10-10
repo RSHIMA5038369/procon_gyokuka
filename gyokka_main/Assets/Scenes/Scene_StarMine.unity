@@ -11546,7 +11546,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1504041039566398116, guid: f5ab1ee7f4ecfcf4bbb0e5b469060af6, type: 3}
       propertyPath: m_RootOrder
-      value: 76
+      value: 74
       objectReference: {fileID: 0}
     - target: {fileID: 1504041039566398116, guid: f5ab1ee7f4ecfcf4bbb0e5b469060af6, type: 3}
       propertyPath: m_LocalScale.x
@@ -22002,7 +22002,7 @@ MonoBehaviour:
   fuse: {fileID: 1434416698}
   PA: []
   delay_time: 3
-  enable_space_key: 1
+  enable_space_key: 0
 --- !u!54 &1779840596
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -26923,7 +26923,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2041033008
 Transform:
   m_ObjectHideFlags: 0
@@ -26937,7 +26937,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 74
+  m_RootOrder: 75
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2041033009
 MonoBehaviour:
@@ -27152,7 +27152,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7139739046056144808, guid: 0324440efe83e064d881f615c4d5d6a7, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7139739046056144811, guid: 0324440efe83e064d881f615c4d5d6a7, type: 3}
       propertyPath: m_Pivot.x
@@ -29106,7 +29106,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 7703742039638872229, guid: 0359ba7a2c84ac44eba10dd8db9e83ca, type: 3}
       propertyPath: m_RootOrder
-      value: 75
+      value: 76
       objectReference: {fileID: 0}
     - target: {fileID: 7703742039638872229, guid: 0359ba7a2c84ac44eba10dd8db9e83ca, type: 3}
       propertyPath: m_LocalPosition.x

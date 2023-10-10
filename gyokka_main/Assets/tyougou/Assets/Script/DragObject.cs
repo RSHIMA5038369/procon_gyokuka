@@ -117,50 +117,50 @@ public class DragObject : MonoBehaviour {
                     break;
                 case "pori":
                     powderList[1].Play();
-                    kayakuamount[1] += plus_amount;
-                    ME.kayaku_index = 1;
-
-                    break;
-                case "sutorontiumu":
-                    powderList[1].Play();
                     kayakuamount[2] += plus_amount;
                     ME.kayaku_index = 2;
 
                     break;
+                case "sutorontiumu":
+                    powderList[1].Play();
+                    kayakuamount[5] += plus_amount;
+                    ME.kayaku_index = 5;
+
+                    break;
                 case "natoriumu":
                     powderList[1].Play();
-                    kayakuamount[3] += plus_amount;
+                    kayakuamount[6] += plus_amount;
                     ME.kayaku_index = 3;
 
                     break;
                 case "bariumu":
                     powderList[1].Play();
-                    kayakuamount[4] += plus_amount;
-                    ME.kayaku_index = 4;
-
-                    break;
-                case "gomu":
-                    powderList[2].Play();
-                    kayakuamount[5] += plus_amount;
-                    ME.kayaku_index = 5;
-
-                    break;
-                case "rejinn":
-                    powderList[2].Play();
-                    kayakuamount[6] += plus_amount;
-                    ME.kayaku_index = 6;
-
-                    break;
-                case "dou":
-                    powderList[3].Play();
                     kayakuamount[7] += plus_amount;
                     ME.kayaku_index = 7;
 
                     break;
-                case "pink":
-                    powderList[4].Play();
+                case "gomu":
+                    powderList[2].Play();
+                    kayakuamount[3] += plus_amount;
+                    ME.kayaku_index = 3;
+
+                    break;
+                case "rejinn":
+                    powderList[2].Play();
+                    kayakuamount[4] += plus_amount;
+                    ME.kayaku_index = 4;
+
+                    break;
+                case "dou":
+                    powderList[3].Play();
                     kayakuamount[8] += plus_amount;
                     ME.kayaku_index = 8;
+
+                    break;
+                case "pink":
+                    powderList[4].Play();
+                    kayakuamount[9] += plus_amount;
+                    ME.kayaku_index = 9;
 
                     break;
                 case "yellow":
@@ -171,14 +171,14 @@ public class DragObject : MonoBehaviour {
                     break;
                 case "green":
                     powderList[6].Play();
-                    kayakuamount[10] += plus_amount;
-                    ME.kayaku_index = 10;
+                    kayakuamount[9] += plus_amount;
+                    ME.kayaku_index = 9;
 
                     break;
                 case "magunariumu":
                     powderList[7].Play();
-                    kayakuamount[11] += plus_amount;
-                    ME.kayaku_index = 11;
+                    kayakuamount[1] += plus_amount;
+                    ME.kayaku_index = 1;
 
                     break;
             }
@@ -229,76 +229,77 @@ public class DragObject : MonoBehaviour {
        
         
 
-        if (showobj.activeSelf == true) {
-            if (speed > 250 && amount>0) {
-                switch (tags)
-                {
-                    case "kariumu":
-                        powderList[8].Play();
-                        kayakuamount[0]++;
-                        ei = 8;
-                        break;
-                    case "pori":
-                        powderList[8].Play();
-                        kayakuamount[1]++;
-                        ei = 8;
-                        break;
-                    case "sutorontiumu":
-                        powderList[8].Play();
-                        kayakuamount[2]++;
-                        ei = 8;
-                        break;
-                    case "natoriumu":
-                        powderList[8].Play();
-                        kayakuamount[3]++;
-                        ei = 8;
-                        break;
-                    case "bariumu":
-                        powderList[8].Play();
-                        kayakuamount[4]++;
-                        ei = 8;
-                        break;
-                    case "gomu":
-                        powderList[9].Play();
-                        kayakuamount[5]++;
-                        ei = 9;
-                        break;
-                    case "rejinn":
-                        powderList[9].Play();
-                        kayakuamount[6]++;
-                        ei = 9;
-                        break;
-                    case "dou":
-                        powderList[10].Play();
-                        kayakuamount[7]++;
-                        ei = 10;
-                        break;
-                    case "pink":
-                        powderList[11].Play();
-                        kayakuamount[8]++;
-                        ei = 11;
-                        break;
-                    case "yellow":
-                        powderList[12].Play();
-                        kayakuamount[9]++;
-                        ei = 12;
-                        break;
-                    case "green":
-                        powderList[13].Play();
-                        kayakuamount[10]++;
-                        ei = 13;
-                        break;
-                    case "magunariumu":
-                        powderList[14].Play();
-                        kayakuamount[11]++;
-                        ei = 14;
-                        break;
-                }
-                amount--;
-                limitweight++;
-            }
-            powderList[ei].Stop();
-        }
+        //if (showobj.activeSelf == true) {
+        //    if (speed > 250 && amount>0) {
+        //        switch (tags)
+        //        {
+        //            case "kariumu":
+        //                powderList[8].Play();
+        //                kayakuamount[0]++;
+        //                ei = 8;
+        //                break;
+        //            case "pori":
+        //                powderList[8].Play();
+        //                kayakuamount[1]++;
+        //                ei = 8;
+        //                break;
+        //            case "sutorontiumu":
+        //                powderList[8].Play();
+        //                kayakuamount[2]++;
+        //                ei = 8;
+        //                break;
+        //            case "natoriumu":
+        //                powderList[8].Play();
+        //                kayakuamount[3]++;
+        //                ei = 8;
+        //                break;
+        //            case "bariumu":
+        //                powderList[8].Play();
+        //                kayakuamount[4]++;
+        //                ei = 8;
+        //                break;
+        //            case "gomu":
+        //                powderList[9].Play();
+        //                kayakuamount[5]++;
+        //                ei = 9;
+        //                break;
+        //            case "rejinn":
+        //                powderList[9].Play();
+        //                kayakuamount[6]++;
+        //                ei = 9;
+        //                break;
+        //            case "dou":
+        //                powderList[10].Play();
+        //                kayakuamount[7]++;
+        //                ei = 10;
+        //                break;
+        //            case "pink":
+        //                powderList[11].Play();
+        //                kayakuamount[8]++;
+        //                ei = 11;
+        //                break;
+        //            case "yellow":
+        //                powderList[12].Play();
+        //                kayakuamount[9]++;
+        //                ei = 12;
+        //                break;
+        //            case "green":
+        //                powderList[13].Play();
+        //                kayakuamount[10]++;
+        //                ei = 13;
+        //                break;
+        //            case "magunariumu":
+        //                powderList[14].Play();
+        //                kayakuamount[11]++;
+        //                ei = 14;
+        //                break;
+        //        }
+        //        amount--;
+        //        limitweight++;
+        //    }
+        //    powderList[ei].Stop();
+        //}
+
         //Debug.Log("amount="+amount);
 
 

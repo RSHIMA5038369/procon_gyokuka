@@ -8,17 +8,23 @@ public class CalcSpectrum : MonoBehaviour
     float R, G, B;
     float[] Spectrum;
     float k;
-    float[] color_matching_function_x;
-    float[] color_matching_function_y;
-    float[] color_matching_function_z;
+    public ColorMatchingFunctions cie_matching_functions;
+
+    //private void Start()
+    //{
+    //    for (int i = 0; i < cie_matching_functions.cie_datas.Length;i++)
+    //    {
+    //        Debug.Log("X:" + cie_matching_functions.cie_datas[i].X);
+    //    }
+    //}
 
     public void calc_spectrum()
     {
-        for(int i = 380; i <= 780; i++)
+        for(int i = 0; i <= 390; i++)
         {
-            X += Spectrum[i] * color_matching_function_x[i];
-            Y += Spectrum[i] * color_matching_function_y[i];
-            Z += Spectrum[i] * color_matching_function_z[i];
+            X += Spectrum[i] * cie_matching_functions.cie_datas[i].X;
+            Y += Spectrum[i] * cie_matching_functions.cie_datas[i].Y;
+            Z += Spectrum[i] * cie_matching_functions.cie_datas[i].Z;
         }
         X *= k;
         Y *= k;
