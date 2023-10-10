@@ -17,7 +17,8 @@ public class SceneChanger : MonoBehaviour
     public void Change_Scene(string scene_name)
     {
         //　ロード画面UIをアクティブにする
-        //loadUI.SetActive(true);
+        if(loadUI!=null)
+            loadUI.SetActive(true);
 
         //　コルーチンを開始
         StartCoroutine("LoadData",scene_name);
@@ -30,8 +31,11 @@ public class SceneChanger : MonoBehaviour
         //　読み込みが終わるまで進捗状況をスライダーの値に反映させる
         while (!async.isDone)
         {
-            //var progressVal = Mathf.Clamp01(async.progress / 0.9f);
-            //slider.value = progressVal;
+            if (loadUI != null)
+            {
+                var progressVal = Mathf.Clamp01(async.progress / 0.9f);
+                slider.value = progressVal;
+            }
             yield return null;
         }
     }

@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class ExecutePreparation : MonoBehaviour
 {
-    public bool IsDemo = true;
+    public GameObject IsDemo_obj;
     public GameObject[] sphere_obj;
     public GameObject[] powder_obj;
     public GameObject[] spot;
@@ -18,7 +18,7 @@ public class ExecutePreparation : MonoBehaviour
     {
         
         FS = GameObject.Find("fuse_positions").GetComponent<FuseSelecter>();
-        if (IsDemo)
+        if (IsDemo_obj.activeSelf==true)
         {
             tutu.transform.position = new Vector3(-23.64f, 0.91f, -8.203f);
             tutu.transform.rotation = Quaternion.identity;
@@ -69,7 +69,7 @@ public class ExecutePreparation : MonoBehaviour
                 }
             }
         }
-        if (IsDemo)
+        if (IsDemo_obj.activeSelf==true)
         {
             for (int i = 0; i < FS.fuses.Length; i++)
             {

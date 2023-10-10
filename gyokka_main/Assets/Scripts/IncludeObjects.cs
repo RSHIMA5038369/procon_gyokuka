@@ -8,6 +8,8 @@ public class IncludeObjects : MonoBehaviour
     public GameObject uchiage_gun_powder;
     private LineRenderer lineR;
     private Color fuse_material;
+    public AudioClip sound;
+    private AudioSource audioSource;
 
     private void Start()
     {
@@ -38,6 +40,9 @@ public class IncludeObjects : MonoBehaviour
     {
         if (firesphere == null || uchiage_gun_powder == null)
             return;
+        audioSource = this.GetComponent<AudioSource>();
+        if(audioSource!=null&&audioSource.enabled!=false)
+            audioSource.PlayOneShot(sound);
         Destroy(firesphere.GetComponent<TrackToObject>());
         Debug.Log("firesphere:" + firesphere.name);
         var rb = firesphere.GetComponent<Rigidbody>();

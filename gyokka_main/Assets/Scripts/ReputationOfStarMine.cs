@@ -28,7 +28,7 @@ public class ReputationOfStarMine : MonoBehaviour
 		minute = 0;
 		seconds = 0f;
 		oldSeconds = 0f;
-		ME = GameObject.FindWithTag("bouru").GetComponent<Measurements>();
+		//ME = GameObject.FindWithTag("bouru").GetComponent<Measurements>();
 		reputation_obj = this.transform.Find("reputation").gameObject;
 	}
 
