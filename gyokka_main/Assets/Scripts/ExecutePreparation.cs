@@ -69,13 +69,13 @@ public class ExecutePreparation : MonoBehaviour
                 }
             }
         }
-        if (IsDemo_obj.activeSelf==true)
-        {
-            for (int i = 0; i < FS.fuses.Length; i++)
-            {
-                FS.fuses[i] = p_fuses[i];
-            }
-        }
+        //if (IsDemo_obj.activeSelf==true)
+        //{
+        //    for (int i = 0; i < FS.fuses.Length; i++)
+        //    {
+        //        FS.fuses[i] = p_fuses[i];
+        //    }
+        //}
         
     }
     IEnumerator delay_start()

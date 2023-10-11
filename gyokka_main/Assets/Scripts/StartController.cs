@@ -10,6 +10,9 @@ public class StartController : MonoBehaviour
     private MeshRenderer[] start_buttons;
     private Color noselectmaterial;
     public Collider ignore_ray;
+    public SceneChanger SC;
+    public GameObject Quit_obj;
+    public GameObject Start_obj;
     // Start is called before the first frame update
     void Start()
     {
@@ -43,13 +46,22 @@ public class StartController : MonoBehaviour
                             this.gameObject.SetActive(false);
                             break;
                         case "howto":
+                            SC.Change_Scene(hit.collider.gameObject.name);
                             break;
                         case "quit":
-                            #if UNITY_EDITOR
-                                                        UnityEditor.EditorApplication.isPlaying = false;//ゲームプレイ終了
-                            #else
+                            Quit_obj.SetActive(true);
+                            this.gameObject.SetActive(false);
+                            break;
+                        case "yes":
+#if UNITY_EDITOR
+                            UnityEditor.EditorApplication.isPlaying = false;//ゲームプレイ終了
+#else
                                                         Application.Quit();//ゲームプレイ終了
-                            #endif
+#endif
+                            break;
+                        case "no":
+                            Start_obj.SetActive(true);
+                            this.gameObject.SetActive(false);
                             break;
                     }
                 }
