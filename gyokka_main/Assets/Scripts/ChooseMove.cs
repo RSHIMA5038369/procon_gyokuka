@@ -23,6 +23,24 @@ public class ChooseMove : MonoBehaviour
     public GameObject[] UI_panels;
     public bool IsAction=false;
 
+    private void Start()
+    {
+        if (UI_panels.Length > 0)
+        {
+            if(UI_panels[explanation_panel_num].activeSelf==false)
+            {
+                for(int i = 0; i < UI_panels.Length; i++)
+                {
+                    if(UI_panels[i].activeSelf==true)
+                    {
+                        explanation_panel_num = i;
+                        return;
+                    }
+                }
+            }
+        }   
+    }
+
     IEnumerator rt1()
     {
         int i = 0;

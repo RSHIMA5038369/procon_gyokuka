@@ -9,7 +9,7 @@ public class StartController : MonoBehaviour
     public Color selectmaterial;
     private MeshRenderer[] start_buttons;
     private Color noselectmaterial;
-    public Collider ignore_ray;
+    public Collider[] ignore_ray;
     public SceneChanger SC;
     public GameObject Quit_obj;
     public GameObject Start_obj;
@@ -19,7 +19,8 @@ public class StartController : MonoBehaviour
         selectmask = 1 << LayerMask.NameToLayer("Selectable");
         start_buttons = this.GetComponentsInChildren<MeshRenderer>();
         noselectmaterial = start_buttons[0].material.color;
-        ignore_ray.enabled = false;
+        for(int i=0;i<ignore_ray.Length;i++)
+            ignore_ray[i].enabled = false;
     }
 
     // Update is called once per frame
@@ -42,7 +43,8 @@ public class StartController : MonoBehaviour
                     switch (hit.collider.name)
                     {
                         case "select":
-                            ignore_ray.enabled = true;
+                            for (int i = 0; i < ignore_ray.Length; i++)
+                                ignore_ray[i].enabled = true;
                             this.gameObject.SetActive(false);
                             break;
                         case "howto":
