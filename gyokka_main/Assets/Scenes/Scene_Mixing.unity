@@ -40501,6 +40501,18 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2123852200996082286, guid: b2532e8998a902447b54be67548182d2, type: 3}
+      propertyPath: m_text
+      value: "\u53F3\u306B\u3042\u308B\u305F\u3089\u3044\u3092\u63B4\u3093\u3067\u4E2D\u306E\u83DC\u7A2E\u3092\u7AAF\u306E\u4E2D\u306B\u5165\u308C\u307E\u3057\u3087\u3046"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2123852200996082286, guid: b2532e8998a902447b54be67548182d2, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 3c6bb7c50125b0c43ab571001eb16c95, type: 2}
+    - target: {fileID: 2123852200996082286, guid: b2532e8998a902447b54be67548182d2, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 8356927141817246465, guid: 3c6bb7c50125b0c43ab571001eb16c95, type: 2}
     - target: {fileID: 5548324029638749622, guid: b2532e8998a902447b54be67548182d2, type: 3}
       propertyPath: m_Layer
       value: 0
