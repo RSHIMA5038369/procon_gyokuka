@@ -3,6 +3,7 @@ import csv
 import random
 import itertools
 import os
+import pickle
 
 with open('data/ColorMatchingFunctions.csv') as f:
             reader=csv.reader(f)
@@ -48,7 +49,7 @@ class Composition_Data:
     def __init__(self):
         pass
 
-    # data: (len(data), h, w)
+    #
     def load_data(self, save_file, data, normalize=True):
  
         # save_fileがなければデータセットを作成, あればデータを読み込む
@@ -121,9 +122,14 @@ class Composition_Data:
                 tmp_list=[R,G,B]
                 tmp_list.extend(comp)
                 self.csv_list.append(tmp_list)
-        f = open('data/compositions_dataset.csv', 'w', newline='')
-        w = csv.writer(f)
-        w.writerows(self.csv_list)
+        
+        print(self.csv_list[0:10][0])
+        # f = open(savefile, 'w', newline='')
+        # w = csv.writer(f)
+        # w.writerows(self.csv_list)
+        # self.dataset={"R":np.array(csv_list[]),"G","B","KClO4","Mg","PVC","CR","FR","SrCO3","(COONa)2","Ba(NO3)2","CuCl","mPowder"}
+        # with open(savefile, 'wb') as f:
+        #     pickle.dump(self.dataset, f)
         print("success")
         
 

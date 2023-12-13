@@ -27,15 +27,15 @@ def cnn(input_shape):
     return model
  
 # 以下3つは出力層で用いるカスタム関数
-# sigmoidの場合は回転角度が0~360になるようデータセットを作る
+# sigmoidの場合は回転角度が0~100になるようデータセットを作る
 def custom_sigmoid(x):
-    return K.sigmoid(x) * 360
+    return K.sigmoid(x) * 100
  
 def custom_softsign(x):
-    return K.softsign(x) * 180
+    return K.softsign(x) * 100
  
 def custom_tanh(x):
-    return K.tanh(x) * 180
+    return K.tanh(x) * 100
  
 def get_huber_loss_fn(**huber_loss_kwargs):
     def custom_huber_loss(y_true, y_pred):
@@ -70,7 +70,8 @@ def plot_history(hist):
  
  
 if __name__ == '__main__':
-    INPUT_SHAPE = (28, 28, 1)  # 入力サイズ
+    print("Num GPUs Available: ", len(tf.config.list_physical_devices('GPU')))
+    INPUT_SHAPE = (1, 3)  # 入力サイズ
     model = cnn(INPUT_SHAPE)
  
     (x_train, y_train), (x_test, y_test) = mnist.load_data() #need
@@ -85,29 +86,29 @@ if __name__ == '__main__':
                                               x_test,    # pklファイルがあれば[],としても可
                                               normalize=True)
  
-    x_train, x_test = x_train.reshape((len(x_train), 28, 28, 1)), x_test.reshape((len(x_test), 28, 28, 1)) #need
+    # x_train, x_test = x_train.reshape((len(x_train), 28, 28, 1)), x_test.reshape((len(x_test), 28, 28, 1)) #need
  
-    # モデルのコンパイルと学習
-    # tensorflow2.xではloss=tf.keras.losses.Huber(delta=3.0)が使用できる
-    model.compile(optimizer='Adam',
-                  loss=get_huber_loss_fn(delta=3.0),
-                  metrics=['mean_absolute_error'])
+    # # モデルのコンパイルと学習
+    # # tensorflow2.xではloss=tf.keras.losses.Huber(delta=3.0)が使用できる
+    # model.compile(optimizer='Adam',
+    #               loss=get_huber_loss_fn(delta=3.0),
+    #               metrics=['mean_absolute_error'])
  
-    result = model.fit(x_train, y_train, batch_size=1024, epochs=100,
-                       validation_split=0.2,
-                       callbacks=[EarlyStopping(monitor='val_loss', patience=5)],
-                       verbose=1)
+    # result = model.fit(x_train, y_train, batch_size=1024, epochs=100,
+    #                    validation_split=0.2,
+    #                    callbacks=[EarlyStopping(monitor='val_loss', patience=5)],
+    #                    verbose=1)
  
-    model.save('./model/inverse_composition_model.h5')
+    # model.save('./model/inverse_composition_model.h5')
  
-    score = model.evaluate(x_test, y_test, verbose=0)
-    print("Test loss: ", score[0])
-    print("Test mae: ", score[1])
+    # score = model.evaluate(x_test, y_test, verbose=0)
+    # print("Test loss: ", score[0])
+    # print("Test mae: ", score[1])
  
-    y_pred_train = np.ravel(model.predict(x_train))
-    y_pred_test = np.ravel(model.predict(x_test))
-    print('accuracy(less than ±5 degrees)')
-    print(acc(y_train, y_pred_train))
-    print(acc(y_test, y_pred_test))
-    # lossとMAEの推移をプロット
-    plot_history(result)
+    # y_pred_train = np.ravel(model.predict(x_train))
+    # y_pred_test = np.ravel(model.predict(x_test))
+    # print('accuracy(less than ±5 degrees)')
+    # print(acc(y_train, y_pred_train))
+    # print(acc(y_test, y_pred_test))
+    # # lossとMAEの推移をプロット
+    # plot_history(result)
