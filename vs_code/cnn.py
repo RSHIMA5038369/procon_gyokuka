@@ -7,15 +7,16 @@ from tensorflow.keras.layers import Flatten, Dense, Dropout, BatchNormalization
 from tensorflow.keras.callbacks import TensorBoard, EarlyStopping
 from tensorflow.keras import backend as K
 import CreateDataset as Datasets
+from sklearn.model_selection import train_test_split
  
  
-def cnn(input_shape):
+def cnn(input_shape,kernel_size=(3,3)):
     model = Sequential()
-    model.add(Conv2D(16, kernel_size=(3, 3), activation='relu',
+    model.add(Conv2D(16, kernel_size=kernel_size, activation='relu',
                      input_shape=input_shape))
-    model.add(Conv2D(32, (3, 3), activation='relu'))
-    model.add(MaxPooling2D(pool_size=(2, 2)))
-    model.add(Conv2D(64, (3, 3),activation='relu'))
+    model.add(Conv2D(32, kernel_size, activation='relu'))
+    #model.add(MaxPooling2D(pool_size=(2, 2)))
+    model.add(Conv2D(64, kernel_size,activation='relu'))
     model.add(Dropout(0.3))
     model.add(Flatten())
     model.add(Dense(500, activation='relu'))
@@ -27,7 +28,6 @@ def cnn(input_shape):
     return model
  
 # 以下3つは出力層で用いるカスタム関数
-# sigmoidの場合は回転角度が0~100になるようデータセットを作る
 def custom_sigmoid(x):
     return K.sigmoid(x) * 100
  
@@ -71,20 +71,29 @@ def plot_history(hist):
  
 if __name__ == '__main__':
     print("Num GPUs Available: ", len(tf.config.list_physical_devices('GPU')))
-    INPUT_SHAPE = (1, 3)  # 入力サイズ
-    model = cnn(INPUT_SHAPE)
+    INPUT_SHAPE = (1,1, 3)  # 入力サイズ
+    Kernel_size=(1,1)
+    model = cnn(INPUT_SHAPE,Kernel_size)
  
-    (x_train, y_train), (x_test, y_test) = mnist.load_data() #need
+    datasets=Datasets()
+    (train,test)=train_test_split(datasets.load_data('./data/compositions_dataset.csv'),test_size=0.2,shuffle=True)
+
+    # x_train, x_testではcsvファイルの1列目から2列目を，y_train, y_testでは3, 4列目のデータを活用
+    x_train = train.iloc[:, [0, 1]]
+    y_train = train.iloc[:, [2, 3]]
+
+    x_test = test.iloc[:, [0, 1]]
+    y_test = test.iloc[:, [2, 3]]
  
     # 事前にRotationImage()でデータセットを作成していれば, 実際にx_train, x_testは渡す必要はない
-    datasets=Datasets()
-    x_train, y_train = datasets.load_data('./data/compositions_dataset.csv',
-                                                x_train,    # pklファイルがあれば[],としても可
-                                                normalize=True)
+    
+    # x_train, y_train = datasets.load_data('./data/compositions_dataset.csv',
+    #                                             #x_train,    # pklファイルがあれば[],としても可
+    #                                             normalize=True)
  
-    x_test, y_test = datasets.load_data('./data/test_dataset.csv',
-                                              x_test,    # pklファイルがあれば[],としても可
-                                              normalize=True)
+    # x_test, y_test = datasets.load_data('./data/test_dataset.csv',
+    #                                           #x_test,    # pklファイルがあれば[],としても可
+    #                                           normalize=True)
  
     # x_train, x_test = x_train.reshape((len(x_train), 28, 28, 1)), x_test.reshape((len(x_test), 28, 28, 1)) #need
  

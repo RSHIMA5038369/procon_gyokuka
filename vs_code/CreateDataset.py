@@ -4,6 +4,8 @@ import random
 import itertools
 import os
 import pickle
+import pandas as pd
+import io
 
 with open('data/ColorMatchingFunctions.csv') as f:
             reader=csv.reader(f)
@@ -50,15 +52,17 @@ class Composition_Data:
         pass
 
     #
-    def load_data(self, save_file, data, normalize=True):
+    def load_data(self, save_file, normalize=False):
  
         # save_fileがなければデータセットを作成, あればデータを読み込む
         if not os.path.exists(save_file):
             self.create_dataset(save_file, data)
         else:
             print('*** The file exists. ***')
-            with open(save_file, 'rb') as f:
-                self.dataset = pickle.load(f)
+            with open(save_file,'rb') as f:
+                return pd.read_csv(f)
+            # with open(save_file, 'rb') as f:
+            #     self.dataset = pickle.load(f)
  
         if normalize:
             # float32に変換して0~1の間になるよう正規化
