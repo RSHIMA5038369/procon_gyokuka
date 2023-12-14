@@ -66,7 +66,7 @@ public class CalcSpectrum : MonoBehaviour
                 float tmp = coordinate[j];
                 if (tmp == 0)
                 {
-                    tmp=
+                    //tmp=
                 }
                 coordinate[j] = colors[i+1]*coordinate[j]+colors[i]*coordinate[j]/colors[i] + colors[i + 1];
             }
