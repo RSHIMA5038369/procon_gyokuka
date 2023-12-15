@@ -8,7 +8,10 @@ from tensorflow.keras.callbacks import TensorBoard, EarlyStopping
 from tensorflow.keras import backend as K
 import CreateDataset as Datasets
 from sklearn.model_selection import train_test_split
- 
+from keras.models import Model
+from keras.layers import Input, Dense
+from keras.optimizers import Adam
+import time
  
 def cnn(input_shape,kernel_size=(3,3)):
     model = Sequential()
@@ -70,21 +73,138 @@ def plot_history(hist):
  
  
 if __name__ == '__main__':
-    print("Num GPUs Available: ", len(tf.config.list_physical_devices('GPU')))
-    INPUT_SHAPE = (1,1, 3)  # 入力サイズ
-    Kernel_size=(1,1)
-    model = cnn(INPUT_SHAPE,Kernel_size)
+    # INPUT_SHAPE = (1,1, 3)  # 入力サイズ
+    # Kernel_size=(1,1)
+    # model = cnn(INPUT_SHAPE,Kernel_size)
  
-    datasets=Datasets()
+    datasets=Datasets.Composition_Data()
     (train,test)=train_test_split(datasets.load_data('./data/compositions_dataset.csv'),test_size=0.2,shuffle=True)
 
-    # x_train, x_testではcsvファイルの1列目から2列目を，y_train, y_testでは3, 4列目のデータを活用
-    x_train = train.iloc[:, [0, 1]]
-    y_train = train.iloc[:, [2, 3]]
 
-    x_test = test.iloc[:, [0, 1]]
-    y_test = test.iloc[:, [2, 3]]
+    x_train = train.iloc[:, [0,1,2]]
+    y_train = train.iloc[:, [3,4,5,6,7,8,9,10,11,12]]
+
+    x_test = train.iloc[:, [0,1,2]]
+    y_test = train.iloc[:, [3,4,5,6,7,8,9,10,11,12]]
  
+    x_train=x_train/255
+    y_train=y_train/100
+
+    x_test=x_test/255
+    y_test=y_test/100
+
+    
+    # モデルの構築
+    # inputの数:R,G,B
+    inputs = Input(shape=(3,))
+
+    # 学習回数
+    epochs = 100
+    batch_size = 64
+
+    # ノード数
+    node = 64
+
+    x1 = Dense(node, activation='relu')(inputs)
+    x2 = Dense(node, activation='relu')(x1)
+    x3 = Dense(node, activation='relu')(x2)
+
+
+    x4 = Dense(node, activation='relu')(x3) # アウトプット直前の層
+    output1 = Dense(1, name='output1')(x4)
+
+    x5 = Dense(node, activation='relu')(x3) # アウトプット直前の層
+    output2 = Dense(1, name='output2')(x5)
+
+    x6 = Dense(node, activation='relu')(x3) # アウトプット直前の層
+    output3 = Dense(1, name='output3')(x6)
+
+    x7 = Dense(node, activation='relu')(x3) # アウトプット直前の層
+    output4 = Dense(1, name='output4')(x7)
+
+    x8 = Dense(node, activation='relu')(x3) # アウトプット直前の層
+    output5 = Dense(1, name='output5')(x8)
+
+    x9 = Dense(node, activation='relu')(x3) # アウトプット直前の層
+    output6 = Dense(1, name='output6')(x9)
+
+    x10 = Dense(node, activation='relu')(x3) # アウトプット直前の層
+    output7 = Dense(1, name='output7')(x10)
+
+    x11 = Dense(node, activation='relu')(x3) # アウトプット直前の層
+    output8 = Dense(1, name='output8')(x11)
+
+    x12 = Dense(node, activation='relu')(x3) # アウトプット直前の層
+    output9 = Dense(1, name='output9')(x12)
+
+    x13 = Dense(node, activation='relu')(x3) # アウトプット直前の層
+    output10 = Dense(1, name='output10')(x13)
+
+    model = Model(inputs=inputs, outputs=[output1, output2,output3,output4,output5,output6,output7,output8,output9,output10])
+
+    optimizer = Adam(lr=0.001, beta_1=0.9, beta_2=0.999)
+    model.compile(
+        optimizer=optimizer,
+        loss=['mse', 'mse','mse', 'mse','mse', 'mse','mse', 'mse','mse', 'mse']
+    )
+
+    # 学習オプション
+    history = model.fit(x_train, 
+                        {"output1":y_train.iloc[:, [0]], "output2":y_train.iloc[:, [1]],"output3":y_train.iloc[:, [2]],"output4":y_train.iloc[:, [3]],"output5":y_train.iloc[:, [4]],"output6":y_train.iloc[:, [5]], "output7":y_train.iloc[:, [6]],"output8":y_train.iloc[:, [7]],"output9":y_train.iloc[:, [8]],"output10":y_train.iloc[:, [9]]}, 
+                        epochs=epochs, 
+                        batch_size=batch_size, 
+                        validation_data=(x_test, {"output1":y_test.iloc[:, [0]], "output2":y_test.iloc[:, [1]],"output3":y_test.iloc[:, [2]],"output4":y_test.iloc[:, [3]],"output5":y_test.iloc[:, [4]],"output6":y_test.iloc[:, [5]], "output7":y_test.iloc[:, [6]],"output8":y_test.iloc[:, [7]],"output9":y_test.iloc[:, [8]],"output10":y_test.iloc[:, [9]]})
+    )
+
+    # 構築したモデルで予測
+    pred1, pred2 ,pred3,pred4, pred5 ,pred6,pred7, pred8 ,pred9,pred10 = model.predict(x_test)
+
+    preds=[pred1, pred2 ,pred3,pred4, pred5 ,pred6,pred7, pred8 ,pred9,pred10]
+    # Figureを追加
+    fig = plt.figure(figsize = (15, 10))
+
+    for i in range(10):
+        i=i+1
+        n=str(i)
+        # n = input('Enter display output_num : ')
+        # if n=='p':
+        #     break
+
+        o_loss='output'+n+'_loss'
+        vo_loss='val_'+o_loss
+        title='Loss_Output'+n
+        # Output1 ====================================================================
+        # 1×2 の1枚目に描画する
+        loss_graph1 = fig.add_subplot(2, 5, i)
+
+        # x,yに要素追加
+        loss1 = history.history[o_loss]
+        val_loss1 = history.history[vo_loss]
+        epochs1 = len(loss1)
+
+        # グラフ設定
+        loss_graph1.plot(range(epochs), loss1, marker='.', label='loss')
+        loss_graph1.plot(range(epochs), val_loss1, marker='.', label='val_loss')
+        loss_graph1.set_title(title, size = 10)
+        loss_graph1.legend(loc='best')
+        loss_graph1.grid()
+        loss_graph1.set_xlabel("epochs", size = 8, color = "r")
+        loss_graph1.set_ylabel("loss", size = 8, color = "r")
+    fig.show()
+    plt.waitforbuttonpress()
+
+    for i in range(10):
+        n=str(i+1)
+        yy1 = fig.add_subplot(2, 5, (i+1))
+
+        yy1.scatter(y_test.iloc[:, i], preds[i], c='blue', alpha=0.8)
+        # グラフ設定
+        yy1.set_title("observed_predicted"+n, size = 10)
+        yy1.grid()
+        yy1.set_xlabel("observed_data", size = 8, color = "r")
+        yy1.set_ylabel("predicted_data", size = 8, color = "r")
+    fig.show()
+    plt.waitforbuttonpress()
     # 事前にRotationImage()でデータセットを作成していれば, 実際にx_train, x_testは渡す必要はない
     
     # x_train, y_train = datasets.load_data('./data/compositions_dataset.csv',
