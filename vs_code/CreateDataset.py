@@ -93,25 +93,24 @@ class Composition_Data:
         B = 0.0052 * X - 0.0144 * Y + 1.0089 * Z
 
     def XYZ_To_sRGB(self,X,Y,Z):
-        global R,G,B
-        R= 3.241*X - 1.5374*Y - 0.4986*Z
-        G = -0.9692 * X +1.876 * Y + 0.0416 * Z
-        B = 0.0556 * X - 0.204 * Y + 1.0507 * Z
-        if R<=0.0031308:
-            R*=12.92
+        self.R= 3.241*X - 1.5374*Y - 0.4986*Z
+        self.G = -0.9692 * X +1.876 * Y + 0.0416 * Z
+        self.B = 0.0556 * X - 0.204 * Y + 1.0507 * Z
+        if self.R<=0.0031308:
+            self.R*=12.92
         else:
-            R=1.055*pow(R,1/2.4)-0.055
-        if G<=0.0031308:
-            G*=12.92
+            self.R=1.055*pow(self.R,1/2.4)-0.055
+        if self.G<=0.0031308:
+            self.G*=12.92
         else:
-            G=1.055*pow(G,1/2.4)-0.055
-        if B<=0.0031308:
-            B*=12.92
+            self.G=1.055*pow(self.G,1/2.4)-0.055
+        if self.B<=0.0031308:
+            self.B*=12.92
         else:
-            B=1.055*pow(B,1/2.4)-0.055
-        R*=255
-        G*=255
-        B*=255
+            self.B=1.055*pow(self.B,1/2.4)-0.055
+        self.R*=255
+        self.G*=255
+        self.B*=255
 
     def create_dataset(self,savefile,data):
         while len(self.csv_list)<=10000:
@@ -124,15 +123,21 @@ class Composition_Data:
             Z=1-X-Y
             self.XYZ_To_sRGB(X,Y,Z)
             #print(R,G,B)
-            if 0<=R<=255 and 0<=G<=255 and 0<=B<=255:
-                tmp_list=[R,G,B]
+            if 0<=self.R<=255 and 0<=self.G<=255 and 0<=self.B<=255:
+                for i in range(len(comp)):
+                    comp[i]=round(comp[i],4)
+                self.R=round(self.R,4)
+                self.G=round(self.G,4)
+                self.B=round(self.B,4)
+                #print(self.R)
+                tmp_list=[self.R,self.G,self.B]
                 tmp_list.extend(comp)
                 self.csv_list.append(tmp_list)
         
-        print(self.csv_list[0:10][0])
-        # f = open(savefile, 'w', newline='')
-        # w = csv.writer(f)
-        # w.writerows(self.csv_list)
+        #print(self.csv_list[0:10][0])
+        f = open(savefile, 'w', newline='')
+        w = csv.writer(f)
+        w.writerows(self.csv_list)
         # self.dataset={"R":np.array(csv_list[]),"G","B","KClO4","Mg","PVC","CR","FR","SrCO3","(COONa)2","Ba(NO3)2","CuCl","mPowder"}
         # with open(savefile, 'wb') as f:
         #     pickle.dump(self.dataset, f)
@@ -140,20 +145,20 @@ class Composition_Data:
         
 
 if __name__=='__main__':
-    C_D=Composition_Data()
+    #C_D=Composition_Data()
     #print("Num GPUs Available: ", len(tf.config.list_physical_devices('GPU')))
-    (train,test)=train_test_split(C_D.load_data('./data/compositions_dataset.csv'),test_size=0.2,shuffle=True)
+    # (train,test)=train_test_split(C_D.load_data('./data/compositions_dataset.csv'),test_size=0.2,shuffle=True)
 
-    # x_train, x_testではcsvファイルの1列目から2列目を，y_train, y_testでは3, 4列目のデータを活用
-    x_train = train.iloc[:, [0,1,2]]
-    y_train = train.iloc[:, [3,4,5,6,7,8,9,10,11,12]]
+    # # x_train, x_testではcsvファイルの1列目から2列目を，y_train, y_testでは3, 4列目のデータを活用
+    # x_train = train.iloc[:, [0,1,2]]
+    # y_train = train.iloc[:, [3,4,5,6,7,8,9,10,11,12]]
 
-    x_test = train.iloc[:, [0,1,2]]
-    y_test = train.iloc[:, [3,4,5,6,7,8,9,10,11,12]]
-    x_train=x_train/255
-    y_train=y_train/100
-    print(y_train)
-    # C_D=Composition_Data()
-    # data=[]
-    # C_D.create_dataset('data/compositions_dataset.csv',data)
+    # x_test = train.iloc[:, [0,1,2]]
+    # y_test = train.iloc[:, [3,4,5,6,7,8,9,10,11,12]]
+    # x_train=x_train/255
+    # y_train=y_train/100
+    # print(y_train)
+    C_D=Composition_Data()
+    data=[]
+    C_D.create_dataset('data/compositions_dataset.csv',data)
     

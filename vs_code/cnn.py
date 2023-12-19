@@ -12,6 +12,9 @@ from keras.models import Model
 from keras.layers import Input, Dense
 from keras.optimizers import Adam
 import time
+from tensorflow import keras
+import sys
+
  
 def cnn(input_shape,kernel_size=(3,3)):
     model = Sequential()
@@ -73,13 +76,22 @@ def plot_history(hist):
  
  
 if __name__ == '__main__':
+    predict=False
+    if predict:
+        model=keras.models.load_model('./model/inverse_composition_model.h5')
+        model.summary()
+        
+        rgb=[[200,0,0]]
+        result=model.predict(rgb)
+        # print(result)
+        print(result)
+        sys.exit()
     # INPUT_SHAPE = (1,1, 3)  # 入力サイズ
     # Kernel_size=(1,1)
     # model = cnn(INPUT_SHAPE,Kernel_size)
  
     datasets=Datasets.Composition_Data()
     (train,test)=train_test_split(datasets.load_data('./data/compositions_dataset.csv'),test_size=0.2,shuffle=True)
-
 
     x_train = train.iloc[:, [0,1,2]]
     y_train = train.iloc[:, [3,4,5,6,7,8,9,10,11,12]]
@@ -103,7 +115,7 @@ if __name__ == '__main__':
     batch_size = 64
 
     # ノード数
-    node = 64
+    node = 128
 
     x1 = Dense(node, activation='relu')(inputs)
     x2 = Dense(node, activation='relu')(x1)
@@ -143,6 +155,7 @@ if __name__ == '__main__':
     model = Model(inputs=inputs, outputs=[output1, output2,output3,output4,output5,output6,output7,output8,output9,output10])
 
     optimizer = Adam(lr=0.001, beta_1=0.9, beta_2=0.999)
+    #optimizer=tf.keras.optimizers.RMSprop()
     model.compile(
         optimizer=optimizer,
         loss=['mse', 'mse','mse', 'mse','mse', 'mse','mse', 'mse','mse', 'mse']
@@ -192,7 +205,7 @@ if __name__ == '__main__':
         loss_graph1.set_ylabel("loss", size = 8, color = "r")
     fig.show()
     plt.waitforbuttonpress()
-
+    #model.save('./model/inverse_composition_model.h5')
     for i in range(10):
         n=str(i+1)
         yy1 = fig.add_subplot(2, 5, (i+1))
@@ -205,6 +218,7 @@ if __name__ == '__main__':
         yy1.set_ylabel("predicted_data", size = 8, color = "r")
     fig.show()
     plt.waitforbuttonpress()
+    
     # 事前にRotationImage()でデータセットを作成していれば, 実際にx_train, x_testは渡す必要はない
     
     # x_train, y_train = datasets.load_data('./data/compositions_dataset.csv',
