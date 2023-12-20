@@ -68,8 +68,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u4E07\u904D\u306A\u304F\u8CBC\u308A\u4ED8\u3051\u7D42\u308F\u3063\u305F\u3089\u5F8C\u308D\u306B\u3042\u308B\u4E7E\u71E5\u30DC\u30BF\u30F3\u304B\u3089\u7389\u3092\u4E7E\u71E5\u3055\u305B\u307E\u3057\u3087\u3046\n\u3053\u308C\u3092\u8CBC\u308A\u4ED8\u3051\u308B\u3001\u4E7E\u304B\u3059\u3092\u4ECA\u56DE\u306F3\u56DE\u7E70\u308A\u8FD4\u3057\u307E\u3059"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e5461f565ff380246ae44909796456d3, type: 2}
-  m_sharedMaterial: {fileID: -389675001344675641, guid: e5461f565ff380246ae44909796456d3, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 3c6bb7c50125b0c43ab571001eb16c95, type: 2}
+  m_sharedMaterial: {fileID: 8356927141817246465, guid: 3c6bb7c50125b0c43ab571001eb16c95, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

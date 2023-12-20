@@ -106,7 +106,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u661F\u304C\u76EE\u6A19\u306E\u5927\u304D\u3055\u306B\u9054\u3057\u305F\u3089\u8A55\u4FA1\u3057\u3066\u3082\u3089\u3046\u30DC\u30BF\u30F3\u3092\u62BC\u3057\u3066\u3053\u306E\u5DE5\u7A0B\u3092\u8A55\u4FA1\u3057\u3066\u3082\u3089\u3044\u307E\u3057\u3087\u3046"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 3c6bb7c50125b0c43ab571001eb16c95, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -170,7 +170,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: -112.353775, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1001 &6443546159684851911

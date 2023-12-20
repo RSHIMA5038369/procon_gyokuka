@@ -68,7 +68,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30EC\u30D0\u30FC\u3092\u62BC\u3057\u3066\u7AAF\u3092\u56DE\u8EE2\u3055\u305B\u307E\u3057\u3087\u3046"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 5400ba31276b7864097704a5d811765c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 3c6bb7c50125b0c43ab571001eb16c95, type: 2}
   m_sharedMaterial: {fileID: 1519840872796049678, guid: 5400ba31276b7864097704a5d811765c, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -132,7 +132,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: -112.353775, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &3580633612113196499

@@ -7704,6 +7704,7 @@ MonoBehaviour:
   cflag: red
   elapsedTime: 0
   radarchart: {fileID: 0}
+  TC: {fileID: 0}
 --- !u!1 &7708905655011011967
 GameObject:
   m_ObjectHideFlags: 0
@@ -9076,6 +9077,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7139739046056144811, guid: 0324440efe83e064d881f615c4d5d6a7, type: 3}
       propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7139739046271477505, guid: 0324440efe83e064d881f615c4d5d6a7, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 3c6bb7c50125b0c43ab571001eb16c95, type: 2}
+    - target: {fileID: 7139739046271477505, guid: 0324440efe83e064d881f615c4d5d6a7, type: 3}
+      propertyPath: m_hasFontAssetChanged
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7139739046271477519, guid: 0324440efe83e064d881f615c4d5d6a7, type: 3}

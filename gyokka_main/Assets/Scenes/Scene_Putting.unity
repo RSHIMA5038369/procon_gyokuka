@@ -486,7 +486,7 @@ PrefabInstance:
     - target: {fileID: 737971519782708512, guid: cc4b9df38b050a840a523645845ad446, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: 5400ba31276b7864097704a5d811765c, type: 2}
+      objectReference: {fileID: 11400000, guid: 3c6bb7c50125b0c43ab571001eb16c95, type: 2}
     - target: {fileID: 737971519782708512, guid: cc4b9df38b050a840a523645845ad446, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 1
@@ -898,8 +898,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 5400ba31276b7864097704a5d811765c, type: 2}
-  m_sharedMaterial: {fileID: 1519840872796049678, guid: 5400ba31276b7864097704a5d811765c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1071,8 +1071,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 5400ba31276b7864097704a5d811765c, type: 2}
-  m_sharedMaterial: {fileID: 1519840872796049678, guid: 5400ba31276b7864097704a5d811765c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1728,8 +1728,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u7DD1"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 5400ba31276b7864097704a5d811765c, type: 2}
-  m_sharedMaterial: {fileID: 1519840872796049678, guid: 5400ba31276b7864097704a5d811765c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 3c6bb7c50125b0c43ab571001eb16c95, type: 2}
+  m_sharedMaterial: {fileID: 8356927141817246465, guid: 3c6bb7c50125b0c43ab571001eb16c95, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4442,7 +4442,7 @@ PrefabInstance:
     - target: {fileID: 737971519782708512, guid: cc4b9df38b050a840a523645845ad446, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: 5400ba31276b7864097704a5d811765c, type: 2}
+      objectReference: {fileID: 11400000, guid: 3c6bb7c50125b0c43ab571001eb16c95, type: 2}
     - target: {fileID: 737971519782708512, guid: cc4b9df38b050a840a523645845ad446, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 1
@@ -4616,7 +4616,7 @@ PrefabInstance:
     - target: {fileID: 737971519782708512, guid: cc4b9df38b050a840a523645845ad446, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: 5400ba31276b7864097704a5d811765c, type: 2}
+      objectReference: {fileID: 11400000, guid: 3c6bb7c50125b0c43ab571001eb16c95, type: 2}
     - target: {fileID: 737971519782708512, guid: cc4b9df38b050a840a523645845ad446, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 1
@@ -4700,8 +4700,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u9752"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 5400ba31276b7864097704a5d811765c, type: 2}
-  m_sharedMaterial: {fileID: 1519840872796049678, guid: 5400ba31276b7864097704a5d811765c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 3c6bb7c50125b0c43ab571001eb16c95, type: 2}
+  m_sharedMaterial: {fileID: 8356927141817246465, guid: 3c6bb7c50125b0c43ab571001eb16c95, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5075,7 +5075,7 @@ PrefabInstance:
     - target: {fileID: 737971519782708512, guid: cc4b9df38b050a840a523645845ad446, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: 5400ba31276b7864097704a5d811765c, type: 2}
+      objectReference: {fileID: 11400000, guid: 3c6bb7c50125b0c43ab571001eb16c95, type: 2}
     - target: {fileID: 737971519782708512, guid: cc4b9df38b050a840a523645845ad446, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 1
@@ -5159,8 +5159,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u8D64"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 5400ba31276b7864097704a5d811765c, type: 2}
-  m_sharedMaterial: {fileID: 1519840872796049678, guid: 5400ba31276b7864097704a5d811765c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 3c6bb7c50125b0c43ab571001eb16c95, type: 2}
+  m_sharedMaterial: {fileID: 8356927141817246465, guid: 3c6bb7c50125b0c43ab571001eb16c95, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6712,8 +6712,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 5400ba31276b7864097704a5d811765c, type: 2}
-  m_sharedMaterial: {fileID: 1519840872796049678, guid: 5400ba31276b7864097704a5d811765c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -9933,7 +9933,7 @@ PrefabInstance:
     - target: {fileID: 737971519782708512, guid: cc4b9df38b050a840a523645845ad446, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: 5400ba31276b7864097704a5d811765c, type: 2}
+      objectReference: {fileID: 11400000, guid: 3c6bb7c50125b0c43ab571001eb16c95, type: 2}
     - target: {fileID: 737971519782708512, guid: cc4b9df38b050a840a523645845ad446, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 1
@@ -11184,7 +11184,7 @@ PrefabInstance:
     - target: {fileID: 7635293519702465580, guid: 194670b48a4befe4bb84826e42f8f8d8, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: 5400ba31276b7864097704a5d811765c, type: 2}
+      objectReference: {fileID: 11400000, guid: 3c6bb7c50125b0c43ab571001eb16c95, type: 2}
     - target: {fileID: 7635293519702465580, guid: 194670b48a4befe4bb84826e42f8f8d8, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 1
@@ -11677,11 +11677,11 @@ PrefabInstance:
     - target: {fileID: 737971519782708512, guid: cc4b9df38b050a840a523645845ad446, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: 5400ba31276b7864097704a5d811765c, type: 2}
+      objectReference: {fileID: 11400000, guid: 3c6bb7c50125b0c43ab571001eb16c95, type: 2}
     - target: {fileID: 737971519782708512, guid: cc4b9df38b050a840a523645845ad446, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-      objectReference: {fileID: 1519840872796049678, guid: 5400ba31276b7864097704a5d811765c, type: 2}
+      objectReference: {fileID: 8356927141817246465, guid: 3c6bb7c50125b0c43ab571001eb16c95, type: 2}
     - target: {fileID: 737971519782708514, guid: cc4b9df38b050a840a523645845ad446, type: 3}
       propertyPath: m_Layer
       value: 0

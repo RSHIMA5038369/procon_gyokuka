@@ -92,7 +92,8 @@ if __name__ == '__main__':
  
     datasets=Datasets.Composition_Data()
     (train,test)=train_test_split(datasets.load_data('./data/compositions_dataset.csv'),test_size=0.2,shuffle=True)
-
+    train.fillna(0)
+    test.fillna(0)
     x_train = train.iloc[:, [0,1,2]]
     y_train = train.iloc[:, [3,4,5,6,7,8,9,10,11,12]]
 
