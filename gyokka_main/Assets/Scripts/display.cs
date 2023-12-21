@@ -22,6 +22,7 @@ public class display : MonoBehaviour
     Vector3 velocity = Vector3.zero;
     Vector3 wind_velocity = Vector3.zero;
     Vector3 omega = Vector3.zero;
+    public bool from_file = false;
 
 
     [System.Serializable]
@@ -50,7 +51,7 @@ public class display : MonoBehaviour
 
     void calc_explosion()
     {
-        if(f!=null)
+        if(from_file)
         {
             Debug.Log("calc_pos");
             Transform transform = this.GetComponent<Transform>();
@@ -73,7 +74,7 @@ public class display : MonoBehaviour
             Transform transform = this.GetComponent<Transform>();
             for (int i = 0; i < star_num; i++)
             {
-                gb.Add(Instantiate(originstar, Random.insideUnitSphere + transform.position, Quaternion.identity));
+                gb.Add(Instantiate(originstar, Random.insideUnitSphere + transform.position, Quaternion.Euler(Random.Range(-180f, 180f), Random.Range(-180f, 180f), Random.Range(-180f, 180f))));
             }
             for (int i = 0; i < gb.Count; i++)
             {

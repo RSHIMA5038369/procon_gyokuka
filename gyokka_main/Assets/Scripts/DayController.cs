@@ -6,10 +6,12 @@ public class DayController : MonoBehaviour
 {
     public float night_angle = -10;
     public float noon_angle = 50;
+    public bool is_night = false;
     // Start is called before the first frame update
     void Start()
     {
-        
+        if (is_night)
+            ChangeNight();
     }
 
     // Update is called once per frame
