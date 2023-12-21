@@ -76,7 +76,7 @@ def plot_history(hist):
  
  
 if __name__ == '__main__':
-    predict=False
+    predict=True
     if predict:
         model=keras.models.load_model('./model/inverse_composition_model.h5')
         model.summary()
