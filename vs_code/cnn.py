@@ -76,7 +76,7 @@ def plot_history(hist):
  
  
 if __name__ == '__main__':
-    predict=True
+    predict=False
     if predict:
         model=keras.models.load_model('./model/inverse_composition_model.h5')
         model.summary()
@@ -177,7 +177,7 @@ if __name__ == '__main__':
     # Figureを追加
     fig = plt.figure(figsize = (15, 10))
 
-    for i in range(10):
+    for i in range(1):
         i=i+1
         n=str(i)
         # n = input('Enter display output_num : ')
@@ -188,8 +188,8 @@ if __name__ == '__main__':
         vo_loss='val_'+o_loss
         title='Loss_Output'+n
         # Output1 ====================================================================
-        # 1×2 の1枚目に描画する
-        loss_graph1 = fig.add_subplot(2, 5, i)
+        # 1×2 の1枚目に描画する(2,5,i)
+        loss_graph1 = fig.add_subplot(1, 1, i)
 
         # x,yに要素追加
         loss1 = history.history[o_loss]
