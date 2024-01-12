@@ -73,12 +73,13 @@ namespace SRD.Utils
 
         private bool UpdateState(ref bool appState, ref SrdXrCrosstalkCorrectionType appType)
         {
-            if(SRDProjectSettings.IsRunWithoutSRDisplayMode())
+            if (SRDProjectSettings.IsRunWithoutSRDisplayMode())
             {
                 return true;
             }
-
             var result = SRDCorePlugin.GetCrosstalkCorrectionMode(out var mode);
+
+            
 
             if(result != SrdXrResult.SUCCESS)
             {

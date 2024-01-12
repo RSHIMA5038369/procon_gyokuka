@@ -15058,27 +15058,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7533260955168960150, guid: c7ee63c63db581740916deabeb1703b8, type: 3}
       propertyPath: m_LocalScale.x
-      value: 300
+      value: 800
       objectReference: {fileID: 0}
     - target: {fileID: 7533260955168960150, guid: c7ee63c63db581740916deabeb1703b8, type: 3}
       propertyPath: m_LocalScale.y
-      value: 300
+      value: 800
       objectReference: {fileID: 0}
     - target: {fileID: 7533260955168960150, guid: c7ee63c63db581740916deabeb1703b8, type: 3}
       propertyPath: m_LocalScale.z
-      value: 300
+      value: 800
       objectReference: {fileID: 0}
     - target: {fileID: 7533260955168960150, guid: c7ee63c63db581740916deabeb1703b8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4444.1846
+      value: -11846.869
       objectReference: {fileID: 0}
     - target: {fileID: 7533260955168960150, guid: c7ee63c63db581740916deabeb1703b8, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 6407.262
+      value: 16657.02
       objectReference: {fileID: 0}
     - target: {fileID: 7533260955168960150, guid: c7ee63c63db581740916deabeb1703b8, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 203.56868
+      value: 634.5157
       objectReference: {fileID: 0}
     - target: {fileID: 7533260955168960150, guid: c7ee63c63db581740916deabeb1703b8, type: 3}
       propertyPath: m_LocalRotation.w
@@ -21901,6 +21901,18 @@ MonoBehaviour:
   m_RequiresDepthTexture: 0
   m_RequiresColorTexture: 0
   m_Version: 2
+--- !u!114 &1728534821
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1728534813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ff77f57909672e4ab8c8a4cfc8bd5c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1740222182
 GameObject:
   m_ObjectHideFlags: 0
@@ -26994,23 +27006,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1275831002520144431, guid: 0d4a692a29b936c458e16d4ce61341a7, type: 3}
       propertyPath: m_LocalScale.x
-      value: 300
+      value: 800
       objectReference: {fileID: 0}
     - target: {fileID: 1275831002520144431, guid: 0d4a692a29b936c458e16d4ce61341a7, type: 3}
       propertyPath: m_LocalScale.y
-      value: 300
+      value: 800
       objectReference: {fileID: 0}
     - target: {fileID: 1275831002520144431, guid: 0d4a692a29b936c458e16d4ce61341a7, type: 3}
       propertyPath: m_LocalScale.z
-      value: 300
+      value: 800
       objectReference: {fileID: 0}
     - target: {fileID: 1275831002520144431, guid: 0d4a692a29b936c458e16d4ce61341a7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7
+      value: -2.57
       objectReference: {fileID: 0}
     - target: {fileID: 1275831002520144431, guid: 0d4a692a29b936c458e16d4ce61341a7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 257.4
+      value: 218.1
       objectReference: {fileID: 0}
     - target: {fileID: 1275831002520144431, guid: 0d4a692a29b936c458e16d4ce61341a7, type: 3}
       propertyPath: m_LocalPosition.z
@@ -27044,9 +27056,33 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1275831002520144431, guid: 0d4a692a29b936c458e16d4ce61341a7, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1275831002520144432, guid: 0d4a692a29b936c458e16d4ce61341a7, type: 3}
+      propertyPath: _GIZMOSize
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1275831002520144432, guid: 0d4a692a29b936c458e16d4ce61341a7, type: 3}
+      propertyPath: _scalingMode
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1275831002520144432, guid: 0d4a692a29b936c458e16d4ce61341a7, type: 3}
       propertyPath: _SRDViewSpaceScale
-      value: 300
+      value: 800
+      objectReference: {fileID: 0}
+    - target: {fileID: 1275831002520144432, guid: 0d4a692a29b936c458e16d4ce61341a7, type: 3}
+      propertyPath: OnSRDViewSpaceScaleChangedEvent.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1275831002520144432, guid: 0d4a692a29b936c458e16d4ce61341a7, type: 3}
+      propertyPath: OnSRDViewSpaceScaleChangedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1275831002520144432, guid: 0d4a692a29b936c458e16d4ce61341a7, type: 3}
+      propertyPath: OnSRDViewSpaceScaleChangedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1275831002520144435, guid: 0d4a692a29b936c458e16d4ce61341a7, type: 3}
       propertyPath: m_Name
@@ -27372,6 +27408,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   night_angle: -13
   noon_angle: 50
+  is_night: 0
 --- !u!1 &2020508242
 GameObject:
   m_ObjectHideFlags: 0

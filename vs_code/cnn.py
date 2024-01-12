@@ -14,84 +14,71 @@ from keras.optimizers import Adam
 import time
 from tensorflow import keras
 import sys
-
+from keras.optimizers import RMSprop
  
-def cnn(input_shape,kernel_size=(3,3)):
+def cnn(input_shape,kernel_size=(1,1)):
     model = Sequential()
     model.add(Conv2D(16, kernel_size=kernel_size, activation='relu',
                      input_shape=input_shape))
     model.add(Conv2D(32, kernel_size, activation='relu'))
-    #model.add(MaxPooling2D(pool_size=(2, 2)))
+    model.add(MaxPooling2D(pool_size=(1, 1)))
     model.add(Conv2D(64, kernel_size,activation='relu'))
     model.add(Dropout(0.3))
     model.add(Flatten())
     model.add(Dense(500, activation='relu'))
     model.add(BatchNormalization())
     model.add(Dropout(0.3))
-    model.add(Dense(10, activation='relu'))
-    model.add(Dense(1, activation=custom_softsign))     # カスタム関数を使用
+    model.add(Dense(10, activation='softmax'))
+    #model.add(Dense(1, activation=custom_softsign))     # カスタム関数を使用
     model.summary()
     return model
  
-# 以下3つは出力層で用いるカスタム関数
-def custom_sigmoid(x):
-    return K.sigmoid(x) * 100
+# # 以下3つは出力層で用いるカスタム関数
+# def custom_sigmoid(x):
+#     return K.sigmoid(x) * 100
  
-def custom_softsign(x):
-    return K.softsign(x) * 100
+# def custom_softsign(x):
+#     return K.softsign(x) * 100
  
-def custom_tanh(x):
-    return K.tanh(x) * 100
+# def custom_tanh(x):
+#     return K.tanh(x) * 100
  
-def get_huber_loss_fn(**huber_loss_kwargs):
-    def custom_huber_loss(y_true, y_pred):
-        return tf.losses.huber_loss(y_true, y_pred, **huber_loss_kwargs)
-        custom_huber_loss.__name__ = "custom_huber_loss"
-    return custom_huber_loss
+# def get_huber_loss_fn(**huber_loss_kwargs):
+#     def custom_huber_loss(y_true, y_pred):
+#         return tf.losses.huber_loss(y_true, y_pred, **huber_loss_kwargs)
+#         custom_huber_loss.__name__ = "custom_huber_loss"
+#     return custom_huber_loss
  
-def acc(y_label, y_pred):
-    # (ラベル - 予測)の絶対値がnを下回るときを"正解"とする
-    return np.mean(np.abs(y_label - y_pred) < 1)
+# def acc(y_label, y_pred):
+#     # (ラベル - 予測)の絶対値がnを下回るときを"正解"とする
+#     return np.mean(np.abs(y_label - y_pred) < 1)
  
-def plot_history(hist):
-    print(hist.history.keys())
-    epochs = hist.epoch
-    # loss
-    plt.figure(1)
-    plt.plot(epochs, hist.history['loss'], label='training loss')
-    plt.plot(epochs, hist.history['val_loss'], label='validation loss')
-    plt.xlabel('epoch')
-    plt.ylabel('loss')
-    plt.legend()
+# def plot_history(hist):
+#     print(hist.history.keys())
+#     epochs = hist.epoch
+#     # loss
+#     plt.figure(1)
+#     plt.plot(epochs, hist.history['loss'], label='training loss')
+#     plt.plot(epochs, hist.history['val_loss'], label='validation loss')
+#     plt.xlabel('epoch')
+#     plt.ylabel('loss')
+#     plt.legend()
  
-    # mae
-    plt.figure(2)
-    plt.plot(epochs, hist.history['mean_absolute_error'], label='training mae')
-    plt.plot(epochs, hist.history['val_mean_absolute_error'], label='validation mae')
-    plt.xlabel('epoch')
-    plt.ylabel('mean absolute error')
-    plt.legend()
+#     # mae
+#     plt.figure(2)
+#     plt.plot(epochs, hist.history['mean_absolute_error'], label='training mae')
+#     plt.plot(epochs, hist.history['val_mean_absolute_error'], label='validation mae')
+#     plt.xlabel('epoch')
+#     plt.ylabel('mean absolute error')
+#     plt.legend()
  
-    plt.show()
+#     plt.show()
  
  
 if __name__ == '__main__':
-    predict=False
-    if predict:
-        model=keras.models.load_model('./model/inverse_composition_model.h5')
-        model.summary()
-        
-        rgb=[[200,0,0]]
-        result=model.predict(rgb)
-        # print(result)
-        print(result)
-        sys.exit()
-    # INPUT_SHAPE = (1,1, 3)  # 入力サイズ
-    # Kernel_size=(1,1)
-    # model = cnn(INPUT_SHAPE,Kernel_size)
- 
+    SEED=3
     datasets=Datasets.Composition_Data()
-    (train,test)=train_test_split(datasets.load_data('./data/compositions_dataset.csv'),test_size=0.2,shuffle=True)
+    (train,test)=train_test_split(datasets.load_data('./data/compositions_dataset.csv'),test_size=0.2,random_state=SEED)
     train.fillna(0)
     test.fillna(0)
     x_train = train.iloc[:, [0,1,2]]
@@ -106,7 +93,58 @@ if __name__ == '__main__':
     x_test=x_test/255
     y_test=y_test/100
 
-    
+    x_train=x_train.to_numpy()
+    y_train=y_train.to_numpy()
+    #print(np.shape(y_train))
+    #size=len(x_train[:,0])
+    #x_train_cnn=x_train.reshape(x_train,[size,1,1,3])
+    print(x_train[:,np.newaxis,np.newaxis,:].shape)
+    x_train=x_train[:,np.newaxis,np.newaxis,:]
+    INPUT_SHAPE = (1,1, 3)  # 入力サイズ
+    Kernel_size=(1,1)
+    model = cnn(INPUT_SHAPE,Kernel_size)
+    optimizer = Adam(lr=0.001, beta_1=0.9, beta_2=0.999)
+    model.compile(loss="mean_squared_error", optimizer=optimizer)
+
+    batch_size = 64
+    epochs = 100 # 学習回数
+
+    history = model.fit(x_train, y_train,
+                                    batch_size=batch_size, # バッチサイズ
+                                    epochs=epochs,     # エポック数
+                                    verbose=1#, # 学習過程を表示する1, しない0
+                                    )
+    # fig = plt.figure(figsize = (15, 10))
+    # for i in range(1):
+    #     i=i+1
+    #     n=str(i)
+    #     # n = input('Enter display output_num : ')
+    #     # if n=='p':
+    #     #     break
+
+    #     o_loss='output'+n+'_loss'
+    #     vo_loss='val_'+o_loss
+    #     title='Loss_Output'+n
+    #     # Output1 ====================================================================
+    #     # 1×2 の1枚目に描画する(2,5,i)
+    #     loss_graph1 = fig.add_subplot(1, 1, i)
+
+    #     # x,yに要素追加
+    #     loss1 = history.history[o_loss]
+    #     val_loss1 = history.history[vo_loss]
+    #     epochs1 = len(loss1)
+
+    #     # グラフ設定
+    #     loss_graph1.plot(range(epochs), loss1, marker='.', label='loss')
+    #     loss_graph1.plot(range(epochs), val_loss1, marker='.', label='val_loss')
+    #     loss_graph1.set_title(title, size = 10)
+    #     loss_graph1.legend(loc='best')
+    #     loss_graph1.grid()
+    #     loss_graph1.set_xlabel("epochs", size = 8, color = "r")
+    #     loss_graph1.set_ylabel("loss", size = 8, color = "r")
+    # fig.show()
+    # plt.waitforbuttonpress()
+    exit()
     # モデルの構築
     # inputの数:R,G,B
     inputs = Input(shape=(3,))
@@ -155,7 +193,7 @@ if __name__ == '__main__':
 
     model = Model(inputs=inputs, outputs=[output1, output2,output3,output4,output5,output6,output7,output8,output9,output10])
 
-    optimizer = Adam(lr=0.001, beta_1=0.9, beta_2=0.999)
+    
     #optimizer=tf.keras.optimizers.RMSprop()
     model.compile(
         optimizer=optimizer,

@@ -48,7 +48,7 @@ public class SetOffFireworks : MonoBehaviour
         {
             //DC.ChangeNight();
         }
-        if (Input.GetKeyDown(KeyCode.Space)&&enable_space_key==true)
+        if ((Input.GetKeyDown(KeyCode.Space)|| Input.GetKeyDown(KeyCode.Keypad1)) &&enable_space_key==true)
         {
             for (int i = 0; i < FS.fuses.Length; i++)
             {
