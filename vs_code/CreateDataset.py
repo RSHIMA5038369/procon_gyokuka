@@ -145,19 +145,6 @@ class Composition_Data:
         
 
 if __name__=='__main__':
-    #C_D=Composition_Data()
-    #print("Num GPUs Available: ", len(tf.config.list_physical_devices('GPU')))
-    # (train,test)=train_test_split(C_D.load_data('./data/compositions_dataset.csv'),test_size=0.2,shuffle=True)
-
-    # # x_train, x_testではcsvファイルの1列目から2列目を，y_train, y_testでは3, 4列目のデータを活用
-    # x_train = train.iloc[:, [0,1,2]]
-    # y_train = train.iloc[:, [3,4,5,6,7,8,9,10,11,12]]
-
-    # x_test = train.iloc[:, [0,1,2]]
-    # y_test = train.iloc[:, [3,4,5,6,7,8,9,10,11,12]]
-    # x_train=x_train/255
-    # y_train=y_train/100
-    # print(y_train)
     C_D=Composition_Data()
     data=[]
     C_D.create_dataset('data/compositions_dataset.csv',data)

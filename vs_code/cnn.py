@@ -44,14 +44,28 @@ def cnn(input_shape,kernel_size=(1,1)):
     model.summary()
     return model 
 
-# def custom_accuracy(y_true,y_pred):
-#     l=len(y_pred)
-#     acc=sum([(y_true[i]-y_pred[i])^2<=0.01 for i in range(l)])/l
-#     return acc
+def custom_loss(y_true,y_pred):
+    l=len(y_pred)
+    sd=tf.math.squared_difference(y_pred,y_true)
+    loss_row = tf.math.reduce_sum(sd, axis=1)
+    loss = tf.math.reduce_sum(loss_row, axis=0)
+
+    return loss
+
+def custom_accuracy(y_true,y_pred):
+    count=0
+    l=len(y_pred)
+    sd=tf.math.squared_difference(y_pred,y_true)
+    rs = tf.math.reduce_sum(sd, axis=1)
+    for i in range(l):
+        if rs[i]<=0.005:
+            count+=1
+    acc=count/l
+    return acc
  
 
 if __name__ == '__main__':
-    predict=True
+    predict=False
     if predict:
         model=keras.models.load_model('./model/inverse_composition_model_cnn.h5')
         model.summary()
@@ -62,7 +76,6 @@ if __name__ == '__main__':
         b/=255
         rgb=np.array([[[[r,g,b]]]])
         result=model.predict(rgb)
-        result=[[63,0,12,0,8,0,0,0,12,5]]
         display_result(result)
         sys.exit()
     SEED=1
@@ -84,16 +97,17 @@ if __name__ == '__main__':
 
     x_train=x_train.to_numpy()
     y_train=y_train.to_numpy()
-    #print(np.shape(y_train))
-    #size=len(x_train[:,0])
-    #x_train_cnn=x_train.reshape(x_train,[size,1,1,3])
-    print(x_train[:,np.newaxis,np.newaxis,:].shape)
     x_train=x_train[:,np.newaxis,np.newaxis,:]
+
+    x_test=x_test.to_numpy()
+    y_test=y_test.to_numpy()
+    x_test=x_test[:,np.newaxis,np.newaxis,:]
+
     INPUT_SHAPE = (1,1, 3)  # 入力サイズ
     Kernel_size=(1,1)
     model = cnn(INPUT_SHAPE,Kernel_size)
     optimizer = Adam(lr=0.001, beta_1=0.9, beta_2=0.999)
-    model.compile(loss="mean_squared_error", optimizer=optimizer,metrics=['acc'],)
+    model.compile(loss="mean_squared_error", optimizer=optimizer,metrics=[custom_loss,custom_accuracy],)
 
     batch_size = 64
     epochs = 100 # 学習回数
@@ -104,6 +118,10 @@ if __name__ == '__main__':
                                     verbose=1#, # 学習過程を表示する1, しない0
                                     )
     #model.save('./model/inverse_composition_model_cnn.h5')
+    
+    results=model.evaluate(x_test,y_test)
+    print('結果：',results)
+
     fig = plt.figure(figsize = (15, 10))
     for i in range(1):
         i=i+1
@@ -112,7 +130,7 @@ if __name__ == '__main__':
         # if n=='p':
         #     break
 
-        metric='loss'
+        metric='custom_loss'
         v_metric='val_'+metric
         title='Loss_Output'
         # Output1 ====================================================================
@@ -145,7 +163,7 @@ if __name__ == '__main__':
         # if n=='p':
         #     break
 
-        accuracy='acc'
+        accuracy='custom_accuracy'
         vaccuracy='val_'+accuracy
         title='accuracy'
         # Output1 ====================================================================
@@ -164,7 +182,7 @@ if __name__ == '__main__':
         loss_graph1.legend(loc='best')
         loss_graph1.grid()
         loss_graph1.set_xlabel("epochs", size = 8, color = "r")
-        loss_graph1.set_ylabel("loss", size = 8, color = "r")
+        loss_graph1.set_ylabel("accuracy", size = 8, color = "r")
     fig.show()
     plt.waitforbuttonpress()
     exit()
