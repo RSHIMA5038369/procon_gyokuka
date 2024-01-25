@@ -46,38 +46,25 @@ def cnn(input_shape,kernel_size=(1,1)):
 
 def custom_loss(y_true,y_pred):
     l=len(y_pred)
+    l=tf.cast(l, dtype=tf.float32)
     sd=tf.math.squared_difference(y_pred,y_true)
-    loss_row = tf.math.reduce_sum(sd, axis=1)
+    loss_row = tf.math.reduce_sum(sd, axis=1)/10
     loss = tf.math.reduce_sum(loss_row, axis=0)
-
+    loss=loss/l
     return loss
 
 def custom_accuracy(y_true,y_pred):
     count=0
     l=len(y_pred)
     sd=tf.math.squared_difference(y_pred,y_true)
-    rs = tf.math.reduce_sum(sd, axis=1)
+    rs = tf.math.reduce_sum(sd, axis=1)/10
     for i in range(l):
-        if rs[i]<=0.005:
+        if rs[i]<=0.0005:
             count+=1
     acc=count/l
     return acc
  
-
-if __name__ == '__main__':
-    predict=False
-    if predict:
-        model=keras.models.load_model('./model/inverse_composition_model_cnn.h5')
-        model.summary()
-        
-        r,g,b=(int(x) for x in input('R G B:').split())
-        r/=255
-        g/=255
-        b/=255
-        rgb=np.array([[[[r,g,b]]]])
-        result=model.predict(rgb)
-        display_result(result)
-        sys.exit()
+def cnn_learn():
     SEED=1
     datasets=Datasets.Composition_Data()
     (train,test)=train_test_split(datasets.load_data('./data/compositions_dataset.csv'),test_size=0.2,random_state=SEED)
@@ -115,10 +102,12 @@ if __name__ == '__main__':
     history = model.fit(x_train, y_train,
                                     batch_size=batch_size, # バッチサイズ
                                     epochs=epochs,     # エポック数
-                                    verbose=1#, # 学習過程を表示する1, しない0
+                                    verbose=1,#, # 学習過程を表示する1, しない0
+                                    #validation_data=(x_test,y_test)
                                     )
     #model.save('./model/inverse_composition_model_cnn.h5')
     
+    #results=model.score(x_test,y_test)
     results=model.evaluate(x_test,y_test)
     print('結果：',results)
 
@@ -143,13 +132,14 @@ if __name__ == '__main__':
         epochs1 = len(loss1)
 
         # グラフ設定
-        loss_graph1.plot(range(epochs), loss1, marker='.', label=metric)
+        loss_graph1.plot(range(epochs), loss1, marker='.', label='loss')
         #loss_graph1.plot(range(epochs), val_loss1, marker='.', label=vaccuracy)
-        loss_graph1.set_title(title, size = 24)
-        loss_graph1.legend(loc='best')
+        loss_graph1.set_title(title, size = 36)
+        loss_graph1.legend(loc='best',fontsize=18)
         loss_graph1.grid()
-        loss_graph1.set_xlabel("epochs", size = 12, color = "r")
-        loss_graph1.set_ylabel("loss", size = 12, color = "r")
+        loss_graph1.set_xlabel("epochs", size = 24, color = "r")
+        loss_graph1.set_ylabel("loss", size = 24, color = "r")
+        loss_graph1.tick_params(labelsize=15)
     fig.show()
     plt.waitforbuttonpress()
 
@@ -168,7 +158,7 @@ if __name__ == '__main__':
         title='accuracy'
         # Output1 ====================================================================
         # 1×2 の1枚目に描画する(2,5,i)
-        loss_graph1 = fig.add_subplot(1, 1, i)
+        acc_graph = fig.add_subplot(1, 1, i)
 
         # x,yに要素追加
         loss1 = history.history[accuracy]
@@ -176,162 +166,34 @@ if __name__ == '__main__':
         epochs1 = len(loss1)
 
         # グラフ設定
-        loss_graph1.plot(range(epochs), loss1, marker='.', label=accuracy)
-        #loss_graph1.plot(range(epochs), val_loss1, marker='.', label=vaccuracy)
-        loss_graph1.set_title(title, size = 10)
-        loss_graph1.legend(loc='best')
-        loss_graph1.grid()
-        loss_graph1.set_xlabel("epochs", size = 8, color = "r")
-        loss_graph1.set_ylabel("accuracy", size = 8, color = "r")
+        acc_graph.plot(range(epochs), loss1, marker='.', label='accuracy')
+        #acc_graph.plot(range(epochs), val_loss1, marker='.', label=vaccuracy)
+        acc_graph.set_title(title, size = 36)
+        acc_graph.legend(loc='best',fontsize=18)
+        acc_graph.grid()
+        acc_graph.set_xlabel("epochs", size = 24, color = "r")
+        acc_graph.set_ylabel("accuracy", size = 24, color = "r")
+        acc_graph.tick_params(labelsize=15)
     fig.show()
     plt.waitforbuttonpress()
-    exit()
-    # モデルの構築
-    # inputの数:R,G,B
-    inputs = Input(shape=(3,))
 
-    # 学習回数
-    epochs = 100
-    batch_size = 64
-
-    # ノード数
-    node = 128
-
-    x1 = Dense(node, activation='relu')(inputs)
-    x2 = Dense(node, activation='relu')(x1)
-    x3 = Dense(node, activation='relu')(x2)
-
-
-    x4 = Dense(node, activation='relu')(x3) # アウトプット直前の層
-    output1 = Dense(1, name='output1')(x4)
-
-    x5 = Dense(node, activation='relu')(x3) # アウトプット直前の層
-    output2 = Dense(1, name='output2')(x5)
-
-    x6 = Dense(node, activation='relu')(x3) # アウトプット直前の層
-    output3 = Dense(1, name='output3')(x6)
-
-    x7 = Dense(node, activation='relu')(x3) # アウトプット直前の層
-    output4 = Dense(1, name='output4')(x7)
-
-    x8 = Dense(node, activation='relu')(x3) # アウトプット直前の層
-    output5 = Dense(1, name='output5')(x8)
-
-    x9 = Dense(node, activation='relu')(x3) # アウトプット直前の層
-    output6 = Dense(1, name='output6')(x9)
-
-    x10 = Dense(node, activation='relu')(x3) # アウトプット直前の層
-    output7 = Dense(1, name='output7')(x10)
-
-    x11 = Dense(node, activation='relu')(x3) # アウトプット直前の層
-    output8 = Dense(1, name='output8')(x11)
-
-    x12 = Dense(node, activation='relu')(x3) # アウトプット直前の層
-    output9 = Dense(1, name='output9')(x12)
-
-    x13 = Dense(node, activation='relu')(x3) # アウトプット直前の層
-    output10 = Dense(1, name='output10')(x13)
-
-    model = Model(inputs=inputs, outputs=[output1, output2,output3,output4,output5,output6,output7,output8,output9,output10])
-
+def predict_ratio():
+    model=keras.models.load_model('./model/inverse_composition_model_cnn.h5')
+    model.summary()
     
-    #optimizer=tf.keras.optimizers.RMSprop()
-    model.compile(
-        optimizer=optimizer,
-        loss=['mse', 'mse','mse', 'mse','mse', 'mse','mse', 'mse','mse', 'mse']
-    )
+    r,g,b=(int(x) for x in input('R G B:').split())
+    r/=255
+    g/=255
+    b/=255
+    rgb=np.array([[[[r,g,b]]]])
+    result=model.predict(rgb)
+    display_result(result)
 
-    # 学習オプション
-    history = model.fit(x_train, 
-                        {"output1":y_train.iloc[:, [0]], "output2":y_train.iloc[:, [1]],"output3":y_train.iloc[:, [2]],"output4":y_train.iloc[:, [3]],"output5":y_train.iloc[:, [4]],"output6":y_train.iloc[:, [5]], "output7":y_train.iloc[:, [6]],"output8":y_train.iloc[:, [7]],"output9":y_train.iloc[:, [8]],"output10":y_train.iloc[:, [9]]}, 
-                        epochs=epochs, 
-                        batch_size=batch_size, 
-                        validation_data=(x_test, {"output1":y_test.iloc[:, [0]], "output2":y_test.iloc[:, [1]],"output3":y_test.iloc[:, [2]],"output4":y_test.iloc[:, [3]],"output5":y_test.iloc[:, [4]],"output6":y_test.iloc[:, [5]], "output7":y_test.iloc[:, [6]],"output8":y_test.iloc[:, [7]],"output9":y_test.iloc[:, [8]],"output10":y_test.iloc[:, [9]]})
-    )
 
-    # 構築したモデルで予測
-    pred1, pred2 ,pred3,pred4, pred5 ,pred6,pred7, pred8 ,pred9,pred10 = model.predict(x_test)
-
-    preds=[pred1, pred2 ,pred3,pred4, pred5 ,pred6,pred7, pred8 ,pred9,pred10]
-    # Figureを追加
-    fig = plt.figure(figsize = (15, 10))
-
-    for i in range(1):
-        i=i+1
-        n=str(i)
-        # n = input('Enter display output_num : ')
-        # if n=='p':
-        #     break
-
-        o_loss='output'+n+'_loss'
-        vo_loss='val_'+o_loss
-        title='Loss_Output'+n
-        # Output1 ====================================================================
-        # 1×2 の1枚目に描画する(2,5,i)
-        loss_graph1 = fig.add_subplot(1, 1, i)
-
-        # x,yに要素追加
-        loss1 = history.history[o_loss]
-        val_loss1 = history.history[vo_loss]
-        epochs1 = len(loss1)
-
-        # グラフ設定
-        loss_graph1.plot(range(epochs), loss1, marker='.', label='loss')
-        loss_graph1.plot(range(epochs), val_loss1, marker='.', label='val_loss')
-        loss_graph1.set_title(title, size = 10)
-        loss_graph1.legend(loc='best')
-        loss_graph1.grid()
-        loss_graph1.set_xlabel("epochs", size = 8, color = "r")
-        loss_graph1.set_ylabel("loss", size = 8, color = "r")
-    fig.show()
-    plt.waitforbuttonpress()
-    #model.save('./model/inverse_composition_model.h5')
-    for i in range(10):
-        n=str(i+1)
-        yy1 = fig.add_subplot(2, 5, (i+1))
-
-        yy1.scatter(y_test.iloc[:, i], preds[i], c='blue', alpha=0.8)
-        # グラフ設定
-        yy1.set_title("observed_predicted"+n, size = 10)
-        yy1.grid()
-        yy1.set_xlabel("observed_data", size = 8, color = "r")
-        yy1.set_ylabel("predicted_data", size = 8, color = "r")
-    fig.show()
-    plt.waitforbuttonpress()
+if __name__ == '__main__':
+    predict=False
+    if predict:
+        predict_ratio()
+    else:
+        cnn_learn()
     
-    # 事前にRotationImage()でデータセットを作成していれば, 実際にx_train, x_testは渡す必要はない
-    
-    # x_train, y_train = datasets.load_data('./data/compositions_dataset.csv',
-    #                                             #x_train,    # pklファイルがあれば[],としても可
-    #                                             normalize=True)
- 
-    # x_test, y_test = datasets.load_data('./data/test_dataset.csv',
-    #                                           #x_test,    # pklファイルがあれば[],としても可
-    #                                           normalize=True)
- 
-    # x_train, x_test = x_train.reshape((len(x_train), 28, 28, 1)), x_test.reshape((len(x_test), 28, 28, 1)) #need
- 
-    # # モデルのコンパイルと学習
-    # # tensorflow2.xではloss=tf.keras.losses.Huber(delta=3.0)が使用できる
-    # model.compile(optimizer='Adam',
-    #               loss=get_huber_loss_fn(delta=3.0),
-    #               metrics=['mean_absolute_error'])
- 
-    # result = model.fit(x_train, y_train, batch_size=1024, epochs=100,
-    #                    validation_split=0.2,
-    #                    callbacks=[EarlyStopping(monitor='val_loss', patience=5)],
-    #                    verbose=1)
- 
-    # model.save('./model/inverse_composition_model.h5')
- 
-    # score = model.evaluate(x_test, y_test, verbose=0)
-    # print("Test loss: ", score[0])
-    # print("Test mae: ", score[1])
- 
-    # y_pred_train = np.ravel(model.predict(x_train))
-    # y_pred_test = np.ravel(model.predict(x_test))
-    # print('accuracy(less than ±5 degrees)')
-    # print(acc(y_train, y_pred_train))
-    # print(acc(y_test, y_pred_test))
-    # # lossとMAEの推移をプロット
-    # plot_history(result)
