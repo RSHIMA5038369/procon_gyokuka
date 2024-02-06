@@ -193,7 +193,7 @@ def predict_ratio():
 
 
 if __name__ == '__main__':
-    predict=False
+    predict=True
     if predict:
         predict_ratio()
     else:
