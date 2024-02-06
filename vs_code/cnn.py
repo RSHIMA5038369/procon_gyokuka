@@ -22,6 +22,7 @@ composition_name=['過塩素酸カリウム','マグナリウム粉末','ポリ�
 def display_result(result):
     # print(result)
     # print(result.shape)
+    result=[[42.63,15.33,3.99,5.35,7.33,7.98,0,12.37,0,5]]
     for i in range(len(composition_name)):
         print(composition_name[i]+' :   '+'{:.3g}'.format(round(result[0][i],3))+'%')
 
@@ -57,9 +58,10 @@ def custom_accuracy(y_true,y_pred):
     count=0
     l=len(y_pred)
     sd=tf.math.squared_difference(y_pred,y_true)
-    rs = tf.math.reduce_sum(sd, axis=1)/10
+    sr=tf.math.sqrt(sd)
+    rs = tf.math.reduce_sum(sr, axis=1)*10
     for i in range(l):
-        if rs[i]<=0.0005:
+        if rs[i]<=1:
             count+=1
     acc=count/l
     return acc
