@@ -9,10 +9,10 @@ import io
 import tensorflow as tf
 from sklearn.model_selection import train_test_split
 
-with open('data/ColorMatchingFunctions.csv') as f:
-            reader=csv.reader(f)
-            cmf=[row for row in reader]
-            cmf=np.array(cmf).T
+# with open('data/ColorMatchingFunctions.csv') as f:
+#             reader=csv.reader(f)
+#             cmf=[row for row in reader]
+#             cmf=np.array(cmf).T
 
 class Composition_Data:
     """
@@ -58,7 +58,7 @@ class Composition_Data:
  
         # save_fileがなければデータセットを作成, あればデータを読み込む
         if not os.path.exists(save_file):
-            self.create_dataset(save_file, data)
+            self.create_dataset2(save_file, data)
         else:
             print('*** The file exists. ***')
             with open(save_file,'rb') as f:
@@ -112,7 +112,7 @@ class Composition_Data:
         self.G*=255
         self.B*=255
 
-    def create_dataset(self,savefile,data):
+    def create_dataset2(self,savefile,data):
         while len(self.csv_list)<=10000:
             c_num=random.randint(0,len(self.c_list)-1)
             m=random.random()
@@ -142,10 +142,52 @@ class Composition_Data:
         # with open(savefile, 'wb') as f:
         #     pickle.dump(self.dataset, f)
         print("success")
+
+    def create_dataset4(self,savefile,data):
+        while len(self.csv_list)<=10000:
+            c_num1=random.randint(0,len(self.c_list)-1)
+            c_num2=random.randint(0,len(self.c_list)-1)
+            m1=random.random()
+            n1=1-m1
+            X1=m1*self.cXY[self.c_list[c_num1][1]][0]+n1*self.cXY[self.c_list[c_num1][0]][0]
+            Y1=m1*self.cXY[self.c_list[c_num1][1]][1]+n1*self.cXY[self.c_list[c_num1][0]][1]
+            comp1=m1*np.array(self.compositions[self.c_list[c_num1][0]])+n1*np.array(self.compositions[self.c_list[c_num1][1]])
+            m2=random.random()
+            n2=1-m2
+            X2=m2*self.cXY[self.c_list[c_num2][1]][0]+n2*self.cXY[self.c_list[c_num2][0]][0]
+            Y2=m2*self.cXY[self.c_list[c_num2][1]][1]+n2*self.cXY[self.c_list[c_num2][0]][1]
+            comp2=m2*np.array(self.compositions[self.c_list[c_num2][0]])+n2*np.array(self.compositions[self.c_list[c_num2][1]])
+            m=random.random()
+            n=1-m
+            X=m*X1+n*X2
+            Y=m*Y1+n*Y2
+            comp=m*comp1+n*comp2
+            Z=1-X-Y
+            self.XYZ_To_sRGB(X,Y,Z)
+            #print(R,G,B)
+            if 0<=self.R<=255 and 0<=self.G<=255 and 0<=self.B<=255:
+                for i in range(len(comp)):
+                    comp[i]=round(comp[i],4)
+                self.R=round(self.R,4)
+                self.G=round(self.G,4)
+                self.B=round(self.B,4)
+                #print(self.R)
+                tmp_list=[self.R,self.G,self.B]
+                tmp_list.extend(comp)
+                self.csv_list.append(tmp_list)
+        
+        #print(self.csv_list[0:10][0])
+        f = open(savefile, 'w', newline='')
+        w = csv.writer(f)
+        w.writerows(self.csv_list)
+        # self.dataset={"R":np.array(csv_list[]),"G","B","KClO4","Mg","PVC","CR","FR","SrCO3","(COONa)2","Ba(NO3)2","CuCl","mPowder"}
+        # with open(savefile, 'wb') as f:
+        #     pickle.dump(self.dataset, f)
+        print("success")
         
 
 if __name__=='__main__':
     C_D=Composition_Data()
     data=[]
-    C_D.create_dataset('data/compositions_dataset.csv',data)
+    C_D.create_dataset4('data/compositions_dataset4.csv',data)
     

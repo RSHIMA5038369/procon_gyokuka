@@ -67,9 +67,10 @@ def custom_accuracy(y_true,y_pred):
     return acc
  
 def cnn_learn():
+    datasetname='./data/compositions_dataset4.csv'
     SEED=1
     datasets=Datasets.Composition_Data()
-    (train,test)=train_test_split(datasets.load_data('./data/compositions_dataset.csv'),test_size=0.2,random_state=SEED)
+    (train,test)=train_test_split(datasets.load_data(datasetname),test_size=0.2,random_state=SEED)
     train.fillna(0)
     test.fillna(0)
     x_train = train.iloc[:, [0,1,2]]
@@ -107,7 +108,7 @@ def cnn_learn():
                                     verbose=1,#, # 学習過程を表示する1, しない0
                                     #validation_data=(x_test,y_test)
                                     )
-    #model.save('./model/inverse_composition_model_cnn.h5')
+    model.save('./model/inverse_composition_model_cnn4.h5')
     
     #results=model.score(x_test,y_test)
     results=model.evaluate(x_test,y_test)
@@ -180,7 +181,7 @@ def cnn_learn():
     plt.waitforbuttonpress()
 
 def predict_ratio():
-    model=keras.models.load_model('./model/inverse_composition_model_cnn.h5')
+    model=keras.models.load_model('./model/inverse_composition_model_cnn4.h5')
     model.summary()
     
     r,g,b=(int(x) for x in input('R G B:').split())
