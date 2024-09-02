@@ -108,7 +108,7 @@ def cnn_learn():
                                     verbose=1,#, # 学習過程を表示する1, しない0
                                     #validation_data=(x_test,y_test)
                                     )
-    model.save('./model/inverse_composition_model_cnn4.h5')
+    #model.save('./model/inverse_composition_model_cnn4.h5')
     
     #results=model.score(x_test,y_test)
     results=model.evaluate(x_test,y_test)
@@ -194,7 +194,7 @@ def predict_ratio():
 
 
 if __name__ == '__main__':
-    predict=True
+    predict=False
     if predict:
         predict_ratio()
     else:
