@@ -144,7 +144,7 @@ class Composition_Data:
         print("success")
 
     def create_dataset4(self,savefile,data):
-        while len(self.csv_list)<=10000:
+        while len(self.csv_list)<=15000:
             c_num1=random.randint(0,len(self.c_list)-1)
             c_num2=random.randint(0,len(self.c_list)-1)
             m1=random.random()
@@ -189,5 +189,5 @@ class Composition_Data:
 if __name__=='__main__':
     C_D=Composition_Data()
     data=[]
-    C_D.create_dataset4('data/compositions_dataset4.csv',data)
+    C_D.create_dataset4('data/compositions_dataset4_15000.csv',data)
     

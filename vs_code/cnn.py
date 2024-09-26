@@ -46,39 +46,45 @@ def cnn(input_shape,kernel_size=(1,1)):
     return model 
 
 def custom_loss(y_true,y_pred):
-    l=len(y_pred)
+    l=y_pred.shape[0]
+    # assert False,''+str(y_pred.data())
     l=tf.cast(l, dtype=tf.float32)
-    sd=tf.math.squared_difference(y_pred,y_true)
-    loss_row = tf.math.reduce_sum(sd, axis=1)/10
-    loss = tf.math.reduce_sum(loss_row, axis=0)
-    loss=loss/l
+    sd=tf.math.squared_difference(y_pred,y_true)#それぞれの火薬の2乗差
+    loss_row = tf.math.reduce_sum(sd, axis=1)/10#差の平均
+    loss = tf.math.reduce_sum(loss_row, axis=0)#他の比較結果と結合
+    loss=loss/l#平均
     return loss
 
 def custom_accuracy(y_true,y_pred):
     count=0
-    l=len(y_pred)
-    sd=tf.math.squared_difference(y_pred,y_true)
-    sr=tf.math.sqrt(sd)
-    rs = tf.math.reduce_sum(sr, axis=1)*10
-    for i in range(l):
-        if rs[i]<=1:
-            count+=1
-    acc=count/l
+    l=y_pred.shape[0]
+    sd=tf.math.squared_difference(y_pred,y_true)#それぞれの火薬の2乗差
+    sr=tf.math.sqrt(sd)#割合
+    rs = tf.math.reduce_sum(sr, axis=1)/10#heikinn
+    #assert False,''+str(rs.shape)
+    # for i in range(l):
+    #     if rs[i]<=1:
+    #         count+=1
+    condition_met = tf.cast(rs <= 0.05, tf.float32)#基準より下回っている数を数える
+    count = tf.reduce_sum(condition_met)#割合計算
+    acc=count/l #割合計算
     return acc
  
 def cnn_learn():
-    datasetname='./data/compositions_dataset4.csv'
+    datasetname='./data/compositions_dataset4_10000.csv'
     SEED=1
     datasets=Datasets.Composition_Data()
     (train,test)=train_test_split(datasets.load_data(datasetname),test_size=0.2,random_state=SEED)
     train.fillna(0)
     test.fillna(0)
+    #RGBと火薬調合率を分ける
     x_train = train.iloc[:, [0,1,2]]
     y_train = train.iloc[:, [3,4,5,6,7,8,9,10,11,12]]
 
     x_test = train.iloc[:, [0,1,2]]
     y_test = train.iloc[:, [3,4,5,6,7,8,9,10,11,12]]
  
+    #0-1に正規化
     x_train=x_train/255
     y_train=y_train/100
 
@@ -96,8 +102,8 @@ def cnn_learn():
     INPUT_SHAPE = (1,1, 3)  # 入力サイズ
     Kernel_size=(1,1)
     model = cnn(INPUT_SHAPE,Kernel_size)
-    optimizer = Adam(lr=0.001, beta_1=0.9, beta_2=0.999)
-    model.compile(loss="mean_squared_error", optimizer=optimizer,metrics=[custom_loss,custom_accuracy],)
+    optimizer = Adam(learning_rate=0.001, beta_1=0.9, beta_2=0.999)
+    model.compile(loss="mean_squared_error", optimizer=optimizer,metrics=[custom_loss,custom_accuracy])
 
     batch_size = 64
     epochs = 100 # 学習回数
