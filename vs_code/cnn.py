@@ -71,7 +71,7 @@ def custom_accuracy(y_true,y_pred):
     return acc
  
 def cnn_learn():
-    datasetname='./data/compositions_dataset4_10000.csv'
+    datasetname='./data/compositions_dataset2_10000.csv'
     SEED=1
     datasets=Datasets.Composition_Data()
     (train,test)=train_test_split(datasets.load_data(datasetname),test_size=0.2,random_state=SEED)

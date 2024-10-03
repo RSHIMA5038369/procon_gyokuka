@@ -8,6 +8,11 @@ import pandas as pd
 import io
 import tensorflow as tf
 from sklearn.model_selection import train_test_split
+import numpy as np
+import matplotlib.pyplot as plt
+import colour 
+from colour.plotting import *
+from colour.models import RGB_COLOURSPACE_sRGB
 
 # with open('data/ColorMatchingFunctions.csv') as f:
 #             reader=csv.reader(f)
@@ -108,20 +113,36 @@ class Composition_Data:
             self.B*=12.92
         else:
             self.B=1.055*pow(self.B,1/2.4)-0.055
+        self.R=max(0,self.R)
+        self.R=min(1,self.R)
+        self.G=max(0,self.G)
+        self.G=min(1,self.G)
+        self.B=max(0,self.B)
+        self.B=min(1,self.B)
         self.R*=255
         self.G*=255
         self.B*=255
 
     def create_dataset2(self,savefile,data):
+        plot_shape='*'
+        m_size=10
+        plot_chromaticity_diagram_CIE1931(bounding_box=(-0.1, 0.9, -0.1, 0.9), standalone=False)
+        plt.plot(0.67, 0.3, plot_shape, markersize=m_size, label="R",color='k')
+        plt.plot(0.24, 0.57, '.', markersize=m_size, label="G",color='k')
+        plt.plot(0.22, 0.19, '^', markersize=m_size, label="B",color='k')
+        plt.plot(0.52, 0.42, 'v', markersize=m_size, label="Y",color='k')
+        illuminant = np.array([0.34570, 0.35850])
         while len(self.csv_list)<=10000:
             c_num=random.randint(0,len(self.c_list)-1)
             m=random.random()
             n=1-m
-            X=m*self.cXY[self.c_list[c_num][1]][0]+n*self.cXY[self.c_list[c_num][0]][0]
-            Y=m*self.cXY[self.c_list[c_num][1]][1]+n*self.cXY[self.c_list[c_num][0]][1]
+            x=m*self.cXY[self.c_list[c_num][1]][0]+n*self.cXY[self.c_list[c_num][0]][0]
+            y=m*self.cXY[self.c_list[c_num][1]][1]+n*self.cXY[self.c_list[c_num][0]][1]
             comp=m*np.array(self.compositions[self.c_list[c_num][0]])+n*np.array(self.compositions[self.c_list[c_num][1]])
-            Z=1-X-Y
-            self.XYZ_To_sRGB(X,Y,Z)
+            
+            XYZ=colour.xy_to_XYZ([x,y])
+            self.XYZ_To_sRGB(XYZ[0],XYZ[1],XYZ[2])
+            #RGB=colour.XYZ_to_RGB(XYZ, RGB_COLOURSPACE_sRGB, illuminant, "Bradford")
             #print(R,G,B)
             if 0<=self.R<=255 and 0<=self.G<=255 and 0<=self.B<=255:
                 for i in range(len(comp)):
@@ -129,11 +150,12 @@ class Composition_Data:
                 self.R=round(self.R,4)
                 self.G=round(self.G,4)
                 self.B=round(self.B,4)
+                plt.plot(x, y, plot_shape, markersize=m_size, label="R",color=(self.R/255,self.G/255,self.B/255))
                 #print(self.R)
                 tmp_list=[self.R,self.G,self.B]
                 tmp_list.extend(comp)
                 self.csv_list.append(tmp_list)
-        
+        plt.show()
         #print(self.csv_list[0:10][0])
         f = open(savefile, 'w', newline='')
         w = csv.writer(f)
@@ -144,38 +166,68 @@ class Composition_Data:
         print("success")
 
     def create_dataset4(self,savefile,data):
-        while len(self.csv_list)<=15000:
+        plot_shape='*'
+        m_size=5
+        plot_chromaticity_diagram_CIE1931(bounding_box=(-0.1, 0.9, -0.1, 0.9), standalone=False)
+        plt.plot(0.67, 0.3, plot_shape, markersize=m_size, label="R",color='k')
+        plt.plot(0.24, 0.57, '.', markersize=m_size, label="G",color='k')
+        plt.plot(0.22, 0.19, '^', markersize=m_size, label="B",color='k')
+        plt.plot(0.52, 0.42, 'v', markersize=m_size, label="Y",color='k')
+        illuminant = np.array([0.34570, 0.35850])
+        while len(self.csv_list)<=10000:
             c_num1=random.randint(0,len(self.c_list)-1)
             c_num2=random.randint(0,len(self.c_list)-1)
             m1=random.random()
             n1=1-m1
-            X1=m1*self.cXY[self.c_list[c_num1][1]][0]+n1*self.cXY[self.c_list[c_num1][0]][0]
-            Y1=m1*self.cXY[self.c_list[c_num1][1]][1]+n1*self.cXY[self.c_list[c_num1][0]][1]
+            x1=m1*self.cXY[self.c_list[c_num1][1]][0]+n1*self.cXY[self.c_list[c_num1][0]][0]
+            y1=m1*self.cXY[self.c_list[c_num1][1]][1]+n1*self.cXY[self.c_list[c_num1][0]][1]
             comp1=m1*np.array(self.compositions[self.c_list[c_num1][0]])+n1*np.array(self.compositions[self.c_list[c_num1][1]])
             m2=random.random()
             n2=1-m2
-            X2=m2*self.cXY[self.c_list[c_num2][1]][0]+n2*self.cXY[self.c_list[c_num2][0]][0]
-            Y2=m2*self.cXY[self.c_list[c_num2][1]][1]+n2*self.cXY[self.c_list[c_num2][0]][1]
+            x2=m2*self.cXY[self.c_list[c_num2][1]][0]+n2*self.cXY[self.c_list[c_num2][0]][0]
+            y2=m2*self.cXY[self.c_list[c_num2][1]][1]+n2*self.cXY[self.c_list[c_num2][0]][1]
             comp2=m2*np.array(self.compositions[self.c_list[c_num2][0]])+n2*np.array(self.compositions[self.c_list[c_num2][1]])
             m=random.random()
             n=1-m
-            X=m*X1+n*X2
-            Y=m*Y1+n*Y2
+            x=m*x1+n*x2
+            y=m*y1+n*y2
             comp=m*comp1+n*comp2
-            Z=1-X-Y
-            self.XYZ_To_sRGB(X,Y,Z)
+            
+            XYZ=colour.xy_to_XYZ(np.array([x,y]))
+            
+            # a=[1,1,1]
+            # b=colour.sRGB_to_XYZ(a)
+            # c=colour.XYZ_to_xy(b)
+            # print(c)
+            #RGB=colour.XYZ_to_RGB(XYZ, RGB_COLOURSPACE_sRGB, illuminant, "Bradford")
+            # RGB=colour.XYZ_to_sRGB(XYZ)
+            
+            # self.R=RGB[0]*100
+            # self.G=RGB[1]*100
+            # self.B=RGB[2]*100
+            #Z=1-X-Y
+            self.XYZ_To_sRGB(XYZ[0],XYZ[1],XYZ[2])
+            # print("[x,y]:"+str([x,y]))
+            # print("[X,Y,Z]"+str(XYZ))
+            # print("[R,G,B]:"+str([self.R,self.G,self.B]))
+            
             #print(R,G,B)
             if 0<=self.R<=255 and 0<=self.G<=255 and 0<=self.B<=255:
                 for i in range(len(comp)):
                     comp[i]=round(comp[i],4)
+                
+                #sRGB領域へプロット
+                
+                
                 self.R=round(self.R,4)
                 self.G=round(self.G,4)
                 self.B=round(self.B,4)
+                plt.plot(x, y, plot_shape, markersize=m_size, label="R",color=(self.R/255,self.G/255,self.B/255))
                 #print(self.R)
                 tmp_list=[self.R,self.G,self.B]
                 tmp_list.extend(comp)
                 self.csv_list.append(tmp_list)
-        
+        plt.show()
         #print(self.csv_list[0:10][0])
         f = open(savefile, 'w', newline='')
         w = csv.writer(f)
@@ -189,5 +241,5 @@ class Composition_Data:
 if __name__=='__main__':
     C_D=Composition_Data()
     data=[]
-    C_D.create_dataset4('data/compositions_dataset4_15000.csv',data)
+    C_D.create_dataset2('data/compositions_dataset2_10000.csv',data)
     
