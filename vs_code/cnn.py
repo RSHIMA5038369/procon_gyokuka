@@ -196,12 +196,7 @@ def cnn_learn():
         # グラフ設定
         loss_graph1.plot(range(epochs), loss1, marker='.', label='loss_method1')
         #loss_graph1.plot(range(epochs), val_loss1, marker='.', label=vaccuracy)
-        loss_graph1.set_title(title, size = 36)
-        loss_graph1.legend(loc='best',fontsize=18)
-        loss_graph1.grid()
-        loss_graph1.set_xlabel("epochs", size = 24, color = "r")
-        loss_graph1.set_ylabel("loss", size = 24, color = "r")
-        loss_graph1.tick_params(labelsize=15)
+        
         #plt.ylim(0.0,0.01)
         i=i+1
         n=str(i)
@@ -224,11 +219,12 @@ def cnn_learn():
         # グラフ設定
         loss_graph1.plot(range(epochs), loss1, marker='.', label='loss_method2')
         #loss_graph1.plot(range(epochs), val_loss1, marker='.', label=vaccuracy)
-        loss_graph1.legend(loc='best',fontsize=18)
+        #loss_graph1.set_title(title, size = 36)
+        loss_graph1.legend(loc='best',fontsize=28)
         loss_graph1.grid()
-        loss_graph1.set_xlabel("epochs", size = 24, color = "r")
-        loss_graph1.set_ylabel("loss", size = 24, color = "r")
-        loss_graph1.tick_params(labelsize=15)
+        loss_graph1.set_xlabel("epochs", size = 28)
+        loss_graph1.set_ylabel("loss", size = 28)
+        loss_graph1.tick_params(labelsize=20)
         #plt.ylim(0.0,0.01)
     fig.show()
     plt.waitforbuttonpress()
@@ -257,12 +253,7 @@ def cnn_learn():
         # グラフ設定
         acc_graph.plot(range(epochs), loss1, marker='.', label='accuracy_method1')
         #acc_graph.plot(range(epochs), val_loss1, marker='.', label=vaccuracy)
-        acc_graph.set_title(title, size = 36)
-        acc_graph.legend(loc='best',fontsize=18)
-        acc_graph.grid()
-        acc_graph.set_xlabel("epochs", size = 24, color = "r")
-        acc_graph.set_ylabel("accuracy", size = 24, color = "r")
-        acc_graph.tick_params(labelsize=15)
+        
         #plt.ylim(0.05,1.0)
         i=i+1
         n=str(i)
@@ -282,11 +273,12 @@ def cnn_learn():
         # グラフ設定
         acc_graph.plot(range(epochs), loss1, marker='.', label='accuracy_method2')
         #acc_graph.plot(range(epochs), val_loss1, marker='.', label=vaccuracy)
-        acc_graph.legend(loc='best',fontsize=18)
+        #acc_graph.set_title(title, size = 36)
+        acc_graph.legend(loc='best',fontsize=28)
         acc_graph.grid()
-        acc_graph.set_xlabel("epochs", size = 24, color = "r")
-        acc_graph.set_ylabel("accuracy", size = 24, color = "r")
-        acc_graph.tick_params(labelsize=15)
+        acc_graph.set_xlabel("epochs", size = 28)
+        acc_graph.set_ylabel("accuracy", size = 28)
+        acc_graph.tick_params(labelsize=20)
         #plt.ylim(0.05,1.0)
     fig.show()
     plt.waitforbuttonpress()
