@@ -73,7 +73,7 @@ def custom_accuracy(y_true,y_pred):
     return acc
  
 def cnn_learn():
-    datasetname='./data/compositions_dataset2_10000.csv'
+    datasetname='./data/compositions_dataset4_1000.csv'
     SEED=1
     datasets=Datasets.Composition_Data()
     (train,test)=train_test_split(datasets.load_data(datasetname),test_size=0.2,random_state=SEED)
@@ -82,7 +82,7 @@ def cnn_learn():
     #RGBと火薬調合率を分ける
     x_train = train.iloc[:, [0,1,2]]
     y_train = train.iloc[:, [3,4,5,6,7,8,9,10,11,12]]
-
+    print(x_train)
     x_test = train.iloc[:, [0,1,2]]
     y_test = train.iloc[:, [3,4,5,6,7,8,9,10,11,12]]
  
