@@ -16,7 +16,7 @@ from tensorflow import keras
 import sys
 import os
 from keras.optimizers import RMSprop
- 
+
 #datasetnames=['./data/compositions_dataset.csv']
 datasetnames=['./data/compositions_dataset2_1000.csv','./data/compositions_dataset2_10000.csv','./data/compositions_dataset4_1000.csv','./data/compositions_dataset4_10000.csv']#datasets
 #labels=['fundation']#labels
@@ -96,6 +96,8 @@ def cnn_learn():
         title, ext = os.path.splitext(os.path.basename(datasetname))
         savename='./model/'+title+'.h5'
         print(savename)
+        print(datasetname)
+        print(os.path.exists("data"))
         SEED=1
         datasets=Datasets.Composition_Data()
         (train,test)=train_test_split(datasets.load_data(datasetname),test_size=0.2,random_state=SEED)

@@ -60,7 +60,7 @@ class Composition_Data:
 
     #
     def load_data(self, save_file, normalize=False):
- 
+
         # save_fileがなければデータセットを作成, あればデータを読み込む
         if not os.path.exists(save_file):
             self.create_dataset2(save_file, data)
