@@ -56,33 +56,59 @@ def cnn(input_shape,kernel_size=(1,1)):
     return model 
 
 def custom_loss(y_true,y_pred):
-    l=y_pred.shape[0]
-    #assert False,''+str(l)+str(y_pred.shape)
-    try:
-        l=tf.cast(l, dtype=tf.float32)
-    except:
-        l=1
-    sd=tf.math.squared_difference(y_pred,y_true)#それぞれの火薬の2乗差
-    loss_row = tf.math.reduce_sum(sd, axis=1)/10#差の平均
-    loss = tf.math.reduce_sum(loss_row, axis=0)#他の比較結果と結合
-
-    loss=loss/l#平均
+    # バッチサイズ
+    l = tf.cast(tf.shape(y_pred)[0], tf.float32)
+    feature_dim = tf.cast(tf.shape(y_pred)[1], tf.float32)
+    # 二乗誤差
+    sd = tf.math.squared_difference(y_pred, y_true)
+    # サンプルごとの平均誤差
+    loss_row = tf.reduce_sum(sd, axis=1) / feature_dim
+    # バッチ平均
+    loss = tf.reduce_sum(loss_row) / l
     return loss
+    # l=y_pred.shape[0]
+    # try:
+    #     l=tf.cast(l, dtype=tf.float32)
+    # except:
+    #     l=1
+    # sd=tf.math.squared_difference(y_pred,y_true)#それぞれの火薬の2乗差
+    # loss_row = tf.math.reduce_sum(sd, axis=1)/10#差の平均
+    # loss = tf.math.reduce_sum(loss_row, axis=0)#他の比較結果と結合
+
+    # loss=loss/l#平均
+    # return loss
 
 def custom_accuracy(y_true,y_pred):
-    count=0
-    l=y_pred.shape[0]
-    try:
-        l=tf.cast(l, dtype=tf.float32)
-    except:
-        l=1
-    sd=tf.math.squared_difference(y_pred,y_true)#それぞれの火薬の2乗差
-    sr=tf.math.sqrt(sd)#割合
-    rs = tf.math.reduce_sum(sr, axis=1)/10#average
-    condition_met = tf.cast(rs <= 0.03, tf.float32)#基準より下回っている数を数える
-    count = tf.reduce_sum(condition_met)#割合計算
-    acc=count/l #割合計算
+    tf.print("y_true:", y_true[0])
+    tf.print("y_pred:", y_pred[0])
+    # バッチサイズ
+    l = tf.cast(tf.shape(y_pred)[0], tf.float32)
+    tf.print("l:", l)
+    # 誤差
+    sd = tf.math.squared_difference(y_pred, y_true)
+    tf.print("sd:", sd[0])
+    sr = tf.sqrt(sd)
+    tf.print("sr:", tf.shape(sr))
+    # 特徴量ごとの平均誤差
+    rs = tf.reduce_mean(sr, axis=1)
+    tf.print("rs:", tf.shape(rs))
+    # 閾値判定
+    condition_met = tf.cast(rs <= 0.03, tf.float32)
+    tf.print("condition_met:", condition_met)
+    # accuracy
+    acc = tf.reduce_sum(condition_met) / l
+    tf.print("acc:", acc)
     return acc
+    # count=0
+    # l=y_pred.shape[0]
+    # l=tf.cast(tf.shape(y_pred)[0], tf.float32)
+    # sd=tf.math.squared_difference(y_pred,y_true)#それぞれの火薬の2乗差
+    # sr=tf.math.sqrt(sd)#割合
+    # rs = tf.math.reduce_mean(sr, axis=1)#average
+    # condition_met = tf.cast(rs <= 0.03, tf.float32)#基準より下回っている数を数える
+    # count = tf.reduce_sum(condition_met)#割合計算
+    # acc=count/l #割合計算
+    # return acc
 
 
 def cnn_learn():
