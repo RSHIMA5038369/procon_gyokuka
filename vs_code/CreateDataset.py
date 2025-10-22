@@ -13,6 +13,7 @@ import matplotlib.pyplot as plt
 import colour 
 from colour.plotting import *
 from colour.models import RGB_COLOURSPACE_sRGB
+import datetime
 
 # with open('data/ColorMatchingFunctions.csv') as f:
 #             reader=csv.reader(f)
@@ -31,10 +32,10 @@ class Composition_Data:
     Spectrum=[]
     k=600
     cXY=[
-        [0.68,0.3],#R
-        [0.53,0.42],#Y
-        [0.23,0.58],#G
-        [0.22,0.2]#B
+        [0.68,0.3],#R_0
+        [0.53,0.42],#Y_1
+        [0.23,0.58],#G_2
+        [0.22,0.2]#B_3
     ]
     comb=[
         0,1,2,3
@@ -123,7 +124,7 @@ class Composition_Data:
         self.G*=255
         self.B*=255
 
-    def create_dataset2(self,savefile,data):
+    def create_dataset2(self,savefile,data,data_num=10000):
         plot_shape='*'
         m_size=10
         plot_chromaticity_diagram_CIE1931(bounding_box=(-0.1, 0.9, -0.1, 0.9), standalone=False)
@@ -132,7 +133,7 @@ class Composition_Data:
         plt.plot(0.22, 0.19, '^', markersize=m_size, label="B",color='k')
         plt.plot(0.52, 0.42, 'v', markersize=m_size, label="Y",color='k')
         illuminant = np.array([0.34570, 0.35850])
-        while len(self.csv_list)<=10000:
+        while len(self.csv_list)<=data_num:
             c_num=random.randint(0,len(self.c_list)-1)
             m=random.random()
             n=1-m
@@ -165,7 +166,7 @@ class Composition_Data:
         #     pickle.dump(self.dataset, f)
         print("success")
 
-    def create_dataset4(self,savefile,data):
+    def create_dataset4(self,savefile,data,data_num=10000):
         plot_shape='*'
         m_size=5
         plot_chromaticity_diagram_CIE1931(bounding_box=(-0.1, 0.9, -0.1, 0.9), standalone=False)
@@ -174,7 +175,7 @@ class Composition_Data:
         plt.plot(0.22, 0.19, '^', markersize=m_size, label="B",color='k')
         plt.plot(0.52, 0.42, 'v', markersize=m_size, label="Y",color='k')
         illuminant = np.array([0.34570, 0.35850])
-        while len(self.csv_list)<=10000:
+        while len(self.csv_list)<=data_num:
             c_num1=random.randint(0,len(self.c_list)-1)
             c_num2=random.randint(0,len(self.c_list)-1)
             m1=random.random()
@@ -237,9 +238,67 @@ class Composition_Data:
         #     pickle.dump(self.dataset, f)
         print("success")
         
+    def create_dataset4_diagonal(self,savefile,data,data_num=10000):#RとYで対角線を作ってから
+        ###色度図作成###
+        plot_shape='*'
+        m_size=5
+        plot_chromaticity_diagram_CIE1931(bounding_box=(-0.1, 0.9, -0.1, 0.9), show=False)
+        plt.plot(0.67, 0.3, plot_shape, markersize=m_size, label="R",color='k')
+        plt.plot(0.24, 0.57, '.', markersize=m_size, label="G",color='k')
+        plt.plot(0.22, 0.19, '^', markersize=m_size, label="B",color='k')
+        plt.plot(0.52, 0.42, 'v', markersize=m_size, label="Y",color='k')
+        illuminant = np.array([0.34570, 0.35850])
+        ###データセットの作成###
+        while len(self.csv_list)<=data_num:
+            c_num=random.randint(0,len(self.c_list)-1)
+            m=random.random()
+            n=1-m
+            ###R_0とY_0で混合
+            x=m*self.cXY[0][0]+n*self.cXY[1][0]
+            y=m*self.cXY[0][1]+n*self.cXY[1][1]
+            comp=m*np.array(self.compositions[0])+n*np.array(self.compositions[1])
+
+            comp_mat=random.randint(0,1)+2
+            m2=random.random()
+            n2=1-m2
+            x2=m2*x+n2*self.cXY[comp_mat][0]
+            y2=m2*y+n2*self.cXY[comp_mat][1]
+            comp2=m2*comp+n2*np.array(self.compositions[comp_mat])
+            
+            XYZ=colour.xy_to_XYZ([x,y])
+            self.XYZ_To_sRGB(XYZ[0],XYZ[1],XYZ[2])
+            
+            if 0<=self.R<=255 and 0<=self.G<=255 and 0<=self.B<=255:
+                for i in range(len(comp)):
+                    comp[i]=round(comp[i],4)
+                
+                #sRGB領域へプロット
+                
+                
+                self.R=round(self.R,4)
+                self.G=round(self.G,4)
+                self.B=round(self.B,4)
+                plt.plot(x, y, plot_shape, markersize=m_size, label="R",color=(self.R/255,self.G/255,self.B/255))
+                #print(self.R)
+                tmp_list=[self.R,self.G,self.B]
+                tmp_list.extend(comp)
+                self.csv_list.append(tmp_list)
+        plt.show()
+        f = open(savefile, 'w', newline='')
+        w = csv.writer(f)
+        w.writerows(self.csv_list)
+        print("success")
 
 if __name__=='__main__':
+    dt_now = datetime.datetime.now()
+    number=2
+    data_num=10000
     C_D=Composition_Data()
     data=[]
-    C_D.create_dataset2('data/compositions_dataset2_10000.csv',data)
+    if number==0:
+        C_D.create_dataset2('data/compositions_dataset2_'+str(data_num)+'_'+dt_now.strftime('%Y%m%d')+'.csv',data)
+    elif number==1:
+        C_D.create_dataset4('data/compositions_dataset4_'+str(data_num)+'_'+dt_now.strftime('%Y%m%d')+'.csv',data)
+    elif number==2:
+        C_D.create_dataset4_diagonal('data/compositions_dataset4_diagonal_'+str(data_num)+'_'+dt_now.strftime('%Y%m%d')+'.csv',data)
     

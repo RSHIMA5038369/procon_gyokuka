@@ -16,15 +16,18 @@ from tensorflow import keras
 import sys
 import os
 from keras.optimizers import RMSprop
+import datetime
+
+
 
 #datasetnames=['./data/compositions_dataset.csv']
 datasetnames=['./data/compositions_dataset2_1000.csv','./data/compositions_dataset2_10000.csv','./data/compositions_dataset4_1000.csv','./data/compositions_dataset4_10000.csv']#datasets
 #labels=['fundation']#labels
 labels=['method1_800','method1_8000','method2_800','method2_8000']#labels
 predict=False
-model_save=False
+model_save=True
 batch_size = 32
-epochs = 100 # 学習回数
+epochs = 1000 # 学習回数
 composition_name=['過塩素酸カリウム','マグナリウム粉末','ポリ塩化ビニル','塩化ゴム','フェノールレジン','炭酸ストロンチウム','シュウ酸ナトリウム','硝酸バリウム','酸化銅','みじん粉']
 
 def display_result(result):
@@ -79,25 +82,25 @@ def custom_loss(y_true,y_pred):
     # return loss
 
 def custom_accuracy(y_true,y_pred):
-    tf.print("y_true:", y_true[0])
-    tf.print("y_pred:", y_pred[0])
+    #tf.print("y_true:", y_true[0])
+    #tf.print("y_pred:", y_pred[0])
     # バッチサイズ
     l = tf.cast(tf.shape(y_pred)[0], tf.float32)
-    tf.print("l:", l)
+    #tf.print("l:", l)
     # 誤差
     sd = tf.math.squared_difference(y_pred, y_true)
-    tf.print("sd:", sd[0])
+    #tf.print("sd:", sd[0])
     sr = tf.sqrt(sd)
-    tf.print("sr:", tf.shape(sr))
+    #tf.print("sr:", tf.shape(sr))
     # 特徴量ごとの平均誤差
     rs = tf.reduce_mean(sr, axis=1)
-    tf.print("rs:", tf.shape(rs))
+    #tf.print("rs:", tf.shape(rs))
     # 閾値判定
     condition_met = tf.cast(rs <= 0.03, tf.float32)
-    tf.print("condition_met:", condition_met)
+    #tf.print("condition_met:", condition_met)
     # accuracy
     acc = tf.reduce_sum(condition_met) / l
-    tf.print("acc:", acc)
+    #tf.print("acc:", acc)
     return acc
     # count=0
     # l=y_pred.shape[0]
@@ -111,16 +114,18 @@ def custom_accuracy(y_true,y_pred):
     # return acc
 
 
-def cnn_learn():
-    fig_l = plt.figure(figsize = (15, 10))
-    fig_a = plt.figure(figsize = (15, 10))
+def cnn_learn(): #学習本体
+    dt_now = datetime.datetime.now()
+    print(dt_now)
+    fig_l = plt.figure(figsize = (15, 10))  #loss用グラフ
+    fig_a = plt.figure(figsize = (15, 10))  #accuracy用グラフ
     fig_loss = fig_l.add_subplot(1, 1, 1)
     fig_acc=fig_a.add_subplot(1,1,1)
-    for i in range(0,len(datasetnames)):
+    for i in range(0,len(datasetnames)): #複数のデータセットで学習
         
         datasetname=datasetnames[i]
         title, ext = os.path.splitext(os.path.basename(datasetname))
-        savename='./model/'+title+'.h5'
+        savename='./model/'+title+'_'+dt_now.strftime('%Y/%m/%d')+'.h5'
         print(savename)
         print(datasetname)
         print(os.path.exists("data"))
@@ -157,7 +162,8 @@ def cnn_learn():
         model = cnn(INPUT_SHAPE,Kernel_size)
         optimizer = Adam(learning_rate=0.001, beta_1=0.9, beta_2=0.999,epsilon=1e-07)
         #optimizer=keras.optimizers.SGD(learning_rate=0.01, momentum=0.0, decay=0.0, nesterov=False)
-        model.compile(loss="mean_squared_error", optimizer=optimizer,metrics=[custom_loss,custom_accuracy])#
+        #model.compile(loss="mean_squared_error", optimizer=optimizer,metrics=[custom_loss,custom_accuracy])#
+        model.compile(loss="mean_absolute_error", optimizer=optimizer,metrics=[custom_loss,custom_accuracy])#
         #model.compile(loss='mean_squared_error',optimizer='rmsprop',metrics=[custom_loss,custom_accuracy])
         
 
@@ -174,8 +180,8 @@ def cnn_learn():
         # print(true_classes)
         if model_save==True:
             model.save(savename)
-            predict_ratio(r=255,g=0,b=0)
-        return
+            #predict_ratio(r=255,g=0,b=0)
+        
         #results=model.score(x_test,y_test)
         results=model.evaluate(x_test,y_test)
         print('結果：',results)
@@ -245,4 +251,3 @@ if __name__ == '__main__':
         predict_ratio()
     else:
         cnn_learn()
-    
