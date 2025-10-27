@@ -17,18 +17,20 @@ import sys
 import os
 from keras.optimizers import RMSprop
 import datetime
-
+tf.get_logger().setLevel('ERROR')
 
 
 #datasetnames=['./data/compositions_dataset.csv']
-datasetnames=['./data/compositions_dataset2_1000.csv','./data/compositions_dataset2_10000.csv','./data/compositions_dataset4_1000.csv','./data/compositions_dataset4_10000.csv']#datasets
+datasetnames=['./data/compositions_dataset2_1000.csv','./data/compositions_dataset2_10000.csv','./data/compositions_dataset4_1000.csv','./data/compositions_dataset4_10000.csv','./data/compositions_dataset4_diagonal_1000.csv','./data/compositions_dataset4_diagonal_10000.csv']#datasets
+titlenames=['./data/compositions_dataset2_1000.csv','./data/compositions_dataset2_10000.csv','./data/compositions_dataset4_1000.csv','./data/compositions_dataset4_10000.csv','./data/compositions_dataset4_diagonal_1000.csv','./data/compositions_dataset4_diagonal_10000.csv']#datasets
 #labels=['fundation']#labels
-labels=['method1_800','method1_8000','method2_800','method2_8000']#labels
-predict=False
-model_save=True
+labels=['method1_800','method1_8000','method2_800','method2_8000','method3_800','method3_8000']#labels
+predict=True
+model_save=False
 batch_size = 32
 epochs = 1000 # 学習回数
 composition_name=['過塩素酸カリウム','マグナリウム粉末','ポリ塩化ビニル','塩化ゴム','フェノールレジン','炭酸ストロンチウム','シュウ酸ナトリウム','硝酸バリウム','酸化銅','みじん粉']
+file_date='_20251027'
 
 def display_result(result):
     # print(result)
@@ -82,8 +84,8 @@ def custom_loss(y_true,y_pred):
     # return loss
 
 def custom_accuracy(y_true,y_pred):
-    #tf.print("y_true:", y_true[0])
-    #tf.print("y_pred:", y_pred[0])
+    # tf.print("y_true:", y_true[0])
+    # tf.print("y_pred:", y_pred[0])
     # バッチサイズ
     l = tf.cast(tf.shape(y_pred)[0], tf.float32)
     #tf.print("l:", l)
@@ -125,10 +127,10 @@ def cnn_learn(): #学習本体
         
         datasetname=datasetnames[i]
         title, ext = os.path.splitext(os.path.basename(datasetname))
-        savename='./model/'+title+'_'+dt_now.strftime('%Y/%m/%d')+'.h5'
+        savename='./model/'+title+'_'+dt_now.strftime('%Y%m%d')+'.h5'
+        datasetname='./data/'+title+file_date+'.csv'
         print(savename)
         print(datasetname)
-        print(os.path.exists("data"))
         SEED=1
         datasets=Datasets.Composition_Data()
         (train,test)=train_test_split(datasets.load_data(datasetname),test_size=0.2,random_state=SEED)
@@ -188,6 +190,7 @@ def cnn_learn(): #学習本体
         metric='custom_loss'
         v_metric='val_'+metric
         title='Loss_Output'
+        #display_result(model.predict([[[[0,1,165/255]]]]))
         # Output1 ====================================================================
         # 1×2 の1枚目に描画する(2,5,i)
 
@@ -227,18 +230,20 @@ def cnn_learn(): #学習本体
     
 
 def predict_ratio(r=-1,g=-1,b=-1):
-    for i in range(0,len(datasetnames)):
-        datasetname=datasetnames[i]
+    if r==g and g==b and b==-1:
+        r,g,b=(float(x) for x in input('R G B:').split())
+    #model.summary()
+    r/=255
+    g/=255
+    b/=255
+    rgb=np.array([[[[r,g,b]]]])
+    for i in range(0,len(titlenames)):
+        datasetname=titlenames[i]
         title, ext = os.path.splitext(os.path.basename(datasetname))
-        loadname='./model/'+title+'.h5'
-        model=keras.models.load_model(loadname)
-        if r==g and g==b and b==-1:
-            r,g,b=(int(x) for x in input('R G B:').split())
-        #model.summary()
-        r/=255
-        g/=255
-        b/=255
-        rgb=np.array([[[[r,g,b]]]])
+        loadname='./model/'+title+file_date+'.h5'
+        print(loadname)
+        model=keras.models.load_model(loadname, custom_objects={'custom_loss':custom_loss,'custom_accuracy':custom_accuracy})
+        
         result=model.predict(rgb)
         display_result(result)
     

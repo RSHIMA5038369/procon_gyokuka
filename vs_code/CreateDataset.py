@@ -168,7 +168,7 @@ class Composition_Data:
 
     def create_dataset4(self,savefile,data,data_num=10000):
         plot_shape='*'
-        m_size=5
+        m_size=1
         plot_chromaticity_diagram_CIE1931(bounding_box=(-0.1, 0.9, -0.1, 0.9), standalone=False)
         plt.plot(0.67, 0.3, plot_shape, markersize=m_size, label="R",color='k')
         plt.plot(0.24, 0.57, '.', markersize=m_size, label="G",color='k')
@@ -253,18 +253,22 @@ class Composition_Data:
             c_num=random.randint(0,len(self.c_list)-1)
             m=random.random()
             n=1-m
-            ###R_0とY_0で混合
-            x=m*self.cXY[0][0]+n*self.cXY[1][0]
-            y=m*self.cXY[0][1]+n*self.cXY[1][1]
-            comp=m*np.array(self.compositions[0])+n*np.array(self.compositions[1])
+            mat1=1
+            mat2=3
+            ###Y_1とB_3で混合
+            x=m*self.cXY[mat1][0]+n*self.cXY[mat2][0]
+            y=m*self.cXY[mat1][1]+n*self.cXY[mat2][1]
+            comp=m*np.array(self.compositions[mat1])+n*np.array(self.compositions[mat2])
 
-            comp_mat=random.randint(0,1)+2
+            comp_mat=2*random.randint(0,1)
             m2=random.random()
             n2=1-m2
             x2=m2*x+n2*self.cXY[comp_mat][0]
             y2=m2*y+n2*self.cXY[comp_mat][1]
             comp2=m2*comp+n2*np.array(self.compositions[comp_mat])
-            
+            x=x2
+            y=y2
+            comp=comp2
             XYZ=colour.xy_to_XYZ([x,y])
             self.XYZ_To_sRGB(XYZ[0],XYZ[1],XYZ[2])
             
@@ -273,8 +277,6 @@ class Composition_Data:
                     comp[i]=round(comp[i],4)
                 
                 #sRGB領域へプロット
-                
-                
                 self.R=round(self.R,4)
                 self.G=round(self.G,4)
                 self.B=round(self.B,4)
@@ -291,14 +293,14 @@ class Composition_Data:
 
 if __name__=='__main__':
     dt_now = datetime.datetime.now()
-    number=2
+    number=1
     data_num=10000
     C_D=Composition_Data()
     data=[]
     if number==0:
-        C_D.create_dataset2('data/compositions_dataset2_'+str(data_num)+'_'+dt_now.strftime('%Y%m%d')+'.csv',data)
+        C_D.create_dataset2('data/compositions_dataset2_'+str(data_num)+'_'+dt_now.strftime('%Y%m%d')+'.csv',data,data_num)
     elif number==1:
-        C_D.create_dataset4('data/compositions_dataset4_'+str(data_num)+'_'+dt_now.strftime('%Y%m%d')+'.csv',data)
+        C_D.create_dataset4('data/compositions_dataset4_'+str(data_num)+'_'+dt_now.strftime('%Y%m%d')+'.csv',data,data_num)
     elif number==2:
-        C_D.create_dataset4_diagonal('data/compositions_dataset4_diagonal_'+str(data_num)+'_'+dt_now.strftime('%Y%m%d')+'.csv',data)
+        C_D.create_dataset4_diagonal('data/compositions_dataset4_diagonal_'+str(data_num)+'_'+dt_now.strftime('%Y%m%d')+'.csv',data,data_num)
     
