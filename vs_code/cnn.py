@@ -25,10 +25,10 @@ datasetnames=['./data/compositions_dataset2_1000.csv','./data/compositions_datas
 titlenames=['./data/compositions_dataset2_1000.csv','./data/compositions_dataset2_10000.csv','./data/compositions_dataset4_1000.csv','./data/compositions_dataset4_10000.csv','./data/compositions_dataset4_diagonal_1000.csv','./data/compositions_dataset4_diagonal_10000.csv']#datasets
 #labels=['fundation']#labels
 labels=['method1_800','method1_8000','method2_800','method2_8000','method3_800','method3_8000']#labels
-predict=True
-model_save=False
+predict=False
+model_save=True
 batch_size = 32
-epochs = 1000 # 学習回数
+epochs = 200 # 学習回数
 composition_name=['過塩素酸カリウム','マグナリウム粉末','ポリ塩化ビニル','塩化ゴム','フェノールレジン','炭酸ストロンチウム','シュウ酸ナトリウム','硝酸バリウム','酸化銅','みじん粉']
 file_date='_20251027'
 
@@ -71,17 +71,7 @@ def custom_loss(y_true,y_pred):
     # バッチ平均
     loss = tf.reduce_sum(loss_row) / l
     return loss
-    # l=y_pred.shape[0]
-    # try:
-    #     l=tf.cast(l, dtype=tf.float32)
-    # except:
-    #     l=1
-    # sd=tf.math.squared_difference(y_pred,y_true)#それぞれの火薬の2乗差
-    # loss_row = tf.math.reduce_sum(sd, axis=1)/10#差の平均
-    # loss = tf.math.reduce_sum(loss_row, axis=0)#他の比較結果と結合
 
-    # loss=loss/l#平均
-    # return loss
 
 def custom_accuracy(y_true,y_pred):
     # tf.print("y_true:", y_true[0])
@@ -104,16 +94,6 @@ def custom_accuracy(y_true,y_pred):
     acc = tf.reduce_sum(condition_met) / l
     #tf.print("acc:", acc)
     return acc
-    # count=0
-    # l=y_pred.shape[0]
-    # l=tf.cast(tf.shape(y_pred)[0], tf.float32)
-    # sd=tf.math.squared_difference(y_pred,y_true)#それぞれの火薬の2乗差
-    # sr=tf.math.sqrt(sd)#割合
-    # rs = tf.math.reduce_mean(sr, axis=1)#average
-    # condition_met = tf.cast(rs <= 0.03, tf.float32)#基準より下回っている数を数える
-    # count = tf.reduce_sum(condition_met)#割合計算
-    # acc=count/l #割合計算
-    # return acc
 
 
 def cnn_learn(): #学習本体
