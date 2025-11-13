@@ -17,20 +17,21 @@ import sys
 import os
 from keras.optimizers import RMSprop
 import datetime
+import csv
 tf.get_logger().setLevel('ERROR')
-
+dt_now = datetime.datetime.now()
 
 #datasetnames=['./data/compositions_dataset.csv']
 datasetnames=['./data/compositions_dataset2_1000.csv','./data/compositions_dataset2_10000.csv','./data/compositions_dataset4_1000.csv','./data/compositions_dataset4_10000.csv','./data/compositions_dataset4_diagonal_1000.csv','./data/compositions_dataset4_diagonal_10000.csv']#datasets
 titlenames=['./data/compositions_dataset2_1000.csv','./data/compositions_dataset2_10000.csv','./data/compositions_dataset4_1000.csv','./data/compositions_dataset4_10000.csv','./data/compositions_dataset4_diagonal_1000.csv','./data/compositions_dataset4_diagonal_10000.csv']#datasets
 #labels=['fundation']#labels
 labels=['method1_800','method1_8000','method2_800','method2_8000','method3_800','method3_8000']#labels
-predict=False
-model_save=True
+predict=True
+model_save=False
 batch_size = 32
 epochs = 200 # 学習回数
 composition_name=['過塩素酸カリウム','マグナリウム粉末','ポリ塩化ビニル','塩化ゴム','フェノールレジン','炭酸ストロンチウム','シュウ酸ナトリウム','硝酸バリウム','酸化銅','みじん粉']
-file_date='_20251027'
+file_date='_20251113'
 
 def display_result(result):
     # print(result)
@@ -40,6 +41,16 @@ def display_result(result):
     # result=[[42.63,15.33,3.99,5.35,7.33,7.98,0,12.37,0,5]]
     # for i in range(len(composition_name)):
     #     print(composition_name[i]+' :   '+'{:.3g}'.format(round(result[0][i],3))+'%')
+        
+def save_result(result,save_file):
+    csv_list=[]
+    for i in range(len(composition_name)):
+        tmp_list=[composition_name[i],str(round(result[0][i]*100,3))+'%']
+        csv_list.append(tmp_list)
+    f = open(save_file, 'w', newline='')
+    w = csv.writer(f)
+    w.writerows(csv_list)
+    print("file_save_success to predicts folder")
 
 
 
@@ -95,16 +106,42 @@ def custom_accuracy(y_true,y_pred):
     #tf.print("acc:", acc)
     return acc
 
+def visual_graph(metric,history,fig,label_name,x_label='',y_label='',title=''):
+    #v_metric='val_'+metric
+    # x,yに要素追加
+    value = history.history[metric]
+    #グラフ描画
+    fig.plot(range(epochs), value, marker='.', label=label_name)
+    # グラフ設定
+    fig.legend(loc='best',fontsize=28)
+    fig.grid()
+    fig.set_xlabel(x_label, size = 28)
+    fig.set_ylabel(y_label, size = 28)
+    fig.tick_params(labelsize=20)
+    
+    # accuracy='custom_accuracy'
+    # vaccuracy='val_'+accuracy
+    # title='accuracy'
+
+    # # x,yに要素追加
+    # acc = history.history[accuracy]
+    # #val_loss1 = history.history[vaccuracy]
+
+    # # グラフ設定
+    # fig_acc.plot(range(epochs), acc, marker='.', label=labels[i])
+    # fig_acc.legend(loc='best',fontsize=28)
+    # fig_acc.grid()
+    # fig_acc.set_xlabel("epochs", size = 28)
+    # fig_acc.set_ylabel("accuracy", size = 28)
+    # fig_acc.tick_params(labelsize=20)
+
 
 def cnn_learn(): #学習本体
-    dt_now = datetime.datetime.now()
-    print(dt_now)
     fig_l = plt.figure(figsize = (15, 10))  #loss用グラフ
     fig_a = plt.figure(figsize = (15, 10))  #accuracy用グラフ
     fig_loss = fig_l.add_subplot(1, 1, 1)
     fig_acc=fig_a.add_subplot(1,1,1)
     for i in range(0,len(datasetnames)): #複数のデータセットで学習
-        
         datasetname=datasetnames[i]
         title, ext = os.path.splitext(os.path.basename(datasetname))
         savename='./model/'+title+'_'+dt_now.strftime('%Y%m%d')+'.h5'
@@ -156,53 +193,17 @@ def cnn_learn(): #学習本体
                                         validation_data=(x_test,y_test)
                                         )
         
-        # predict_classes = model.predict_classes(x_train, batch_size=32)
-        # true_classes = np.argmax(y_train,1)
-        # print(predict_classes)
-        # print(true_classes)
         if model_save==True:
             model.save(savename)
-            #predict_ratio(r=255,g=0,b=0)
-        
-        #results=model.score(x_test,y_test)
+
         results=model.evaluate(x_test,y_test)
         print('結果：',results)
-        metric='custom_loss'
-        v_metric='val_'+metric
-        title='Loss_Output'
-        #display_result(model.predict([[[[0,1,165/255]]]]))
-        # Output1 ====================================================================
-        # 1×2 の1枚目に描画する(2,5,i)
 
-        # x,yに要素追加
-        loss = history.history[metric]
-        #val_loss1 = history.history[vaccuracy]
+        ###グラフ描画部
+        visual_graph('custom_loss',history,fig_loss,labels[i],'epochs','loss')
+        visual_graph('custom_accuracy',history,fig_acc,labels[i],'epochs','accuracy')
 
-        # グラフ設定
-        fig_loss.plot(range(epochs), loss, marker='.', label=labels[i])
-        #loss_graph1.plot(range(epochs), val_loss1, marker='.', label=vaccuracy)
-        #loss_graph1.set_title(title, size = 36)
-        fig_loss.legend(loc='best',fontsize=28)
-        fig_loss.grid()
-        fig_loss.set_xlabel("epochs", size = 28)
-        fig_loss.set_ylabel("loss", size = 28)
-        fig_loss.tick_params(labelsize=20)
-        #loss_graph1.plot(range(epochs), val_loss1, marker='.', label=vaccuracy)
-        accuracy='custom_accuracy'
-        vaccuracy='val_'+accuracy
-        title='accuracy'
-
-        # x,yに要素追加
-        acc = history.history[accuracy]
-        #val_loss1 = history.history[vaccuracy]
-
-        # グラフ設定
-        fig_acc.plot(range(epochs), acc, marker='.', label=labels[i])
-        fig_acc.legend(loc='best',fontsize=28)
-        fig_acc.grid()
-        fig_acc.set_xlabel("epochs", size = 28)
-        fig_acc.set_ylabel("accuracy", size = 28)
-        fig_acc.tick_params(labelsize=20)
+    ###グラフ出力
     fig_l.show()
     fig_a.show()
     plt.waitforbuttonpress()
@@ -226,6 +227,7 @@ def predict_ratio(r=-1,g=-1,b=-1):
         
         result=model.predict(rgb)
         display_result(result)
+        save_result(result,'predicts/'+labels[i]+'_'+dt_now.strftime('%Y%m%d')+'.csv')
     
     
     
