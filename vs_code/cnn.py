@@ -43,13 +43,13 @@ def display_result(result):
     #     print(composition_name[i]+' :   '+'{:.3g}'.format(round(result[0][i],3))+'%')
         
 def save_result(result,save_file):
-    csv_list=[]
-    for i in range(len(composition_name)):
-        tmp_list=[composition_name[i],str(round(result[0][i]*100,3))+'%']
-        csv_list.append(tmp_list)
+    # csv_list=[]
+    # for i in range(len(composition_name)):
+    #     tmp_list=[composition_name[i],str(round(result[0][i]*100,3))]
+    #     csv_list.append(tmp_list)
     f = open(save_file, 'w', newline='')
     w = csv.writer(f)
-    w.writerows(csv_list)
+    w.writerows(result)
     print("file_save_success to predicts folder")
 
 
@@ -218,7 +218,10 @@ def predict_ratio(r=-1,g=-1,b=-1):
     g/=255
     b/=255
     rgb=np.array([[[[r,g,b]]]])
+    result_list=[['']]
+    results=[]
     for i in range(0,len(titlenames)):
+        result_list[0].append(labels[i])
         datasetname=titlenames[i]
         title, ext = os.path.splitext(os.path.basename(datasetname))
         loadname='./model/'+title+file_date+'.h5'
@@ -227,7 +230,19 @@ def predict_ratio(r=-1,g=-1,b=-1):
         
         result=model.predict(rgb)
         display_result(result)
-        save_result(result,'predicts/'+labels[i]+'_'+dt_now.strftime('%Y%m%d')+'.csv')
+        results.append(result[0])
+        # for i in range(len(composition_name)):
+        #     tmp_list=[composition_name[i],str(round(result[0][i]*100,3))]
+        #     csv_list.append(tmp_list)
+    for i in range(len(composition_name)):
+        tmp_list=[composition_name[i]]
+        for j in range(0,len(results)):
+            tmp_list.append(str(round(results[j][i]*100,3)))
+        print(tmp_list)
+        result_list.append(tmp_list)
+    print(result_list)
+            
+    save_result(result_list,'predicts/'+str(r*255)+'_'+str(g*255)+'_'+str(b*255)+dt_now.strftime('%Y%m%d')+'.csv')
     
     
     
