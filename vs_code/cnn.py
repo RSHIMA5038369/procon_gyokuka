@@ -237,12 +237,12 @@ def predict_ratio(r=-1,g=-1,b=-1):
     for i in range(len(composition_name)):
         tmp_list=[composition_name[i]]
         for j in range(0,len(results)):
-            tmp_list.append(str(round(results[j][i]*100,3)))
-        print(tmp_list)
+            tmp_list.append('{:.3g}'.format(round(results[j][i]*100,3)))
+        #print(tmp_list)
         result_list.append(tmp_list)
-    print(result_list)
+    #print(result_list)
             
-    save_result(result_list,'predicts/'+str(r*255)+'_'+str(g*255)+'_'+str(b*255)+dt_now.strftime('%Y%m%d')+'.csv')
+    save_result(result_list,'predicts/'+str(r*255)+'_'+str(g*255)+'_'+str(b*255)+'_'+dt_now.strftime('%Y%m%d')+'.csv')
     
     
     
