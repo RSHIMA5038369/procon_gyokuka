@@ -128,9 +128,19 @@ if __name__=='__main__':
             ax.plot(spotx[i],spoty[i],color='k')
     if draw_sRGB:
         ax.plot(sRGB_x,sRGB_y,color='k')
+
+    RGB=calc_xy2RGB(0.67,0.3)
+    print(RGB)
+    RGB=calc_xy2RGB((xy_dict['R'][0]+xy_dict['Y'][0])/2, (xy_dict['R'][1]+xy_dict['Y'][1])/2)
+    print(RGB)
+    RGB=calc_xy2RGB((xy_dict['G'][0]+xy_dict['Y'][0])/2, (xy_dict['G'][1]+xy_dict['Y'][1])/2)
+    print(RGB)
+    RGB=calc_xy2RGB((xy_dict['R'][0]+xy_dict['B'][0])/2, (xy_dict['R'][1]+xy_dict['B'][1])/2)
+    print(RGB)
+    RGB=calc_xy2RGB((xy_dict['G'][0]+xy_dict['B'][0])/2, (xy_dict['G'][1]+xy_dict['B'][1])/2)
+    print(RGB)
+    
     plt.legend() 
     plt.show()
     # display(standalone=True)
 
-    RGB=calc_xy2RGB(0.67,0.3)
-    print(RGB)
