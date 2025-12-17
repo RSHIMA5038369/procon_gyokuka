@@ -17,7 +17,8 @@ from colour.plotting import *
 spotx=[[0.52,0.67],[0.67,0.22],[0.22,0.24],[0.24,0.52],[0.24,0.67],[0.22,0.52]]
 spoty=[[0.42,0.3],[0.3,0.19],[0.19,0.57],[0.57,0.42],[0.57,0.3],[0.19,0.42]]#最後二つは対角線
 
-xy = [(0.52,0.42), (0.67, 0.3), (0.22, 0.19), (0.24, 0.57)]#Y,R,B,G
+face_xy1 = [(0.52,0.42), (0.67, 0.3), (0.22, 0.19), (0.24, 0.57)]#Y,R,B,G
+face_xy2 = [(0.52,0.42), (0.67, 0.3), (0.22, 0.19), (0.24, 0.57)]#Y,R,B,G
 xy_dict={'R':(0.67, 0.3),'Y':(0.52,0.42),'G':(0.24, 0.57),'B':(0.22, 0.19)}
 sRGB_xy=[(0.64,0.33),(0.3,0.6),(0.15,0.06)]
 sRGB_x=[]
@@ -54,7 +55,7 @@ mark_num=0
 for m in marker_dic.keys():
     markers.append(m)
 print(markers)
-face = patches.Polygon( xy, facecolor="skyblue", edgecolor="black",alpha=0.5)
+
 
 def XYZ2sRGB(X,Y,Z):
     R= 3.241*X - 1.5374*Y - 0.4986*Z
@@ -93,7 +94,7 @@ if __name__=='__main__':
     fig, ax = plot_chromaticity_diagram_CIE1931(bounding_box=(-0.1, 0.9, -0.1, 0.9), standalone=False)
 
     draw_line=False
-    draw_face=False
+    draw_face=True
     draw_point=False
     draw_center_point=False
     draw_sRGB=False
@@ -122,6 +123,9 @@ if __name__=='__main__':
         ax.plot(0.15,0.06, markers[mark_num], markersize=m_size, label="sB",color='k')
     mark_num=0
     if draw_face:
+        face = patches.Polygon( face_xy1, facecolor="skyblue", edgecolor="black",alpha=0.5)
+        ax.add_patch(face)
+        face = patches.Polygon( face_xy2, facecolor="skyblue", edgecolor="black",alpha=0.5)
         ax.add_patch(face)
     if draw_line:
         for i in range(len(spotx)):
