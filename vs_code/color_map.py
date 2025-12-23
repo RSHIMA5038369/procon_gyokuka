@@ -94,9 +94,9 @@ if __name__=='__main__':
     fig, ax = plot_chromaticity_diagram_CIE1931(bounding_box=(-0.1, 0.9, -0.1, 0.9), standalone=False)
 
     draw_line=False
-    draw_face=True
-    draw_point=False
-    draw_center_point=False
+    draw_face=False
+    draw_point=True
+    draw_center_point=True
     draw_sRGB=False
     plot_shape='*'
     m_size=10
@@ -114,6 +114,8 @@ if __name__=='__main__':
         ax.plot((xy_dict['G'][0]+xy_dict['Y'][0])/2, (xy_dict['G'][1]+xy_dict['Y'][1])/2, markers[mark_num], markersize=m_size, label="G:Y",color='k')
         mark_num+=1
         ax.plot((xy_dict['G'][0]+xy_dict['B'][0])/2, (xy_dict['G'][1]+xy_dict['B'][1])/2, markers[mark_num], markersize=m_size, label="G:B",color='k')
+        mark_num+=1
+        ax.plot(0.38,0.49, markers[mark_num], markersize=m_size, label="RGB(173,196,70)",color='k')
         mark_num+=1
     if draw_sRGB:
         ax.plot(0.64,0.33, markers[mark_num], markersize=m_size, label="sR",color='k')
