@@ -94,9 +94,9 @@ if __name__=='__main__':
     fig, ax = plot_chromaticity_diagram_CIE1931(bounding_box=(-0.1, 0.9, -0.1, 0.9), standalone=False)
 
     draw_line=False
-    draw_face=False
+    draw_face=True
     draw_point=True
-    draw_center_point=True
+    draw_center_point=False
     draw_sRGB=False
     plot_shape='*'
     m_size=10
@@ -115,7 +115,7 @@ if __name__=='__main__':
         mark_num+=1
         ax.plot((xy_dict['G'][0]+xy_dict['B'][0])/2, (xy_dict['G'][1]+xy_dict['B'][1])/2, markers[mark_num], markersize=m_size, label="G:B",color='k')
         mark_num+=1
-        ax.plot(0.38,0.49, markers[mark_num], markersize=m_size, label="RGB(173,196,70)",color='k')
+        ax.plot(0.38,0.48, markers[mark_num], markersize=m_size, label="RGB(173,196,70)",color='k')
         mark_num+=1
     if draw_sRGB:
         ax.plot(0.64,0.33, markers[mark_num], markersize=m_size, label="sR",color='k')
@@ -127,8 +127,8 @@ if __name__=='__main__':
     if draw_face:
         face = patches.Polygon( face_xy1, facecolor="skyblue", edgecolor="black",alpha=0.5)
         ax.add_patch(face)
-        face = patches.Polygon( face_xy2, facecolor="skyblue", edgecolor="black",alpha=0.5)
-        ax.add_patch(face)
+        # face = patches.Polygon( face_xy2, facecolor="skyblue", edgecolor="black",alpha=0.5)
+        # ax.add_patch(face)
     if draw_line:
         for i in range(len(spotx)):
             ax.plot(spotx[i],spoty[i],color='k')
@@ -137,14 +137,14 @@ if __name__=='__main__':
 
     RGB=calc_xy2RGB(0.67,0.3)
     print(RGB)
-    RGB=calc_xy2RGB((xy_dict['R'][0]+xy_dict['Y'][0])/2, (xy_dict['R'][1]+xy_dict['Y'][1])/2)
+    cx=(xy_dict['R'][0]+xy_dict['B'][0])/2
+    cy=(xy_dict['R'][1]+xy_dict['B'][1])/2
+    RGB=calc_xy2RGB(cx, cy)
     print(RGB)
-    RGB=calc_xy2RGB((xy_dict['G'][0]+xy_dict['Y'][0])/2, (xy_dict['G'][1]+xy_dict['Y'][1])/2)
+    RGB=calc_xy2RGB((cx+xy_dict['Y'][0])/2, (cy+xy_dict['Y'][1])/2)
     print(RGB)
-    RGB=calc_xy2RGB((xy_dict['R'][0]+xy_dict['B'][0])/2, (xy_dict['R'][1]+xy_dict['B'][1])/2)
-    print(RGB)
-    RGB=calc_xy2RGB((xy_dict['G'][0]+xy_dict['B'][0])/2, (xy_dict['G'][1]+xy_dict['B'][1])/2)
-    print(RGB)
+
+
     
     plt.legend() 
     plt.show()

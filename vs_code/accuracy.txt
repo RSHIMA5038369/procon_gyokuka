@@ -1,0 +1,36 @@
+./model/compositions_dataset2_1000_20260112.h5
+./data/compositions_dataset2_1000_20251027.csv
+*** The file exists. ***
+./model/compositions_dataset2_1000_20251113.h5
+6/6 [==============================] - 0s 1ms/step - loss: 0.0358 - custom_loss: 0.0036 - custom_accuracy: 0.4587
+結果： [0.03578575700521469, 0.003582037054002285, 0.45868054032325745]
+./model/compositions_dataset2_10000_20260112.h5
+./data/compositions_dataset2_10000_20251027.csv
+*** The file exists. ***
+./model/compositions_dataset2_10000_20251113.h5
+63/63 [==============================] - 0s 938us/step - loss: 0.0135 - custom_loss: 0.0011 - custom_accuracy: 0.9425
+結果： [0.013470000587403774, 0.001054550288245082, 0.942460298538208]
+./model/compositions_dataset4_1000_20260112.h5
+./data/compositions_dataset4_1000_20251027.csv
+*** The file exists. ***
+./model/compositions_dataset4_1000_20251113.h5
+7/7 [==============================] - 0s 1ms/step - loss: 0.0340 - custom_loss: 0.0026 - custom_accuracy: 0.4732
+結果： [0.033967938274145126, 0.0026369639672338963, 0.4732142984867096]
+./model/compositions_dataset4_10000_20260112.h5
+./data/compositions_dataset4_10000_20251027.csv
+*** The file exists. ***
+./model/compositions_dataset4_10000_20251113.h5
+63/63 [==============================] - 0s 1ms/step - loss: 0.0276 - custom_loss: 0.0021 - custom_accuracy: 0.6483
+結果： [0.027575625106692314, 0.0020687817595899105, 0.6483134627342224]
+./model/compositions_dataset4_diagonal_1000_20260112.h5
+./data/compositions_dataset4_diagonal_1000_20251027.csv
+*** The file exists. ***
+./model/compositions_dataset4_diagonal_1000_20251113.h5
+7/7 [==============================] - 0s 3ms/step - loss: 0.0164 - custom_loss: 5.3076e-04 - custom_accuracy: 0.9464
+結果： [0.016393503174185753, 0.0005307601531967521, 0.9464285969734192]
+./model/compositions_dataset4_diagonal_10000_20260112.h5
+./data/compositions_dataset4_diagonal_10000_20251027.csv
+*** The file exists. ***
+./model/compositions_dataset4_diagonal_10000_20251113.h5
+63/63 [==============================] - 0s 816us/step - loss: 0.0064 - custom_loss: 8.4982e-05 - custom_accuracy: 1.0000
+結果： [0.00636790506541729, 8.498183160554618e-05, 1.0]

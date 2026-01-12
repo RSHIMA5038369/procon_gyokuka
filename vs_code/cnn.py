@@ -26,12 +26,14 @@ datasetnames=['./data/compositions_dataset2_1000.csv','./data/compositions_datas
 titlenames=['./data/compositions_dataset2_1000.csv','./data/compositions_dataset2_10000.csv','./data/compositions_dataset4_1000.csv','./data/compositions_dataset4_10000.csv','./data/compositions_dataset4_diagonal_1000.csv','./data/compositions_dataset4_diagonal_10000.csv']#datasets
 #labels=['fundation']#labels
 labels=['method1_800','method1_8000','method2_800','method2_8000','method3_800','method3_8000']#labels
-predict=True
+predict=False
 model_save=False
+check_accuracy=True
 batch_size = 32
 epochs = 200 # 学習回数
 composition_name=['過塩素酸カリウム','マグナリウム粉末','ポリ塩化ビニル','塩化ゴム','フェノールレジン','炭酸ストロンチウム','シュウ酸ナトリウム','硝酸バリウム','酸化銅','みじん粉']
-file_date='_20251113'
+data_file_date='_20251027'
+model_file_date='_20251113'
 
 def display_result(result):
     # print(result)
@@ -145,7 +147,7 @@ def cnn_learn(): #学習本体
         datasetname=datasetnames[i]
         title, ext = os.path.splitext(os.path.basename(datasetname))
         savename='./model/'+title+'_'+dt_now.strftime('%Y%m%d')+'.h5'
-        datasetname='./data/'+title+file_date+'.csv'
+        datasetname='./data/'+title+data_file_date+'.csv'
         print(savename)
         print(datasetname)
         SEED=1
@@ -198,6 +200,7 @@ def cnn_learn(): #学習本体
 
         results=model.evaluate(x_test,y_test)
         print('結果：',results)
+        plt.waitforbuttonpress()
 
         ###グラフ描画部
         visual_graph('custom_loss',history,fig_loss,labels[i],'epochs','loss')
@@ -224,7 +227,7 @@ def predict_ratio(r=-1,g=-1,b=-1):
         result_list[0].append(labels[i])
         datasetname=titlenames[i]
         title, ext = os.path.splitext(os.path.basename(datasetname))
-        loadname='./model/'+title+file_date+'.h5'
+        loadname='./model/'+title+model_file_date+'.h5'
         print(loadname)
         model=keras.models.load_model(loadname, custom_objects={'custom_loss':custom_loss,'custom_accuracy':custom_accuracy})
         
@@ -244,11 +247,55 @@ def predict_ratio(r=-1,g=-1,b=-1):
             
     save_result(result_list,'predicts/'+str(r*255)+'_'+str(g*255)+'_'+str(b*255)+'_'+dt_now.strftime('%Y%m%d')+'.csv')
     
+def check_accuracy():
+    for i in range(0,len(titlenames)):
+        datasetname=titlenames[i]
+        title, ext = os.path.splitext(os.path.basename(datasetname))
+        savename='./model/'+title+'_'+dt_now.strftime('%Y%m%d')+'.h5'
+        datasetname='./data/'+title+data_file_date+'.csv'
+        print(savename)
+        print(datasetname)
+        SEED=1
+        datasets=Datasets.Composition_Data()
+        (train,test)=train_test_split(datasets.load_data(datasetname),test_size=0.2,random_state=SEED)
+        train.fillna(0)
+        test.fillna(0)
+        #RGBと火薬調合率を分ける
+        x_train = train.iloc[:, [0,1,2]]
+        y_train = train.iloc[:, [3,4,5,6,7,8,9,10,11,12]]
+        #print(y_train)
+        x_test = test.iloc[:, [0,1,2]]
+        y_test = test.iloc[:, [3,4,5,6,7,8,9,10,11,12]]
     
+        #0-1に正規化
+        x_train=x_train/255
+        y_train=y_train/100
+
+        x_test=x_test/255
+        y_test=y_test/100
+
+        x_train=x_train.to_numpy()
+        y_train=y_train.to_numpy()
+        x_train=x_train[:,np.newaxis,np.newaxis,:]
+
+        x_test=x_test.to_numpy()
+        y_test=y_test.to_numpy()
+        x_test=x_test[:,np.newaxis,np.newaxis,:]
+        datasetname=titlenames[i]
+        title, ext = os.path.splitext(os.path.basename(datasetname))
+        loadname='./model/'+title+model_file_date+'.h5'
+        print(loadname)
+        model=keras.models.load_model(loadname, custom_objects={'custom_loss':custom_loss,'custom_accuracy':custom_accuracy})
+        
+        results=model.evaluate(x_test,y_test)
+        print('結果：',results)
+
     
 
 
 if __name__ == '__main__':
+    check_accuracy()
+    exit()
     if predict:
         predict_ratio()
     else:
