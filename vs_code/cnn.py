@@ -26,9 +26,9 @@ datasetnames=['./data/compositions_dataset2_1000.csv','./data/compositions_datas
 titlenames=['./data/compositions_dataset2_1000.csv','./data/compositions_dataset2_10000.csv','./data/compositions_dataset4_1000.csv','./data/compositions_dataset4_10000.csv','./data/compositions_dataset4_diagonal_1000.csv','./data/compositions_dataset4_diagonal_10000.csv']#datasets
 #labels=['fundation']#labels
 labels=['method1_800','method1_8000','method2_800','method2_8000','method3_800','method3_8000']#labels
-predict=False
+predict=True
 model_save=False
-check_accuracy=True
+check_accuracy=False
 batch_size = 32
 epochs = 200 # 学習回数
 composition_name=['過塩素酸カリウム','マグナリウム粉末','ポリ塩化ビニル','塩化ゴム','フェノールレジン','炭酸ストロンチウム','シュウ酸ナトリウム','硝酸バリウム','酸化銅','みじん粉']
@@ -294,8 +294,8 @@ def check_accuracy():
 
 
 if __name__ == '__main__':
-    check_accuracy()
-    exit()
+    if check_accuracy:
+        check_accuracy()
     if predict:
         predict_ratio()
     else:
